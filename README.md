@@ -1,35 +1,71 @@
-# critical-connectivity
+# Critical Connectivity
 
-**Is there an architecture-invariant critical connectivity?** — 신경망과 소형 모델 군집의 창발적 일반화(Grokking)에 아키텍처와 상관없는 임계 연결 밀도가 있는지 검정하는 연구 저장소입니다.
+모듈러 덧셈에서 학습 후 뒤늦게 일반화가 나타나는 시점과 모델 간 연결 구조의 관계를 연구합니다.
 
-- 같은 저장 파라미터(64M)에서 **Dense-64M**, 8M 모델 8개를 Top-1 Router 로 잇는 **Cross-Model**, **Parallel-Mixing** 을 비교합니다.
-- 주 과제는 모듈러 덧셈 $a+b \bmod 97$ (9,409쌍, 입력 `a b =`)입니다.
-- 주 가설: 교차 연결 밀도 ρ 에 따른 Grokking 확률 · 시점 곡선에 변화점이 있다(H3), 유효 연결량 $C_{\mathrm{eff}}$ 가 기존 예측식을 넘는 설명력을 가진다(H2).
+## 1. 팀 소개
 
-설계 전체는 [`docs/plan/research_plan_v0.6.md`](docs/plan/research_plan_v0.6.md) 에 있습니다.
+개인 연구
 
-## 현재 상태
+| [노진산](https://github.com/jinsan02) |
+|---|
+| 실험 설계·대조군과 단계별 채택 판단 |
 
-**Gate 1 진행 중.** 데이터 생성 · 분할, 모델 전체(R1 · Dense 계열 · Ensemble · Parallel-Mixing · Cross-Model)와 연결 구조(마스크 · Adapter · Router)를 구현했고 테스트 95개가 통과합니다. 학습 루프와 실험 실행은 아직 없습니다. 다음은 1K 스텝 처리량 · VRAM 벤치마크입니다. 진행 상황은 [`STATE.md`](STATE.md).
+## 2. 프로젝트 개요
 
-보조 실험으로 연속 체크포인트에서 파라미터 · 기능 변화를 추적하는 EXP-11 학습 나이테(기획서 §28)를 계획해 두었습니다.
+모델이 정답을 외운 뒤 일반화하기까지 걸리는 시간이 실행마다 다릅니다.  
+구조가 달라도 통하는 임계 연결 밀도가 있는지 보려면 대조군부터 재현해야 합니다.  
+이 저장소는 파일럿과 본실험을 구분합니다.
 
-## 처음 받았을 때
+**목표** 반복 실험과 대조군으로 연결 밀도 가설을 검정할 조건을 정합니다.
 
-```powershell
-git clone https://github.com/jinsan02/critical-connectivity.git
-cd critical-connectivity
-git config core.hooksPath .githooks
-powershell -NoProfile -ExecutionPolicy Bypass -File env\create-critconn.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File verify.ps1
+## 3. 기술 스택
+
+![Python](https://img.shields.io/badge/Python-34465A?style=flat-square) ![PyTorch](https://img.shields.io/badge/PyTorch-34465A?style=flat-square)
+
+## 4. WBS
+
+| 작업 | 산출물 |
+|---|---|
+| 데이터 생성 | [scripts/generate_dataset.py](https://github.com/jinsan02/critical-connectivity/blob/1cd5b5814afd2287880e491cfd220bdc63301cf8/scripts/generate_dataset.py) |
+| 실험 원장 | [experiments/LEDGER.tsv](https://github.com/jinsan02/critical-connectivity/blob/1cd5b5814afd2287880e491cfd220bdc63301cf8/experiments/LEDGER.tsv) |
+| 단계 판정 | [STATE.md](https://github.com/jinsan02/critical-connectivity/blob/1cd5b5814afd2287880e491cfd220bdc63301cf8/STATE.md) |
+
+## 5. 요구사항 명세
+
+Gate 2의 양성·음성 대조를 점검하고 파일럿 관찰과 본실험 결론을 구분합니다.
+
+[#12 Gate 2: R1 재현 앵커 10 Seeds + R2 음성 · 양성 대조](https://github.com/jinsan02/critical-connectivity/issues/12)
+
+## 6. 데이터 구조
+
+```mermaid
+flowchart LR
+    N0["실험 조건과 시드"] --> N1["학습 실행"] --> N2["실행 원장"] --> N3["Gate 판정"]
 ```
 
-## 문서
+[Wiki · 데이터 구조](https://github.com/jinsan02/critical-connectivity/wiki/Portfolio-Guide#데이터-구조)
 
-| 문서 | 내용 |
-| --- | --- |
-| [`STATE.md`](STATE.md) | 진행 상태 · 결정 기록 · 열린 질문 |
-| [`STRUCTURE.md`](STRUCTURE.md) | 폴더 지도 · 단계별 기준 문서 · 이름 규칙 |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 이슈 · 브랜치 · 커밋 · PR |
-| [`AGENTS.md`](AGENTS.md) | AI 에이전트 작업 지침 |
-| [`docs/`](docs/README.md) | 규칙 · 환경 · 기획서 |
+## 7. 주요 프로시저
+
+```mermaid
+flowchart LR
+    N0["모듈러 덧셈"] --> N1["조건별 학습"] --> N2["실행 원장"] --> N3["대조군 판정"]
+```
+
+[Wiki · 기능 하나의 데이터 흐름](https://github.com/jinsan02/critical-connectivity/wiki/Portfolio-Guide#데이터-흐름)
+
+## 8. 수행 결과
+
+11월 28일 원장 기준 Gate 2를 통과했습니다. R1 시드 10개 모두에서 Grokking을 관찰했고, P1 파일럿 7종×12회도 마쳤습니다. 임계 연결 밀도 가설은 아직 판정 전입니다.
+
+![P1 파일럿 보고서의 시간별 곡선입니다. 임계 밀도는 후속 실험에서 검정합니다.](https://raw.githubusercontent.com/jinsan02/critical-connectivity/1cd5b5814afd2287880e491cfd220bdc63301cf8/reports/p1-eda/km.png)
+
+P1 파일럿 보고서의 시간별 곡선입니다. 임계 밀도는 후속 실험에서 검정합니다.
+
+[기존 상세 문서](https://github.com/jinsan02/critical-connectivity/blob/1cd5b5814afd2287880e491cfd220bdc63301cf8/README.md)
+
+## 9. 회고
+
+학습한 모델이 뒤늦게 일반화하는 모습을 한 번 관찰해도, 연결 구조 때문인지 그 실행의 초기값 때문인지 구분하기 어렵습니다.  
+그래서 대조군에서 현상이 재현되는지 여러 시드로 먼저 확인했습니다.  
+파일럿에서 찾은 조건은 후속 실험의 후보로 남겼고, 임계 연결 밀도에 대한 결론은 열어 두었습니다.
