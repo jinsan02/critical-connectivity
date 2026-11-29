@@ -152,3 +152,70 @@ def test_router_collapse_flag_d001():
         == 0
     )
     assert density.router_collapse([{"step": 0, "block_usage": None}]) is None
+
+
+def test_load_rows_d002(tmp_path, capsys):
+    """D-002: run 파일(summary · config · ceff · metrics)을 H2 행으로 묶는다."""
+    import polars as pl
+
+    from src.analysis import prediction
+
+    rhos = [0.0, 0.02, 0.06, 0.1, 0.5, 1.0]
+    for arch in ("cross", "pmix"):
+        for s in range(3):
+            for rho in rhos:
+                d = tmp_path / "experiments" / "runs" / f"syn_{arch}_r{rho}_i{s}m{s}o0"
+                d.mkdir(parents=True)
+                g = rho >= 0.06 or s == 0
+                summ = {
+                    "arch": arch,
+                    "rho": rho,
+                    "mask_seed": s,
+                    "init_seed": s,
+                    "t_grok": int(4000 + 60000 * (1 - rho) + 500 * s) if g else None,
+                    "steps_done": 100000,
+                    "anti_grok": 0,
+                    "t0": 2000,
+                }
+                cfg = {
+                    "model": {"kind": arch, "density": rho},
+                    "data": {"p": 97, "split": {"fractions": {"train": 0.4}}},
+                    "train": {"lr": 3e-4, "weight_decay": 1.0},
+                }
+                ce = {"E": 392 * rho, "log_paths": 1 + rho, "sum_u": rho, "sum_ub": 2 * rho}
+                ce["c_eff"] = rho * (1 + 0.1 * s)
+                for name, obj in (("summary", summ), ("config", cfg), ("ceff", ce)):
+                    (d / f"{name}.json").write_text(json.dumps(obj), encoding="utf-8")
+                pl.DataFrame(
+                    {"step": [0, 1000, 2000, 3000], "weight_norm": [10.0, 9.0, 8.0 + rho, 7.0]}
+                ).write_parquet(d / "metrics.parquet")
+    calls = []
+
+    def counts(model_cfg, p):
+        calls.append(model_cfg["kind"])
+        return 64_000_000, 60_000_000 + int(4_000_000 * model_cfg["density"])
+
+    rows = prediction.load_rows(tmp_path, ["syn_"], counts)
+    assert len(rows) == 36 and len({r.cond for r in rows}) == 12
+    assert len(calls) == 12  # 같은 모델 설정은 한 번만 센다
+    r = next(r for r in rows if r.cond == "cross:0.5")
+    assert r.cov["log_wnorm_t0"] == math.log(8.5)  # t0 = 2,000 시점
+    assert r.cov["log1p_c_eff"] == math.log1p(0.5)
+    assert r.cov["log_active_params"] == math.log(62_000_000)
+    assert set(r.cov) == {n for m in prediction.MODELS.values() for n in m}
+    # ceff.json 이 없는 run 은 빠진다
+    (tmp_path / "experiments" / "runs" / "syn_pmix_r1.0_i2m2o0" / "ceff.json").unlink()
+    assert len(prediction.load_rows(tmp_path, ["syn_"], counts)) == 35
+    # 보고서: H2 절과 Holm 절이 나온다 (모델 생성 없이 — counts 를 바꿔 끼운다)
+    import scripts.analyze_density as ad
+
+    orig = prediction.param_counts
+    try:
+        prediction.load_rows.__defaults__ = (counts,)
+        rc = ad.main(
+            ["--prefix", "syn_", "--root", str(tmp_path), "--n-boot", "30", "--n-boot-lr", "20"]
+        )
+    finally:
+        prediction.load_rows.__defaults__ = (orig,)
+    out = capsys.readouterr().out
+    assert rc == 0 and "H2 예측" in out and "Holm 보정" in out

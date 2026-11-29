@@ -16,12 +16,15 @@
 
 from __future__ import annotations
 
+import json
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 
-from src.analysis import stats
+from src.analysis import density, stats
 
 # 경쟁 예측 모형의 설명 변수 (사전등록 5.3 표와 같은 이름)
 MODELS = {
@@ -117,3 +120,71 @@ def h2(rows: list[Row], n_boot: int = 2000, seed: int = 0) -> H2Result:
         for m, pr in {**preds, f"{best}+M8": plus}.items()
     }
     return H2Result(cidx, best, delta, ci, p, mae)
+
+
+def param_counts(model_cfg: dict, p: int = 97) -> tuple[int, int]:
+    """(총 파라미터, 활성 파라미터) — D-002.
+
+    총: 모델이 가진 파라미터 전부 (Adapter 는 후보 간선 전부를 할당하므로 밀도와 무관).
+    활성: 총에서 마스크가 막은 간선의 Adapter 를 뺀 것 (`EdgeAdapters.n_active_params`,
+    `scripts/count_params.py` 의 'Adapter (활성)' 과 같은 정의). Top-1 Router 의 표본별 희소성은
+    세지 않는다. meta 디바이스로 만들어 메모리를 쓰지 않는다.
+    """
+    from src.models import build_model, param_breakdown  # noqa: PLC0415
+
+    model = build_model(model_cfg, p, device="meta")
+    b = param_breakdown(model)
+    adapters = getattr(model, "adapters", None)
+    if adapters is None:
+        return b["total"], b["total"]
+    return b["total"], b["total"] - b["adapter"] + adapters.n_active_params
+
+
+def _wnorm_at(run_dir: Path, t0: int) -> float:
+    import polars as pl  # noqa: PLC0415
+
+    m = pl.read_parquet(run_dir / "metrics.parquet", columns=["step", "weight_norm"])
+    m = m.filter((pl.col("step") <= t0) & pl.col("weight_norm").is_not_null())
+    if m.is_empty():
+        raise ValueError(f"{run_dir.name}: t0 = {t0} 이전 weight_norm 이 없다")
+    return float(m.sort("step")["weight_norm"][-1])
+
+
+def load_rows(
+    root: Path,
+    prefixes: list[str],
+    counts: Callable[[dict, int], tuple[int, int]] = param_counts,
+) -> list[Row]:
+    """끝난 run 을 H2 의 행으로 묶는다 — D-002 (사전등록 4절의 설명 변수를 읽는 입구).
+
+    시간 · 사건은 H3 와 같은 ``density.load`` 에서, 조건은 아키텍처 × ρ.
+    ``ceff.json`` (``scripts/measure_ceff.py``) 이 없는 run 은 뺀다.
+    """
+    rows, cache = [], {}
+    for rec in density.load(root, prefixes):
+        d = root / "experiments" / "runs" / rec.run_id
+        if not (d / "ceff.json").exists():
+            continue
+        ce = json.loads((d / "ceff.json").read_text(encoding="utf-8"))
+        cfg = json.loads((d / "config.json").read_text(encoding="utf-8"))
+        summ = json.loads((d / "summary.json").read_text(encoding="utf-8"))
+        p = int(cfg["data"]["p"])
+        key = json.dumps([cfg["model"], p], sort_keys=True)
+        if key not in cache:
+            cache[key] = counts(cfg["model"], p)
+        total, active = cache[key]
+        cov = {
+            "log_total_params": math.log(total),
+            "log_train_frac": math.log(cfg["data"]["split"]["fractions"]["train"]),
+            "log_lr": math.log(cfg["train"]["lr"]),
+            "log_wd": math.log(cfg["train"]["weight_decay"]),
+            "log_wnorm_t0": math.log(_wnorm_at(d, int(summ["t0"]))),
+            "log_active_params": math.log(active),
+            "E": float(ce["E"]),
+            "log_paths": float(ce["log_paths"]),
+            "sum_u": float(ce["sum_u"]),
+            "sum_ub": float(ce["sum_ub"]),
+            "log1p_c_eff": math.log1p(float(ce["c_eff"])),
+        }
+        rows.append(Row(f"{rec.arch}:{rec.rho:g}", float(rec.time), rec.g, cov))
+    return rows
