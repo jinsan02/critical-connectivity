@@ -1,0 +1,109 @@
+{
+  "run_id": "p2_exp02_cross_r0_i0m0o0",
+  "status": "ok",
+  "note": "checkpoints/ 는 git 밖(본체 디스크)에 있다. sha256 으로 원본을 확인한다.",
+  "files": [
+    {
+      "path": "experiments/runs/p2_exp02_cross_r0_i0m0o0/config.json",
+      "bytes": 1709,
+      "mtime_ns": 1795854834143732600,
+      "sha256": "3c81720182d51ec891dde0f7a272845ebf24094cae3e8dcd5664f622d1dbbfcd"
+    },
+    {
+      "path": "experiments/runs/p2_exp02_cross_r0_i0m0o0/summary.json",
+      "bytes": 1268,
+      "mtime_ns": 1795854834143732600,
+      "sha256": "28518df6e6f05142e0b7bab078655d9669387673d905c02c8ad7f46a24412caf"
+    },
+    {
+      "path": "experiments/runs/p2_exp02_cross_r0_i0m0o0/metrics.parquet",
+      "bytes": 55080,
+      "mtime_ns": 1795854834143732600,
+      "sha256": "aaf763a553fbf08dd756915f8ac5b1bf6c838793d34cbf255ec6f84d04b1cdac"
+    },
+    {
+      "path": "experiments/runs/p2_exp02_cross_r0_i0m0o0/snapshots.json",
+      "bytes": 1156,
+      "mtime_ns": 1795854242144065800,
+      "sha256": "9649184d3477e4f56315e4dae00daefdd6d6da86c48f6885d119325fc96e6019"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/final.pt",
+      "bytes": 135676057,
+      "mtime_ns": 1795854834046116800,
+      "sha256": "46e538c80b017444a8c6c9a13ae82c1a7c128d01c0480a6c679071e08cc8c529"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_001000.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795852574334951500,
+      "sha256": "bf2e56376c574c495739377ed6558b7cd30bd9e6c204b3cd9815bc41cf6bf7cb"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_002000.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795852596742203400,
+      "sha256": "c036047244b5460fab22e78119df3dd3542cb6b9ea881a014602401f9f5854ec"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_003800.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795852636955194500,
+      "sha256": "a74d48961a3200d18552824d840dc28b2034f0be663b39ed31d457743a28d244"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_005000.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795852663706871600,
+      "sha256": "486b0b71268f5c42f0d8324077d79d0db756025fa132a17648c72b161bdb0674"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_010000.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795852788879610800,
+      "sha256": "db16b66165c21132a52407b8392669f92e8e702e044e8923e14e46a2d765e01c"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_020000.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795853012480604400,
+      "sha256": "4b023a6b2f7c71f43ae9ba86fa92184070bbf3e412818c55a433b817148f0f82"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_036900.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795853391563896000,
+      "sha256": "fe5d0057a3e4b20b7d23bf4a570c07697e63ea9aab7a7736455224a2c233bd0c"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_050000.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795853685521245500,
+      "sha256": "e46a0e43df06e789e9e2f6b52a41422232e5245d9f3c14371e48173d3f41ac7a"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_054100.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795853777548864000,
+      "sha256": "2393b1055665c66810e34e03e66b2ea28b885463c00a15e676e50c68a1193663"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_062400.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795853964286540000,
+      "sha256": "d9370417aad0c0c3dfb57d0668ae5a1c9b725b9374e5a519601905d9cde2a8bd"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/snap_074800.pt",
+      "bytes": 135748961,
+      "mtime_ns": 1795854242142067800,
+      "sha256": "1a768f3b6d68b79a496daefc70e980b1d39790b9db4d432a169552a01dde96c0"
+    },
+    {
+      "path": "checkpoints/p2_exp02_cross_r0_i0m0o0/t0.pt",
+      "bytes": 135634453,
+      "mtime_ns": 1795852596590606100,
+      "sha256": "5d41ee172eb1fa2cf7ee6bb59b1dd5cc691d084a3fe39c8af9f6c11727fcd0a4"
+    }
+  ]
+}

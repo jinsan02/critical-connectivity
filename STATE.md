@@ -4,8 +4,8 @@
 
 ## 지금
 
-- 마지막 갱신: 2026-11-28
-- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). Gate 1 남은 것: 공식 처리량 측정(측정 전 정리 승인). 다음은 Gate 2.5
+- 마지막 갱신: 2026-11-29
+- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). Gate 1 남은 것: 공식 처리량 측정(측정 전 정리 승인). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), P3 진행 중, 다음 P4 (160회)
 - 대상 환경: 본체 desktop-5070 (RTX 5070 Ti 16GB, `C:\critical-connectivity`, conda `critconn`) — 실측 `env/hw-20261125.md`
 - 주 실행자: 사람 + Claude Code · Codex
 
@@ -17,7 +17,7 @@
 | 환경 구축 | E0 | 완료 | `critconn` 설치, 버전 고정, `env/hw-*.md`, 본체 verify 통과 | `env/hw-20261125.md`, `env/install-critconn-20261125-try*.log` |
 | Gate 1 | G1 | 진행 중 | 파라미터 수 · 분할 무결성 · 숫자 빈도 pytest, 1K 스텝 처리량 · VRAM · 동시 수 실측 | 기획서 §12B-7, §15.1 |
 | Gate 2 | G2 | 완료 | R1 10 Seeds 중 8개 이상 Grokking, R2 우연 수준 | 원장 `p0_r1_*` · `p0_r2_*` (16 run), 이슈 #12 |
-| Gate 2.5 | G2.5 | 미착수 | $S_{\max}$ · 하이퍼파라미터 확정, 사전등록 · `prereg-v1` | §17 |
+| Gate 2.5 | G2.5 | 완료 | $S_{\max}$ · 하이퍼파라미터 확정, 사전등록 · `prereg-v1` | §17 |
 | Gate 3~7 | G3–G7 | 미착수 | 기획서 §17 | §17 |
 
 ## 다음 할 일
@@ -31,9 +31,10 @@
 4. ~~원장 열 · run_id 규칙 확정~~ → `feat/ledger-record` (LEDGER_SCHEMA v1, 학습 스크립트가 원장 행을 씀). ~~Gate 2 — R1 10 Seeds (P0) · R2 음성 대조~~ → `exp/p0-gate2` 통과 (R1 10/10, T-011 git_dirty 수정)
 5. (보조) EXP-11 학습 나이테 MVP — Pythia-160M 공개 체크포인트 8개 (기획서 v0.6 §28.6). 다운로드 승인 전에는 시작하지 않는다 (열린 질문 10)
 6. 파일럿 P1 — 설계 `docs/p1-pilot.md` (7종 × 12회 = 84). ~~84회 완료~~ (2026-11-28). 선택 확정 (`docs/p1-pilot.md` 9절): B-1 h11 · B-2 h12 · B-3 h11 · B-4 h04 · B-5 h11 · B-6 h12 · Cross-Model h05, 모두 wd 1.0. ~~지속 창 수정~~ (`early_stop.py` `max_window` · `confirm_extension`)
-7. **P2 1차 밀도 탐색 진행 중** (2026-11-28 16:55 시작, 60회, 상한 약 44시간) — 설계 `docs/p2-design.md`. **결과는 `prereg-v1` 태그 전까지 열어 보지 않는다** (진행 수 · 오류만 확인)
+7. ~~P2 1차 밀도 탐색~~ (2026-11-29 11:18 완료, 60회 실패 0) — 결과 `reports/p2/README.md`. Cross-Model 은 ρ 6% 이하 7/18 · 10% 이상 12/12 Grokking, B-5 29/30. P2 만의 H3 중간 값 ΔAIC −0.30 (판정은 P2 ∪ P4)
 8. ~~Gate 2.5 사전등록~~ — `docs/preregistration.md` 확정, 태그 `prereg-v1` (2026-11-28). 이후 동결 파일 변경은 `Deviation:` + `docs/deviation_log.md`
-9. P2 가 끝나면: `scripts/measure_ceff.py --prefix p2_exp02_` → `scripts/analyze_density.py --prefix p2_exp02_` → 사전등록 6절로 P4 밀도 결정, P3 대기열 `configs/queue/p3.yaml` (60회) 띄우기
+9. ~~P2 뒤 $C_{eff}$ · 분석 · P4 밀도~~ → P4 ρ = 간선 24 · 28 · 33 · 39개 (`configs/queue/p4.yaml`, 160회). **P3 진행 중** (`configs/queue/p3.yaml`, 60회), 끝나면 P4
+10. P4 분석 전: H2 입력(run 행 = ceff.json + summary)을 묶는 코드가 없다 — 동결 파일에 넣으면 `Deviation` 필요
 
 ## 사람에게 요청한 것
 
@@ -94,6 +95,7 @@
 | 2026-11-28 | P2 를 사전등록보다 먼저 띄우고, `prereg-v1` 태그 전까지 결과(Grokking 여부 · 곡선 · 판정)를 열어 보지 않는다. 진행 확인은 진행 수 · 오류만 | 사람 결정 (권장안) — GPU 를 쉬지 않으면서 '데이터를 보기 전 동결' (§17) 을 지킨다. 사전등록 문서에 이 순서를 적는다 |
 | 2026-11-28 | 사전등록 8절: P3 해시 = B-6 h12, 고정 무작위 = Cross-Model h05 설정 · H7 은 P7 전 `prereg-v2` · M2 = log ‖w‖ at $t_0$ · 일정 P1 실측 기준 · 동결 파일 변경에 `Deviation:` 훅 강제 (열린 질문 5 해소) | 사람 결정 (권장안 다섯 가지) — `docs/preregistration.md` 8절 |
 | 2026-11-28 | 사전등록 확정 · 태그 `prereg-v1`. P2 결과 가림 해제 | §17 Gate 2.5 |
+| 2026-11-29 | P4 밀도 = 간선 24 · 28 · 33 · 39개 (두 아키텍처 같음). Cross-Model 중도절단 9/30 = 30% 는 6절 '넘으면' 에 해당하지 않아 $S_{\max}$ 그대로. P3 를 먼저, P4 는 그 뒤 | 사전등록 6절 규칙 그대로 (`reports/p2/README.md` 3절), 사람 결정 '진행' |
 | 2026-11-28 | P2 는 그대로 진행. Router 붕괴 표시를 사용률 기준으로 바꾼다 (D-001) | 사람 결정 (권장안) — P2 ρ 0 · 2 · 3% Cross-Model 이 첫 층 한 블록으로 몰림 (P1 ρ 100% 는 블록 6~8개). 원래 엔트로피 기준은 이를 놓친다. P2 를 멈추고 Router 를 바꾸면 모델 정의가 바뀌어 P1 재조율 · 재등록 · 재실행이 필요 |
 | 2026-11-27 | 실험 산출물은 모두 모은다: 지표 Parquet 은 run 폴더로 복사해 record 커밋에 넣고(run 하나에 수십 KB), 가중치는 본체 디스크에 두고 목록 · sha256 만 커밋, 대기열 로그도 커밋 | 사람 요청 (나중 전체 분석) — .gitignore 의 '지표 Parquet 은 git 밖' 방침을 run 폴더 사본으로 보완 |
 | 2026-11-27 | 학습 중간 가중치(스냅샷) 8개를 더 남긴다: 스텝 1K · 2K · 5K · 10K · 20K · 50K, 평가 정확도가 처음 50% 를 넘는 스텝(Grokking 직전), Grokking 후보 + 5K. `configs/train/*.yaml` 의 `snapshots`. 지금 도는 P1 2단계에는 적용되지 않고 다음 대기열부터 | 사람 결정 (권장안) — 기획서 §22.1 '궤적 스냅샷 정책은 Gate 2.5 전에', EXP-11 · 층별 변화 분석용. 64M급 run 하나 약 1GB 추가, P2~P7 약 420GB (디스크 여유 1.47TB) |
@@ -114,6 +116,7 @@
 
 ## 최근 변경
 
+- 2026-11-29 · Claude Code · **P2 완료** 기록 (`record/p2-exp02`): 60회 원장 · 산출물 · $C_{eff}$, 사전등록 분석 중간 값 · 탐색 지표 (`reports/p2/`), 그림 2묶음, P4 대기열 160회, P3 시작
 - 2026-11-28 · Claude Code · D-001 Router 붕괴 표시 (사용률 기준, `density.router_collapse`, 보고서 L2 열, 테스트). P1 탐색 분석 보고서 `reports/p1-eda/`
 - 2026-11-28 · Claude Code · **사전등록 확정** (`docs/prereg-v1`): 8절 결정 반영, `Deviation:` 커밋 훅(`FROZEN_PATHS`), P3 대기열 60회, COMMIT_CONVENTION 트레일러
 - 2026-11-28 · Claude Code · 사전등록 초안 (`feat/prereg`): 가설 위계 · L1 사건 · $t_0$ 설명 변수 · 분석 절차 · P4 밀도 선택 규칙, 분석 코드(생존 · Weibull AFT · 계단 변화점 + 모수 Bootstrap 우도비 · 군집 Bootstrap · TOST · Holm · LOCO C-index · $C_{eff}$ 측정), 결과 가림 장치, 합성 자료 테스트, `docs/deviation_log.md`
