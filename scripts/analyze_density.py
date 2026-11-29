@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.analysis import density  # noqa: E402
+from src.analysis import density, prediction, stats  # noqa: E402
 
 BLIND_PREFIXES = ("p2_", "p4_")
 ARCHS = ("cross", "pmix")  # 주 아키텍처 (H3 는 cross, H1 은 cross 대 pmix)
@@ -35,7 +36,12 @@ def fmt(v, nd=0):
     return f"{v:,.{nd}f}"
 
 
-def report(recs: list[density.Rec], n_boot: int, n_boot_lr: int) -> str:
+def report(
+    recs: list[density.Rec],
+    n_boot: int,
+    n_boot_lr: int,
+    rows: list[prediction.Row] | None = None,
+) -> str:
     L = ["# 밀도 실험 분석 (사전등록 5절)", ""]
     L += [
         "## L2 조건별",
@@ -66,12 +72,30 @@ def report(recs: list[density.Rec], n_boot: int, n_boot_lr: int) -> str:
             f" → ΔAIC {h.delta_aic:.2f} (기준 ≥ {density.DELTA_AIC_MIN:g})",
             f"  - 우도비 p = {h.p_value:.4f} (귀무 {h.null_model}, 모수 Bootstrap {n_boot_lr}회)",
         ]
-    if "cross" in pvals:
+    L += ["", "## L3 H2 예측 (사전등록 5.3, D-002)", ""]
+    if rows:
+        r2 = prediction.h2(rows, n_boot)
         L += [
-            "",
-            "Holm 보정은 H2 의 p값과 함께 한 가족으로 한다 (사전등록 5.4)."
-            " H3 단독 p값만 위에 적는다.",
+            f"- run {len(rows)}개 · 조건 {len({r.cond for r in rows})}개 (leave-one-condition-out)",
+            "- C-index: "
+            + " · ".join(f"{m} {v:.3f}" for m, v in r2.c_index.items() if not math.isnan(v)),
+            f"- M* = {r2.best}. Δ = C(M* + M8) − C(M*) = {r2.delta:+.3f},"
+            f" 조건 단위 Bootstrap 95% CI {r2.ci[0]:+.3f} ~ {r2.ci[1]:+.3f},"
+            f" 단측 p = {r2.p_value:.4f}",
         ]
+        if "cross" in pvals:
+            sig = stats.holm({"H2": r2.p_value, "H3": pvals["cross"]})
+            word = {True: "유의", False: "유의하지 않음"}
+            L += [
+                "",
+                "## Holm 보정 {H2, H3} (α = 0.05, 사전등록 5.4)",
+                "",
+                f"- H3 (cross): p = {pvals['cross']:.4f} → {word[sig['H3']]}",
+                f"- H2: p = {r2.p_value:.4f} → {word[sig['H2']]}",
+                "- 지지 판정은 이 결과와 각 가설의 다른 조건(ΔAIC · CI)을 함께 본다 (사전등록 1절)",
+            ]
+    else:
+        L += ["- `ceff.json` 이 있는 run 이 없어 계산하지 않았다 (`scripts/measure_ceff.py`)"]
     if len(present) == 2:
         eq, lo, hi, nan = density.h1(recs, "cross", "pmix", n_boot)
         L += [
@@ -107,7 +131,8 @@ def main(argv: list[str] | None = None) -> int:
     if not recs:
         print("끝난 run 이 없다", file=sys.stderr)
         return 1
-    text = report(recs, args.n_boot, args.n_boot_lr)
+    rows = prediction.load_rows(args.root, args.prefix)
+    text = report(recs, args.n_boot, args.n_boot_lr, rows)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(text, encoding="utf-8")

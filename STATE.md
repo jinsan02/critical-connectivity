@@ -34,7 +34,9 @@
 7. ~~P2 1차 밀도 탐색~~ (2026-11-29 11:18 완료, 60회 실패 0) — 결과 `reports/p2/README.md`. Cross-Model 은 ρ 6% 이하 7/18 · 10% 이상 12/12 Grokking, B-5 29/30. P2 만의 H3 중간 값 ΔAIC −0.30 (판정은 P2 ∪ P4)
 8. ~~Gate 2.5 사전등록~~ — `docs/preregistration.md` 확정, 태그 `prereg-v1` (2026-11-28). 이후 동결 파일 변경은 `Deviation:` + `docs/deviation_log.md`
 9. ~~P2 뒤 $C_{eff}$ · 분석 · P4 밀도~~ → P4 ρ = 간선 24 · 28 · 33 · 39개 (`configs/queue/p4.yaml`, 160회). **P3 진행 중** (`configs/queue/p3.yaml`, 60회), 끝나면 P4
-10. P4 분석 전: H2 입력(run 행 = ceff.json + summary)을 묶는 코드가 없다 — 동결 파일에 넣으면 `Deviation` 필요
+10. ~~H2 입력 코드~~ → D-002 `prediction.load_rows`, 보고서 H2 · Holm 절
+11. P3 → P4 자동 이어 띄우기: 본체 대기 프로세스(`C:/Users/Public/chain_p4.ps1`, 로그 `experiments/logs/chain-p4-*.log`)가 P3 대기열 종료를 기다려 `p4.yaml` 을 띄운다. 본체가 재부팅되면 대기 프로세스도 사라진다
+12. P4 보고서에 탐색 지표: Val 95% 첫 도달 시점의 생존 분석 · Train 붕괴 횟수 (판정에 쓰지 않음, 안건 4)
 
 ## 사람에게 요청한 것
 
@@ -95,6 +97,7 @@
 | 2026-11-28 | P2 를 사전등록보다 먼저 띄우고, `prereg-v1` 태그 전까지 결과(Grokking 여부 · 곡선 · 판정)를 열어 보지 않는다. 진행 확인은 진행 수 · 오류만 | 사람 결정 (권장안) — GPU 를 쉬지 않으면서 '데이터를 보기 전 동결' (§17) 을 지킨다. 사전등록 문서에 이 순서를 적는다 |
 | 2026-11-28 | 사전등록 8절: P3 해시 = B-6 h12, 고정 무작위 = Cross-Model h05 설정 · H7 은 P7 전 `prereg-v2` · M2 = log ‖w‖ at $t_0$ · 일정 P1 실측 기준 · 동결 파일 변경에 `Deviation:` 훅 강제 (열린 질문 5 해소) | 사람 결정 (권장안 다섯 가지) — `docs/preregistration.md` 8절 |
 | 2026-11-28 | 사전등록 확정 · 태그 `prereg-v1`. P2 결과 가림 해제 | §17 Gate 2.5 |
+| 2026-11-29 | 안건 다섯 가지 권장안: ① P4 S_max 100K 그대로 (Cross-Model 중도절단 9/30 = 30% 는 '넘으면' 이 아님) ② H2 입력 코드는 동결 파일에 D-002 로 ③ P3 가 끝나면 P4 를 자동으로 이어 띄움 ④ 저밀도 불안정 · B-5 반-Grokking 은 P4 보고서에 탐색 지표로 ⑤ main 에 직접 올리는 문서 커밋도 PR 또는 `docs(docs): …` 형식 | 사람 결정 (권장안) |
 | 2026-11-29 | P4 밀도 = 간선 24 · 28 · 33 · 39개 (두 아키텍처 같음). Cross-Model 중도절단 9/30 = 30% 는 6절 '넘으면' 에 해당하지 않아 $S_{\max}$ 그대로. P3 를 먼저, P4 는 그 뒤 | 사전등록 6절 규칙 그대로 (`reports/p2/README.md` 3절), 사람 결정 '진행' |
 | 2026-11-28 | P2 는 그대로 진행. Router 붕괴 표시를 사용률 기준으로 바꾼다 (D-001) | 사람 결정 (권장안) — P2 ρ 0 · 2 · 3% Cross-Model 이 첫 층 한 블록으로 몰림 (P1 ρ 100% 는 블록 6~8개). 원래 엔트로피 기준은 이를 놓친다. P2 를 멈추고 Router 를 바꾸면 모델 정의가 바뀌어 P1 재조율 · 재등록 · 재실행이 필요 |
 | 2026-11-27 | 실험 산출물은 모두 모은다: 지표 Parquet 은 run 폴더로 복사해 record 커밋에 넣고(run 하나에 수십 KB), 가중치는 본체 디스크에 두고 목록 · sha256 만 커밋, 대기열 로그도 커밋 | 사람 요청 (나중 전체 분석) — .gitignore 의 '지표 Parquet 은 git 밖' 방침을 run 폴더 사본으로 보완 |
@@ -116,6 +119,7 @@
 
 ## 최근 변경
 
+- 2026-11-29 · Claude Code · D-002 H2 입력 (`prediction.load_rows` · `param_counts`, 보고서 H2 · Holm 절, 테스트), 안건 다섯 가지 결정 기록, P3 → P4 자동 이어 띄우기
 - 2026-11-29 · Claude Code · **P2 완료** 기록 (`record/p2-exp02`): 60회 원장 · 산출물 · $C_{eff}$, 사전등록 분석 중간 값 · 탐색 지표 (`reports/p2/`), 그림 2묶음, P4 대기열 160회, P3 시작
 - 2026-11-28 · Claude Code · D-001 Router 붕괴 표시 (사용률 기준, `density.router_collapse`, 보고서 L2 열, 테스트). P1 탐색 분석 보고서 `reports/p1-eda/`
 - 2026-11-28 · Claude Code · **사전등록 확정** (`docs/prereg-v1`): 8절 결정 반영, `Deviation:` 커밋 훅(`FROZEN_PATHS`), P3 대기열 60회, COMMIT_CONVENTION 트레일러
