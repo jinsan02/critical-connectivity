@@ -1,0 +1,12 @@
+{
+ "run_id": "p2_exp02_pmix_r0_i0m0o0",
+ "checkpoint": "t0",
+ "step": 200,
+ "base_loss": 5.392298439990701,
+ "E": 0.0,
+ "sum_u": 0,
+ "sum_ub": 0,
+ "c_eff": 0,
+ "edges": [],
+ "log_paths": 2.0794415416798357
+}
