@@ -77,6 +77,14 @@ git config user.email <GitHub 계정 이메일>
 - 긴 작업(설치 · 학습)은 출력을 본체의 로그 파일로 보내고, 노트북은 백그라운드로 기다린다. 끝난 뒤 로그를 읽는다.
 - PowerShell 5.1 의 `*>>` 리디렉션은 UTF-16 으로 쓴다. 로그는 `2>&1 | ForEach-Object { "$_" } | Out-File -Append -Encoding utf8` 로 남긴다.
 - `.ps1` 파일은 **UTF-8 BOM** 으로 저장한다. BOM 이 없으면 시스템 코드 페이지가 CP949 인 PC(노트북)의 PowerShell 5.1 이 한국어를 잘못 읽어 구문 오류가 난다. `tests/test_hooks.py` 가 검사한다.
+- **이름 충돌 — 외부 명령을 감싸는 함수는 다른 이름으로 짓는다.** PowerShell 은 같은 이름이면 외부 프로그램보다 함수를 먼저 실행한다. `function git { git ... }` 처럼 감싸면 함수가 자기 자신을 다시 불러 재귀에 빠진다. 이름은 `동사-명사` 로 따로 짓고, 안에서는 실행 파일을 확장자까지 적어 부른다.
+
+  ```powershell
+  function Invoke-Git { & git.exe @args }
+  Invoke-Git status --short
+  ```
+
+- **새 래퍼 · 원격 스크립트의 첫 실행에는 시간 제한을 둔다.** 노트북에서 `timeout 120 ssh desktop-5070 ...` 처럼 감싸거나 에이전트 도구의 timeout 을 짧게 준다. 재귀가 다시 생겨도 아무 출력 없이 멈춰 있지 않고, 제한 시간에 끊겨 드러난다. 문제없이 끝나는 것을 본 뒤에 긴 작업으로 돌린다.
 - 본체에서 커밋 · push 할 때는 본체의 훅(전체 Python 검사)과 deploy key(4절)를 쓴다. 노트북에서 고친 파일을 `scp` 로 덮어쓴 뒤 본체에서 커밋할 수도 있다.
 
 ## 7. 저장소 보호 (GitHub ruleset)
