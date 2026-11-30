@@ -4,8 +4,8 @@
 
 ## 지금
 
-- 마지막 갱신: 2026-11-29
-- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). Gate 1 남은 것: 공식 처리량 측정(측정 전 정리 승인). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), P3 진행 중, 다음 P4 (160회)
+- 마지막 갱신: 2026-11-30
+- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). Gate 1 남은 것: 공식 처리량 측정(측정 전 정리 승인). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), P4 진행 중 (160회, 11-30 06:10 시작)
 - 대상 환경: 본체 desktop-5070 (RTX 5070 Ti 16GB, `C:\critical-connectivity`, conda `critconn`) — 실측 `env/hw-20261125.md`
 - 주 실행자: 사람 + Claude Code · Codex
 
@@ -31,11 +31,13 @@
 4. ~~원장 열 · run_id 규칙 확정~~ → `feat/ledger-record` (LEDGER_SCHEMA v1, 학습 스크립트가 원장 행을 씀). ~~Gate 2 — R1 10 Seeds (P0) · R2 음성 대조~~ → `exp/p0-gate2` 통과 (R1 10/10, T-011 git_dirty 수정)
 5. (보조) EXP-11 학습 나이테 MVP — Pythia-160M 공개 체크포인트 8개 (기획서 v0.6 §28.6). 다운로드 승인 전에는 시작하지 않는다 (열린 질문 10)
 6. 파일럿 P1 — 설계 `docs/p1-pilot.md` (7종 × 12회 = 84). ~~84회 완료~~ (2026-11-28). 선택 확정 (`docs/p1-pilot.md` 9절): B-1 h11 · B-2 h12 · B-3 h11 · B-4 h04 · B-5 h11 · B-6 h12 · Cross-Model h05, 모두 wd 1.0. ~~지속 창 수정~~ (`early_stop.py` `max_window` · `confirm_extension`)
-7. ~~P2 1차 밀도 탐색~~ (2026-11-29 11:18 완료, 60회 실패 0) — 결과 `reports/p2/README.md`. Cross-Model 은 ρ 6% 이하 7/18 · 10% 이상 12/12 Grokking, B-5 29/30. P2 만의 H3 중간 값 ΔAIC −0.30 (판정은 P2 ∪ P4)
+7. ~~P2 1차 밀도 탐색~~ (2026-11-29 11:18 완료, 60회 실패 0) — 결과 `reports/p2/README.md`. Cross-Model 은 ρ 6% 이하 9/18 (C-015 정정) · 10% 이상 12/12 Grokking, B-5 29/30. P2 만의 H3 중간 값 ΔAIC −0.30 (판정은 P2 ∪ P4)
 8. ~~Gate 2.5 사전등록~~ — `docs/preregistration.md` 확정, 태그 `prereg-v1` (2026-11-28). 이후 동결 파일 변경은 `Deviation:` + `docs/deviation_log.md`
-9. ~~P2 뒤 $C_{eff}$ · 분석 · P4 밀도~~ → P4 ρ = 간선 24 · 28 · 33 · 39개 (`configs/queue/p4.yaml`, 160회). **P3 진행 중** (`configs/queue/p3.yaml`, 60회), 끝나면 P4
+9. ~~P2 뒤 $C_{eff}$ · 분석 · P4 밀도~~ → P4 ρ = 간선 24 · 28 · 33 · 39개 (`configs/queue/p4.yaml`, 160회). ~~P3~~ (2026-11-30 06:03 완료, 60회 실패 0) — 결과 `reports/p3/README.md`. 해시 29/30 · 고정 무작위 30/30 Grokking (학습 Router 21/30). H6(탐색)과 반대 방향: 고정 무작위 Router 의 $T_{grok}$ 이 학습 Router 의 ×0.25
 10. ~~H2 입력 코드~~ → D-002 `prediction.load_rows`, 보고서 H2 · Holm 절
-11. P3 → P4 자동 이어 띄우기: 본체 대기 프로세스(`C:/Users/Public/chain_p4.ps1`, 로그 `experiments/logs/chain-p4-*.log`)가 P3 대기열 종료를 기다려 `p4.yaml` 을 띄운다. 본체가 재부팅되면 대기 프로세스도 사라진다
+11. P3 → P4 자동 이어 띄우기: 본체 대기 프로세스(`C:/Users/Public/chain_p4.ps1`, 로그 `experiments/logs/chain-p4-*.log`)가 P3 대기열 종료를 기다려 `p4.yaml` 을 띄운다. 본체가 재부팅되면 대기 프로세스도 사라진다. → 11-30 06:10 P4 시작 확인 (`experiments/logs/chain-p4-20261129-1228.log`)
+13. P4 가 끝나면: 라이브 트리를 main 으로, `measure_ceff --prefix p4_exp02_`, `analyze_density --prefix p2_exp02_ --prefix p4_exp02_` (H3 · H2 · H1 확증), 탐색 지표(12), P4 보고서
+14. P3 열린 질문: ρ 0 (교차 간선 없음) 에서도 Router 종류에 따라 $T_{grok}$ 이 다르다 — 이때 Router 가 무엇을 바꾸는지 확인 (`reports/p3/README.md` 3절)
 12. P4 보고서에 탐색 지표: Val 95% 첫 도달 시점의 생존 분석 · Train 붕괴 횟수 (판정에 쓰지 않음, 안건 4)
 
 ## 사람에게 요청한 것
@@ -119,6 +121,7 @@
 
 ## 최근 변경
 
+- 2026-11-30 · Claude Code · **P3 완료** 기록 (`record/p3-exp04`): 60회 원장 · 산출물 · $C_{eff}$, H6 효과 크기 · 탐색 지표 (`reports/p3/`), 그림 2묶음. P2 요약 숫자 정정 (ρ ≤ 6% 9/18, C-015)
 - 2026-11-29 · Claude Code · D-002 H2 입력 (`prediction.load_rows` · `param_counts`, 보고서 H2 · Holm 절, 테스트), 안건 다섯 가지 결정 기록, P3 → P4 자동 이어 띄우기
 - 2026-11-29 · Claude Code · **P2 완료** 기록 (`record/p2-exp02`): 60회 원장 · 산출물 · $C_{eff}$, 사전등록 분석 중간 값 · 탐색 지표 (`reports/p2/`), 그림 2묶음, P4 대기열 160회, P3 시작
 - 2026-11-28 · Claude Code · D-001 Router 붕괴 표시 (사용률 기준, `density.router_collapse`, 보고서 L2 열, 테스트). P1 탐색 분석 보고서 `reports/p1-eda/`
