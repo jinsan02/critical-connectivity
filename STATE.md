@@ -29,7 +29,7 @@
 3. ~~처리량 벤치마크 · Cross-Model 속도~~ → `upgrade/fast-step` 예비 실측 (T-009 해결: Cross-Model 6.9×, 동시 실행 이득 없음). 남은 것: 측정 전 정리(`prep-measure -Apply`, 사람 승인) 뒤 공식 측정 → 기획서 §15.1 확정
 3b. ~~학습 루프 + 작업 대기열 + 조기 종료~~ → `feat/train-loop` (Seed 묶음 학습은 아직 — R1 · Dense-8M 용, 필요하면 추가)
 4. ~~원장 열 · run_id 규칙 확정~~ → `feat/ledger-record` (LEDGER_SCHEMA v1, 학습 스크립트가 원장 행을 씀). ~~Gate 2 — R1 10 Seeds (P0) · R2 음성 대조~~ → `exp/p0-gate2` 통과 (R1 10/10, T-011 git_dirty 수정)
-5. (보조) EXP-11 학습 나이테 MVP — Pythia-160M 공개 체크포인트 8개 (기획서 v0.6 §28.6). 다운로드 완료 (11-30, `C:\exp11`, sha256 대조), 측정은 P4 뒤
+5. (보조) EXP-11 학습 나이테 MVP — Pythia-160M 공개 체크포인트 8개 (기획서 v0.6 §28.6). 다운로드 완료 (11-30, `C:\exp11`, sha256 대조). 측정 코드 `scripts/exp11_measure.py` (CPU 동작 확인: step1000 최고 탐지 점수 0.96), 전체 측정은 P4 뒤 GPU. 다음: head mean ablation · 그림 R1 · R2
 6. 파일럿 P1 — 설계 `docs/p1-pilot.md` (7종 × 12회 = 84). ~~84회 완료~~ (2026-11-28). 선택 확정 (`docs/p1-pilot.md` 9절): B-1 h11 · B-2 h12 · B-3 h11 · B-4 h04 · B-5 h11 · B-6 h12 · Cross-Model h05, 모두 wd 1.0. ~~지속 창 수정~~ (`early_stop.py` `max_window` · `confirm_extension`)
 7. ~~P2 1차 밀도 탐색~~ (2026-11-29 11:18 완료, 60회 실패 0) — 결과 `reports/p2/README.md`. Cross-Model 은 ρ 6% 이하 9/18 (C-015 정정) · 10% 이상 12/12 Grokking, B-5 29/30. P2 만의 H3 중간 값 ΔAIC −0.30 (판정은 P2 ∪ P4)
 8. ~~Gate 2.5 사전등록~~ — `docs/preregistration.md` 확정, 태그 `prereg-v1` (2026-11-28). 이후 동결 파일 변경은 `Deviation:` + `docs/deviation_log.md`
@@ -125,6 +125,7 @@
 
 ## 최근 변경
 
+- 2026-11-30 · Claude Code · EXP-11 측정 코드 (`src/analysis/rings.py` · `scripts/exp11_measure.py`), 본체 CPU 동작 확인
 - 2026-11-30 · Claude Code · P3 열린 질문 탐색: ρ 0 에서 Router 가 바꾸는 것은 체인 분배 (`reports/p3/routing.md`)
 - 2026-11-30 · Claude Code · 라이선스 (코드 MIT · 문서 CC BY 4.0), 보류 안건 결정 기록 (Gate 1 은 P4 뒤, EXP-11 다운로드, lockbox 는 prereg-v2 때)
 - 2026-11-30 · Claude Code · P1 · P2 · P3 통합 분석 (`reports/p123/`, 204 run, 탐색), T-015 B-5 비결정성
