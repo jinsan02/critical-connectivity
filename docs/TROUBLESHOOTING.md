@@ -18,6 +18,7 @@
 
 | # | 날짜 | 제목 | 영역 | 상태 |
 | --- | --- | --- | --- | --- |
+| T-016 | 11-30 | EXP-11 용 `conda create --clone critconn` 이 defaults 채널 이용약관 검사에서 멈춤 (T-002 재발) | env | 해결 (venv `--system-site-packages`) |
 | T-015 | 11-30 | B-5 Parallel-Mixing 은 같은 Seed · 같은 학습 설정이어도 첫 100 스텝부터 곡선이 달라짐 (Cross-Model 은 비트 단위로 같음) | conn · train | 토의 필요 |
 | T-014 | 11-28 | B-5 Parallel-Mixing 이 wd 0.1 에서 몸통 기울기를 잃고 출력이 정답 분포 평균에 고정됨 | conn · train | 보류 (원인 미확인, 고른 설정에는 없음) |
 | T-013 | 11-27 | 노트북 SSH 가 끊기자 그 안에서 띄운 P1 대기열의 노트북 작업이 exit 4 로 끝남 (본체 프로세스는 생존) | infra | 해결 (`scripts/launch_detached.ps1`, WMI) |
@@ -52,6 +53,18 @@
 ```
 
 ---
+
+## T-016 EXP-11 용 `conda create --clone critconn` 이 defaults 채널 이용약관 검사에서 멈춤 (T-002 재발)
+- 날짜 · 단계 · 영역: 2026-11-30 · EXP-11 MVP 준비 · env
+- 상태: 해결 — conda 대신 venv (`env/exp11/README.md`)
+### 발생 로그
+- `conda create -y -p C:\exp11\env --clone critconn --offline` → `CondaToSNonInteractiveError: Terms of Service have not been accepted` (repo.anaconda.com 의 main · r · msys2).
+- `--override-channels -c conda-forge` 와 conda-forge 만 적은 `CONDARC` 를 더해도 같은 오류가 났다.
+### 상황 분석
+- critconn 을 만들 때(T-002)는 `create -n … --override-channels -c conda-forge <패키지>` 로 피했다. `--clone` 경로는 이 옵션과 상관없이 시스템 설정의 defaults 채널 약관을 검사하는 것으로 보인다 (conda 코드는 확인하지 않음).
+- 약관 수락은 사람의 결정이라 에이전트가 하지 않는다.
+### 해결
+- critconn 의 Python 으로 `python -m venv --system-site-packages C:\exp11\venv` 를 만들고, 새 패키지 4개만 PyPI 에서 venv 에 설치했다. critconn 의 `pip freeze` 를 제약(`-c`)으로 걸어 기존 패키지 버전이 바뀌지 않게 했다. critconn 은 바뀌지 않는다 (P4 의 `env_sha256` 보존).
 
 ## T-015 B-5 Parallel-Mixing 은 같은 Seed · 같은 학습 설정이어도 첫 100 스텝부터 곡선이 달라짐
 - 날짜 · 단계 · 영역: 2026-11-30 · P1 ~ P3 통합 분석 · conn · train
