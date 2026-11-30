@@ -18,6 +18,7 @@
 
 | # | 날짜 | 제목 | 영역 | 상태 |
 | --- | --- | --- | --- | --- |
+| T-015 | 11-30 | B-5 Parallel-Mixing 은 같은 Seed · 같은 학습 설정이어도 첫 100 스텝부터 곡선이 달라짐 (Cross-Model 은 비트 단위로 같음) | conn · train | 토의 필요 |
 | T-014 | 11-28 | B-5 Parallel-Mixing 이 wd 0.1 에서 몸통 기울기를 잃고 출력이 정답 분포 평균에 고정됨 | conn · train | 보류 (원인 미확인, 고른 설정에는 없음) |
 | T-013 | 11-27 | 노트북 SSH 가 끊기자 그 안에서 띄운 P1 대기열의 노트북 작업이 exit 4 로 끝남 (본체 프로세스는 생존) | infra | 해결 (`scripts/launch_detached.ps1`, WMI) |
 | T-012 | 11-27 | 본체 critconn 에서 numpy 행렬곱이 0xC06D007F 로 프로세스째 죽음 (MKL · OpenMP) | env | 해결 (본체 사용자 환경 변수 SEQUENTIAL) |
@@ -51,6 +52,22 @@
 ```
 
 ---
+
+## T-015 B-5 Parallel-Mixing 은 같은 Seed · 같은 학습 설정이어도 첫 100 스텝부터 곡선이 달라짐
+- 날짜 · 단계 · 영역: 2026-11-30 · P1 ~ P3 통합 분석 · conn · train
+- 상태: 토의 필요 — 원인 미확인. 판정 run 을 무효로 하지 않는다
+### 발생 로그
+- `reports/p123/analyze.py` 2절: P1 선택 시도와 뒤 단계의 같은 조건(ρ 100% · init · mask Seed 0)을 비교했다.
+  - `p1_exp01_cross_r1-h05_i0m0o0` (8c167b1) 대 `p2_exp02_cross_r1_i0m0o0` (08e2409): 지표 253행이 모두 같고 $T_{grok}$ 5,200 도 같다.
+  - `p1_exp01_crosshash_r1-h12_i0m0o0` 대 `p3_exp04_crosshash_r1_i0m0o0`: $T_{grok}$ 49,100 로 같다.
+  - `p1_exp01_pmix_r1-h11_i0m0o0` 대 `p2_exp02_pmix_r1_i0m0o0`: **첫 평가(100 스텝)부터 Train · Val 정확도가 다르다.** $T_{grok}$ 은 3,300 대 6,200 이다.
+- 두 run 의 `config.json` 차이는 `train.early_stop.max_window` · `confirm_extension` 과 `train.snapshots.*` 뿐이다. P1 → P2 사이 `src/` 변경(354eb2d · 1dbc386)은 조기 종료 · 스냅샷 · 분석 코드다. 학습 경로를 바꾸는 변경이 아니다. 같은 변경을 거친 Cross-Model 은 비트 단위로 같다.
+### 상황 분석
+- B-5 만 다르므로, B-5 의 섞기 연산에 비결정적인 GPU 연산(예: atomic 덧셈을 쓰는 scatter · index_add 류)이 있을 가능성이 가장 크다. 확인하지 않았다. `torch.use_deterministic_algorithms` 는 저장소 어디에서도 켜지 않는다.
+- 확인 방법 (P4 를 방해하지 않을 때): 같은 B-5 설정으로 200 스텝을 저장소 밖(`--out` 임시 폴더)에서 2회 돌려 비교한다. 같으면 커밋 사이의 다른 차이를 찾는다. 다르면 `use_deterministic_algorithms(True)` 로 어느 연산인지 찾는다.
+### 영향
+- 무효 run 없음. B-5 의 Seed 간 변동에 실행 간 변동이 더해진다 (편향이 아니라 잡음). 'Seed 를 고정하면 다시 돌려도 같다' 는 재현 주장은 B-5 에는 성립하지 않는다. P4 보고서의 한계에 적는다.
+- 결정론을 켜면 결과가 바뀌므로, 사전등록 뒤에는 고치더라도 deviation 으로 다룬다 (P2 · P4 의 B-5 는 지금 코드로 끝까지 간다).
 
 ## T-014 B-5 Parallel-Mixing 이 wd 0.1 에서 몸통 기울기를 잃고 출력이 정답 분포 평균에 고정됨
 - 날짜 · 단계 · 영역: 2026-11-28 · P1 · conn · train

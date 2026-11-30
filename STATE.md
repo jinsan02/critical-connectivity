@@ -36,9 +36,10 @@
 9. ~~P2 뒤 $C_{eff}$ · 분석 · P4 밀도~~ → P4 ρ = 간선 24 · 28 · 33 · 39개 (`configs/queue/p4.yaml`, 160회). ~~P3~~ (2026-11-30 06:03 완료, 60회 실패 0) — 결과 `reports/p3/README.md`. 해시 29/30 · 고정 무작위 30/30 Grokking (학습 Router 21/30). H6(탐색)과 반대 방향: 고정 무작위 Router 의 $T_{grok}$ 이 학습 Router 의 ×0.25
 10. ~~H2 입력 코드~~ → D-002 `prediction.load_rows`, 보고서 H2 · Holm 절
 11. P3 → P4 자동 이어 띄우기: 본체 대기 프로세스(`C:/Users/Public/chain_p4.ps1`, 로그 `experiments/logs/chain-p4-*.log`)가 P3 대기열 종료를 기다려 `p4.yaml` 을 띄운다. 본체가 재부팅되면 대기 프로세스도 사라진다. → 11-30 06:10 P4 시작 확인 (`experiments/logs/chain-p4-20261129-1228.log`)
+12. P4 보고서에 탐색 지표: Val 95% 첫 도달 시점의 생존 분석 · Train 붕괴 횟수 (판정에 쓰지 않음, 안건 4)
 13. P4 가 끝나면: 라이브 트리를 main 으로, `measure_ceff --prefix p4_exp02_`, `analyze_density --prefix p2_exp02_ --prefix p4_exp02_` (H3 · H2 · H1 확증), 탐색 지표(12), P4 보고서
 14. P3 열린 질문: ρ 0 (교차 간선 없음) 에서도 Router 종류에 따라 $T_{grok}$ 이 다르다 — 이때 Router 가 무엇을 바꾸는지 확인 (`reports/p3/README.md` 3절)
-12. P4 보고서에 탐색 지표: Val 95% 첫 도달 시점의 생존 분석 · Train 붕괴 횟수 (판정에 쓰지 않음, 안건 4)
+15. P1 · P2 · P3 통합 분석 (`reports/p123/README.md`, 탐색): $C_{eff}$ 는 ρ 를 보정하면 시점 설명력이 사라짐 (H2 에 대한 신호), Router 학습이 저밀도 불안정과 함께 감. B-5 비결정성 T-015 — P4 뒤 200 스텝 2회 실행으로 확인
 
 ## 사람에게 요청한 것
 
@@ -121,6 +122,7 @@
 
 ## 최근 변경
 
+- 2026-11-30 · Claude Code · P1 · P2 · P3 통합 분석 (`reports/p123/`, 204 run, 탐색), T-015 B-5 비결정성
 - 2026-11-30 · Claude Code · **P3 완료** 기록 (`record/p3-exp04`): 60회 원장 · 산출물 · $C_{eff}$, H6 효과 크기 · 탐색 지표 (`reports/p3/`), 그림 2묶음. P2 요약 숫자 정정 (ρ ≤ 6% 9/18, C-015)
 - 2026-11-29 · Claude Code · D-002 H2 입력 (`prediction.load_rows` · `param_counts`, 보고서 H2 · Holm 절, 테스트), 안건 다섯 가지 결정 기록, P3 → P4 자동 이어 띄우기
 - 2026-11-29 · Claude Code · **P2 완료** 기록 (`record/p2-exp02`): 60회 원장 · 산출물 · $C_{eff}$, 사전등록 분석 중간 값 · 탐색 지표 (`reports/p2/`), 그림 2묶음, P4 대기열 160회, P3 시작
