@@ -29,7 +29,7 @@
 3. ~~처리량 벤치마크 · Cross-Model 속도~~ → `upgrade/fast-step` 예비 실측 (T-009 해결: Cross-Model 6.9×, 동시 실행 이득 없음). 남은 것: 측정 전 정리(`prep-measure -Apply`, 사람 승인) 뒤 공식 측정 → 기획서 §15.1 확정
 3b. ~~학습 루프 + 작업 대기열 + 조기 종료~~ → `feat/train-loop` (Seed 묶음 학습은 아직 — R1 · Dense-8M 용, 필요하면 추가)
 4. ~~원장 열 · run_id 규칙 확정~~ → `feat/ledger-record` (LEDGER_SCHEMA v1, 학습 스크립트가 원장 행을 씀). ~~Gate 2 — R1 10 Seeds (P0) · R2 음성 대조~~ → `exp/p0-gate2` 통과 (R1 10/10, T-011 git_dirty 수정)
-5. (보조) EXP-11 학습 나이테 MVP — Pythia-160M 공개 체크포인트 8개 (기획서 v0.6 §28.6). 다운로드 승인 전에는 시작하지 않는다 (열린 질문 10)
+5. (보조) EXP-11 학습 나이테 MVP — Pythia-160M 공개 체크포인트 8개 (기획서 v0.6 §28.6). 다운로드 완료 (11-30, `C:\exp11`, sha256 대조), 측정은 P4 뒤
 6. 파일럿 P1 — 설계 `docs/p1-pilot.md` (7종 × 12회 = 84). ~~84회 완료~~ (2026-11-28). 선택 확정 (`docs/p1-pilot.md` 9절): B-1 h11 · B-2 h12 · B-3 h11 · B-4 h04 · B-5 h11 · B-6 h12 · Cross-Model h05, 모두 wd 1.0. ~~지속 창 수정~~ (`early_stop.py` `max_window` · `confirm_extension`)
 7. ~~P2 1차 밀도 탐색~~ (2026-11-29 11:18 완료, 60회 실패 0) — 결과 `reports/p2/README.md`. Cross-Model 은 ρ 6% 이하 9/18 (C-015 정정) · 10% 이상 12/12 Grokking, B-5 29/30. P2 만의 H3 중간 값 ΔAIC −0.30 (판정은 P2 ∪ P4)
 8. ~~Gate 2.5 사전등록~~ — `docs/preregistration.md` 확정, 태그 `prereg-v1` (2026-11-28). 이후 동결 파일 변경은 `Deviation:` + `docs/deviation_log.md`
@@ -106,14 +106,17 @@
 | 2026-11-27 | 실험 산출물은 모두 모은다: 지표 Parquet 은 run 폴더로 복사해 record 커밋에 넣고(run 하나에 수십 KB), 가중치는 본체 디스크에 두고 목록 · sha256 만 커밋, 대기열 로그도 커밋 | 사람 요청 (나중 전체 분석) — .gitignore 의 '지표 Parquet 은 git 밖' 방침을 run 폴더 사본으로 보완 |
 | 2026-11-27 | 학습 중간 가중치(스냅샷) 8개를 더 남긴다: 스텝 1K · 2K · 5K · 10K · 20K · 50K, 평가 정확도가 처음 50% 를 넘는 스텝(Grokking 직전), Grokking 후보 + 5K. `configs/train/*.yaml` 의 `snapshots`. 지금 도는 P1 2단계에는 적용되지 않고 다음 대기열부터 | 사람 결정 (권장안) — 기획서 §22.1 '궤적 스냅샷 정책은 Gate 2.5 전에', EXP-11 · 층별 변화 분석용. 64M급 run 하나 약 1GB 추가, P2~P7 약 420GB (디스크 여유 1.47TB) |
 | 2026-11-27 | run_id = `<phase>_<exp>_<arch>_<변형>_i<init>m<mask>o<order>`, 학습 스크립트가 만든다 (arch 짧은 이름, 변형 `r<ρ>`/`base`, mask 없으면 `x`) | 사람 결정 (권장안, 열린 질문 3) — STRUCTURE 5절 |
+| 2026-11-30 | 라이선스: 코드 MIT, 문서 · 보고서 · 결과 CC BY 4.0 (`LICENSE` · `LICENSE-docs.md`). 열린 질문 6 해소 | 사람 결정 (권장안) |
+| 2026-11-30 | Gate 1 공식 처리량 측정은 P4 뒤 GPU 가 비면 한다. 측정 전 `env/prep-measure.ps1 -Apply`(전원 '고성능', 종료 목록 비어 있음), 끝나면 `-Restore` — 이 결정을 그때의 승인으로 본다 | 사람 결정 (권장안) |
+| 2026-11-30 | EXP-11 MVP: `EleutherAI/pythia-160m-deduped` step0 · 128 · 256 · 512 · 1000 · 2000 · 4000 · 16000 의 `model.safetensors` (Apache-2.0, pickle 형식 `.bin` 은 받지 않음)를 저장소 밖 `C:\exp11` 에 받는다. 패키지는 critconn 을 바꾸지 않는 venv(`--system-site-packages`)에 PyPI 로 설치. 실행은 P4 뒤 GPU | 사람 승인 — conda clone 은 defaults 채널 약관 검사에 걸려(T-002) venv 로 바꿈 |
+| 2026-11-30 | lockbox 내용(열린 질문 4)은 P4 뒤 `prereg-v2` 초안 때 정한다 | 사람 결정 (권장안) |
 
 ## 열린 질문
 
 | # | 정할 것 | 권장 | 막는 것 | 근거 |
 | --- | --- | --- | --- | --- |
-| 4 | lockbox 에 무엇을 넣나 (P7 외부 검증 설정 등) | Gate 2.5 에서 정함 | P7 | RULES 3 |
-| 6 | 라이선스 | 미정 — 없으면 공개 저장소라도 재사용 권한이 없다 | 외부 공개 · 인용 | 기획서 §22.1-4, §27.3 (GPL RFM 코드 사용 여부와 연동) |
-| 10 | EXP-11 MVP 실행 시점과 Pythia 체크포인트 다운로드(약 2.6GB) | Gate 1 벤치마크 뒤 | EXP-11 MVP | 기획서 v0.6 §22.1-9 |
+| 4 | lockbox 에 무엇을 넣나 (P7 외부 검증 설정 등) | P4 뒤 `prereg-v2` 초안 때 정함 (11-30 사람 결정) | P7 | RULES 3 |
+| 10 | EXP-11 MVP 실행 시점 | 다운로드 승인 · 완료 (11-30, safetensors FP32 8개 약 5.2GB — 기획서의 2.6GB 는 FP16 가정). 실행은 P4 뒤 | EXP-11 MVP | 기획서 v0.6 §22.1-9, §28.6 |
 
 ## 에이전트 사용
 
@@ -122,6 +125,7 @@
 
 ## 최근 변경
 
+- 2026-11-30 · Claude Code · 라이선스 (코드 MIT · 문서 CC BY 4.0), 보류 안건 결정 기록 (Gate 1 은 P4 뒤, EXP-11 다운로드, lockbox 는 prereg-v2 때)
 - 2026-11-30 · Claude Code · P1 · P2 · P3 통합 분석 (`reports/p123/`, 204 run, 탐색), T-015 B-5 비결정성
 - 2026-11-30 · Claude Code · **P3 완료** 기록 (`record/p3-exp04`): 60회 원장 · 산출물 · $C_{eff}$, H6 효과 크기 · 탐색 지표 (`reports/p3/`), 그림 2묶음. P2 요약 숫자 정정 (ρ ≤ 6% 9/18, C-015)
 - 2026-11-29 · Claude Code · D-002 H2 입력 (`prediction.load_rows` · `param_counts`, 보고서 H2 · Holm 절, 테스트), 안건 다섯 가지 결정 기록, P3 → P4 자동 이어 띄우기
