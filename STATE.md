@@ -38,7 +38,7 @@
 11. P3 → P4 자동 이어 띄우기: 본체 대기 프로세스(`C:/Users/Public/chain_p4.ps1`, 로그 `experiments/logs/chain-p4-*.log`)가 P3 대기열 종료를 기다려 `p4.yaml` 을 띄운다. 본체가 재부팅되면 대기 프로세스도 사라진다. → 11-30 06:10 P4 시작 확인 (`experiments/logs/chain-p4-20261129-1228.log`)
 12. P4 보고서에 탐색 지표: Val 95% 첫 도달 시점의 생존 분석 · Train 붕괴 횟수 (판정에 쓰지 않음, 안건 4)
 13. P4 가 끝나면: 라이브 트리를 main 으로, `measure_ceff --prefix p4_exp02_`, `analyze_density --prefix p2_exp02_ --prefix p4_exp02_` (H3 · H2 · H1 확증), 탐색 지표(12), P4 보고서
-14. P3 열린 질문: ρ 0 (교차 간선 없음) 에서도 Router 종류에 따라 $T_{grok}$ 이 다르다 — 이때 Router 가 무엇을 바꾸는지 확인 (`reports/p3/README.md` 3절)
+14. ~~P3 열린 질문: ρ 0 에서 Router 가 무엇을 바꾸나~~ → `reports/p3/routing.md` (탐색). ρ 0 은 Router 0 이 고른 체인 하나만 지나는 하드 분할이라, Router 가 입력을 몇 개 체인에 나누는지(유효 체인 수 $n_{eff}$)가 체인당 데이터 양을 정한다. 해시는 늘 8등분이라 가장 늦다. 모든 ρ 에서 처음 1,000 스텝의 $n_{eff}$ 가 ρ · Router 를 통제한 뒤에도 $T_{grok}$ 을 설명 (2배당 ×2.4, ΔAIC −13). 후속: P4 탐색 지표에 $n_{eff}$ 를 함께 적고, prereg-v2 에서 공변량 · Router 0 분배 고정 대조 실험을 검토
 15. P1 · P2 · P3 통합 분석 (`reports/p123/README.md`, 탐색): $C_{eff}$ 는 ρ 를 보정하면 시점 설명력이 사라짐 (H2 에 대한 신호), Router 학습이 저밀도 불안정과 함께 감. B-5 비결정성 T-015 — P4 뒤 200 스텝 2회 실행으로 확인
 
 ## 사람에게 요청한 것
@@ -125,6 +125,7 @@
 
 ## 최근 변경
 
+- 2026-11-30 · Claude Code · P3 열린 질문 탐색: ρ 0 에서 Router 가 바꾸는 것은 체인 분배 (`reports/p3/routing.md`)
 - 2026-11-30 · Claude Code · 라이선스 (코드 MIT · 문서 CC BY 4.0), 보류 안건 결정 기록 (Gate 1 은 P4 뒤, EXP-11 다운로드, lockbox 는 prereg-v2 때)
 - 2026-11-30 · Claude Code · P1 · P2 · P3 통합 분석 (`reports/p123/`, 204 run, 탐색), T-015 B-5 비결정성
 - 2026-11-30 · Claude Code · **P3 완료** 기록 (`record/p3-exp04`): 60회 원장 · 산출물 · $C_{eff}$, H6 효과 크기 · 탐색 지표 (`reports/p3/`), 그림 2묶음. P2 요약 숫자 정정 (ρ ≤ 6% 9/18, C-015)
