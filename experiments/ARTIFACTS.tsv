@@ -159,3 +159,63 @@ p2_exp02_pmix_r0_i2m2o0	ok	1	1	1	final grok snap_001000 snap_001800 snap_002000 
 p2_exp02_pmix_r1_i0m0o0	ok	1	1	1	final grok snap_001000 snap_001900 snap_002000 snap_005000 snap_010000 snap_011200 snap_020000 t0	1293.9	0	
 p2_exp02_pmix_r1_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_002900 snap_005000 snap_008300 snap_010000 snap_020000 t0	1293.9	0	
 p2_exp02_pmix_r1_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_002500 snap_005000 snap_010000 snap_015600 snap_020000 t0	1293.9	0	
+p3_exp04_crosshash_r0.01_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_034700 snap_046000 snap_050000 t0	1423.3	0	
+p3_exp04_crosshash_r0.01_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_013600 snap_020000 snap_034800 t0	1293.9	0	
+p3_exp04_crosshash_r0.01_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_018500 snap_020000 snap_035300 snap_050000 t0	1423.3	0	
+p3_exp04_crosshash_r0.02_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_029400 snap_045800 snap_050000 t0	1423.3	0	
+p3_exp04_crosshash_r0.02_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_015600 snap_020000 snap_036500 snap_050000 t0	1423.3	0	
+p3_exp04_crosshash_r0.02_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_018200 snap_020000 snap_050000 snap_053800 t0	1423.3	0	
+p3_exp04_crosshash_r0.03_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_027700 snap_050000 snap_082500 t0	1423.3	0	
+p3_exp04_crosshash_r0.03_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_015100 snap_020000 snap_025000 t0	1293.9	0	
+p3_exp04_crosshash_r0.03_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_019100 snap_020000 snap_035300 snap_050000 snap_051100 t0	1552.8	0	
+p3_exp04_crosshash_r0.04_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_018400 snap_020000 snap_033600 t0	1293.9	0	
+p3_exp04_crosshash_r0.04_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_008300 snap_010000 snap_020000 snap_028400 t0	1293.9	0	
+p3_exp04_crosshash_r0.04_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_014700 snap_020000 snap_032100 t0	1293.9	0	
+p3_exp04_crosshash_r0.06_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_008500 snap_010000 snap_019800 snap_020000 snap_026300 snap_033000 t0	1552.8	0	
+p3_exp04_crosshash_r0.06_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_009500 snap_010000 snap_020000 snap_026000 t0	1293.9	0	
+p3_exp04_crosshash_r0.06_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_012800 snap_020000 snap_023200 t0	1293.9	0	
+p3_exp04_crosshash_r0.1_i0m0o0	ok	1	1	1	final grok snap_001000 snap_001100 snap_002000 snap_005000 snap_010000 snap_018600 snap_020000 snap_042500 snap_050000 snap_057500 snap_066600 snap_075100 snap_092600 snap_099200 t0	2199.9	0	
+p3_exp04_crosshash_r0.1_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_003000 snap_005000 snap_010000 snap_016200 snap_020000 t0	1293.9	0	
+p3_exp04_crosshash_r0.1_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_007500 snap_010000 snap_020000 snap_022300 t0	1293.9	0	
+p3_exp04_crosshash_r0.25_i0m0o0	ok	1	1	1	final grok snap_000100 snap_001000 snap_002000 snap_005000 snap_010000 snap_016100 snap_020000 t0	1293.9	0	
+p3_exp04_crosshash_r0.25_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_003500 snap_005000 snap_010000 snap_020000 snap_021700 t0	1293.9	0	
+p3_exp04_crosshash_r0.25_i2m2o0	ok	1	1	1	final grok snap_000100 snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_050000 snap_057000 t0	1423.3	0	
+p3_exp04_crosshash_r0.5_i0m0o0	ok	1	1	1	final grok snap_000100 snap_001000 snap_002000 snap_005000 snap_007000 snap_010000 snap_020000 t0	1293.9	0	
+p3_exp04_crosshash_r0.5_i1m1o0	ok	1	1	1	final snap_000100 snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_050000 t0	1164.6	0	
+p3_exp04_crosshash_r0.5_i2m2o0	ok	1	1	1	final grok snap_000100 snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_024900 t0	1293.9	0	
+p3_exp04_crosshash_r0_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_028900 snap_050000 snap_069900 t0	1423.3	0	
+p3_exp04_crosshash_r0_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_043300 snap_050000 snap_054100 t0	1423.3	0	
+p3_exp04_crosshash_r0_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_050000 snap_059000 snap_086700 t0	1423.3	0	
+p3_exp04_crosshash_r1_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_034500 snap_050000 snap_054100 t0	1423.3	0	
+p3_exp04_crosshash_r1_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_022500 snap_045800 snap_050000 t0	1423.3	0	
+p3_exp04_crosshash_r1_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_034500 snap_047000 snap_050000 t0	1423.3	0	
+p3_exp04_crossrand_r0.01_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_006000 snap_010000 snap_020000 snap_032000 t0	1294.3	0	
+p3_exp04_crossrand_r0.01_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_005800 snap_010000 snap_020000 snap_024600 t0	1294.3	0	
+p3_exp04_crossrand_r0.01_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_009200 snap_010000 snap_020000 snap_027800 t0	1294.3	0	
+p3_exp04_crossrand_r0.02_i0m0o0	ok	1	1	1	final grok snap_001000 snap_001600 snap_002000 snap_005000 snap_007100 snap_010000 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r0.02_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_003100 snap_005000 snap_010000 snap_020000 snap_025600 t0	1294.3	0	
+p3_exp04_crossrand_r0.02_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_017600 snap_020000 snap_029800 t0	1294.3	0	
+p3_exp04_crossrand_r0.03_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_008400 snap_010000 snap_020000 t0	1164.9	0	
+p3_exp04_crossrand_r0.03_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_002600 snap_005000 snap_010000 snap_020000 snap_027700 t0	1294.3	0	
+p3_exp04_crossrand_r0.03_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_028700 snap_047300 snap_050000 t0	1423.8	0	
+p3_exp04_crossrand_r0.04_i0m0o0	ok	1	1	1	final grok snap_000900 snap_001000 snap_002000 snap_005000 snap_006300 snap_010000 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r0.04_i1m1o0	ok	1	1	1	final grok snap_000900 snap_001000 snap_002000 snap_005000 snap_007500 snap_010000 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r0.04_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_025100 snap_036000 snap_050000 t0	1423.8	0	
+p3_exp04_crossrand_r0.06_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_022600 snap_031300 t0	1294.3	0	
+p3_exp04_crossrand_r0.06_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_002900 snap_005000 snap_010000 snap_020000 snap_026400 t0	1294.3	0	
+p3_exp04_crossrand_r0.06_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_027700 snap_038400 snap_050000 t0	1423.8	0	
+p3_exp04_crossrand_r0.1_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_013700 snap_020000 snap_023600 t0	1294.3	0	
+p3_exp04_crossrand_r0.1_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_003000 snap_005000 snap_010000 snap_019400 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r0.1_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_011600 snap_020000 snap_020500 t0	1294.3	0	
+p3_exp04_crossrand_r0.25_i0m0o0	ok	1	1	1	final grok snap_001000 snap_001200 snap_002000 snap_005000 snap_007200 snap_010000 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r0.25_i1m1o0	ok	1	1	1	final grok snap_001000 snap_001200 snap_002000 snap_005000 snap_006800 snap_010000 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r0.25_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_005200 snap_010000 snap_016900 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r0.5_i0m0o0	ok	1	1	1	final grok snap_001000 snap_001500 snap_002000 snap_005000 snap_007500 snap_010000 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r0.5_i1m1o0	ok	1	1	1	final grok snap_001000 snap_001400 snap_002000 snap_005000 snap_007200 snap_010000 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r0.5_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_002100 snap_005000 snap_007900 snap_010000 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r0_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_009500 snap_010000 snap_020000 t0	1164.9	0	
+p3_exp04_crossrand_r0_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_002100 snap_005000 snap_010000 snap_020000 snap_027000 t0	1294.3	0	
+p3_exp04_crossrand_r0_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_020000 snap_042700 snap_050000 snap_054500 t0	1423.8	0	
+p3_exp04_crossrand_r1_i0m0o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_005000 snap_010000 snap_012500 snap_020000 t0	1164.9	0	
+p3_exp04_crossrand_r1_i1m1o0	ok	1	1	1	final grok snap_001000 snap_001300 snap_002000 snap_005000 snap_010000 snap_013000 snap_020000 t0	1294.3	0	
+p3_exp04_crossrand_r1_i2m2o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_002900 snap_005000 snap_009100 snap_010000 snap_020000 t0	1294.3	0	
