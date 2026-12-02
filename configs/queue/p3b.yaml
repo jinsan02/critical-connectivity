@@ -1,0 +1,25 @@
+# P3b Router 0 분배 고정 (prereg-v2 H8, 결정 9-3): 학습 Router Cross-Model, ρ 0, 처음 1,000 학습 스텝 동안
+# Router 0 선택을 블록 0 ~ k-1 중 (a·31+b) mod k 번째로 강제 (src/models/cross_model.py force_k). k ∈ {1, 2, 8} × init_seed 0~4 = 15회.
+# 학습 설정은 P2 Cross-Model h05 와 같다 (init 0.02 · wd 1.0 · lr 3e-4). mask_seed 0 (ρ 0 이라 마스크가 비어 결과와 무관).
+# 순서: Seed 하나마다 k 3개를 돈다. prereg-v2 태그 뒤에 띄운다. 설계: docs/preregistration-v2.md 3절
+defaults:
+  phase: p3
+  exp: exp04
+  data: configs/data/add97.yaml
+  train: configs/train/base.yaml
+jobs:
+  - {model: configs/model/cross_model.yaml, variant: k1, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 1, model.force_steps: 1000, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k2, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 2, model.force_steps: 1000, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k8, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 8, model.force_steps: 1000, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k1, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 1, model.force_steps: 1000, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k2, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 2, model.force_steps: 1000, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k8, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 8, model.force_steps: 1000, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k1, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 1, model.force_steps: 1000, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k2, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 2, model.force_steps: 1000, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k8, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 8, model.force_steps: 1000, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k1, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 1, model.force_steps: 1000, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k2, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 2, model.force_steps: 1000, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k8, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 8, model.force_steps: 1000, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k1, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 1, model.force_steps: 1000, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k2, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 2, model.force_steps: 1000, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: k8, set: {model.density: 0.0, model.mask_seed: 0, model.force_k: 8, model.force_steps: 1000, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}

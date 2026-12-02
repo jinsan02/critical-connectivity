@@ -79,6 +79,8 @@ def _construct(cfg: dict, p: int) -> nn.Module:
             lb_coef=cfg.get("lb_coef", 0.01),
             z_coef=cfg.get("z_coef", 1e-3),
             impl=cfg.get("impl", "batched"),
+            force_k=cfg.get("force_k"),
+            force_steps=cfg.get("force_steps", 1000),
         )
     raise ValueError(f"kind 는 {KINDS} 중 하나: {kind!r}")
 

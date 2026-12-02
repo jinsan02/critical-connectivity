@@ -1,0 +1,69 @@
+# P5 전달 차원 (EXP-03, prereg-v2 H9 · H1b · H2b, 결정 9-4 · 9-5): Adapter rank 6개 × {Cross-Model, B-5} × 반복 5 = 60회.
+# ρ 6.1% (교차 간선 24개, P4 최저 밀도). Seed s = init_seed = mask_seed (0~4, P2 와 같은 규칙). 학습 설정은 P2 와 같다.
+# 순서: Seed 하나마다 12개 조건. prereg-v2 태그 뒤, P3b 다음에 띄운다. 설계: docs/preregistration-v2.md 3절
+defaults:
+  phase: p5
+  exp: exp03
+  data: configs/data/add97.yaml
+  train: configs/train/base.yaml
+jobs:
+  - {model: configs/model/cross_model.yaml, variant: rk16, set: {model.density: 0.0612245, model.adapter_rank: 16, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk32, set: {model.density: 0.0612245, model.adapter_rank: 32, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk64, set: {model.density: 0.0612245, model.adapter_rank: 64, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk128, set: {model.density: 0.0612245, model.adapter_rank: 128, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk256, set: {model.density: 0.0612245, model.adapter_rank: 256, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk288, set: {model.density: 0.0612245, model.adapter_rank: 288, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk16, set: {model.density: 0.0612245, model.adapter_rank: 16, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk32, set: {model.density: 0.0612245, model.adapter_rank: 32, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk64, set: {model.density: 0.0612245, model.adapter_rank: 64, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk128, set: {model.density: 0.0612245, model.adapter_rank: 128, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk256, set: {model.density: 0.0612245, model.adapter_rank: 256, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk288, set: {model.density: 0.0612245, model.adapter_rank: 288, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/cross_model.yaml, variant: rk16, set: {model.density: 0.0612245, model.adapter_rank: 16, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk32, set: {model.density: 0.0612245, model.adapter_rank: 32, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk64, set: {model.density: 0.0612245, model.adapter_rank: 64, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk128, set: {model.density: 0.0612245, model.adapter_rank: 128, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk256, set: {model.density: 0.0612245, model.adapter_rank: 256, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk288, set: {model.density: 0.0612245, model.adapter_rank: 288, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk16, set: {model.density: 0.0612245, model.adapter_rank: 16, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk32, set: {model.density: 0.0612245, model.adapter_rank: 32, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk64, set: {model.density: 0.0612245, model.adapter_rank: 64, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk128, set: {model.density: 0.0612245, model.adapter_rank: 128, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk256, set: {model.density: 0.0612245, model.adapter_rank: 256, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk288, set: {model.density: 0.0612245, model.adapter_rank: 288, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/cross_model.yaml, variant: rk16, set: {model.density: 0.0612245, model.adapter_rank: 16, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk32, set: {model.density: 0.0612245, model.adapter_rank: 32, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk64, set: {model.density: 0.0612245, model.adapter_rank: 64, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk128, set: {model.density: 0.0612245, model.adapter_rank: 128, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk256, set: {model.density: 0.0612245, model.adapter_rank: 256, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk288, set: {model.density: 0.0612245, model.adapter_rank: 288, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk16, set: {model.density: 0.0612245, model.adapter_rank: 16, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk32, set: {model.density: 0.0612245, model.adapter_rank: 32, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk64, set: {model.density: 0.0612245, model.adapter_rank: 64, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk128, set: {model.density: 0.0612245, model.adapter_rank: 128, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk256, set: {model.density: 0.0612245, model.adapter_rank: 256, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk288, set: {model.density: 0.0612245, model.adapter_rank: 288, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/cross_model.yaml, variant: rk16, set: {model.density: 0.0612245, model.adapter_rank: 16, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk32, set: {model.density: 0.0612245, model.adapter_rank: 32, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk64, set: {model.density: 0.0612245, model.adapter_rank: 64, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk128, set: {model.density: 0.0612245, model.adapter_rank: 128, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk256, set: {model.density: 0.0612245, model.adapter_rank: 256, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk288, set: {model.density: 0.0612245, model.adapter_rank: 288, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk16, set: {model.density: 0.0612245, model.adapter_rank: 16, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk32, set: {model.density: 0.0612245, model.adapter_rank: 32, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk64, set: {model.density: 0.0612245, model.adapter_rank: 64, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk128, set: {model.density: 0.0612245, model.adapter_rank: 128, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk256, set: {model.density: 0.0612245, model.adapter_rank: 256, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk288, set: {model.density: 0.0612245, model.adapter_rank: 288, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/cross_model.yaml, variant: rk16, set: {model.density: 0.0612245, model.adapter_rank: 16, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk32, set: {model.density: 0.0612245, model.adapter_rank: 32, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk64, set: {model.density: 0.0612245, model.adapter_rank: 64, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk128, set: {model.density: 0.0612245, model.adapter_rank: 128, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk256, set: {model.density: 0.0612245, model.adapter_rank: 256, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/cross_model.yaml, variant: rk288, set: {model.density: 0.0612245, model.adapter_rank: 288, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk16, set: {model.density: 0.0612245, model.adapter_rank: 16, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk32, set: {model.density: 0.0612245, model.adapter_rank: 32, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk64, set: {model.density: 0.0612245, model.adapter_rank: 64, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk128, set: {model.density: 0.0612245, model.adapter_rank: 128, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk256, set: {model.density: 0.0612245, model.adapter_rank: 256, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}
+  - {model: configs/model/parallel_mixing.yaml, variant: rk288, set: {model.density: 0.0612245, model.adapter_rank: 288, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.0589}}

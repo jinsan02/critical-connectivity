@@ -72,6 +72,18 @@ FROZEN_PATHS = (
     "scripts/measure_ceff.py",
     "scripts/analyze_density.py",
 )
+# prereg-v2 (docs/preregistration-v2.md 7절). 태그 뒤 변경은 같은 Deviation 규칙.
+PREREG_V2_TAG = "prereg-v2"
+FROZEN_PATHS_V2 = (
+    "src/models/cross_model.py",
+    "src/models/build.py",
+    "src/analysis/neff.py",
+    "src/analysis/v2.py",
+    "scripts/analyze_v2.py",
+    "configs/queue/p3b.yaml",
+    "configs/queue/p5.yaml",
+)
+FROZEN_BY_TAG = ((PREREG_TAG, FROZEN_PATHS), (PREREG_V2_TAG, FROZEN_PATHS_V2))
 
 # record 커밋에서 스테이지가 허용되는 경로.
 RECORD_ALLOWED_PREFIXES = ("experiments/", "reports/", "docs/")
@@ -139,9 +151,9 @@ def _path_exists(rel: str, root: Path, source: str) -> bool:
     return (root / rel).exists()
 
 
-def prereg_tagged(root: Path) -> bool:
+def prereg_tagged(root: Path, tag: str = PREREG_TAG) -> bool:
     try:
-        return repo.git("tag", "-l", PREREG_TAG, root=root).strip() == PREREG_TAG
+        return repo.git("tag", "-l", tag, root=root).strip() == tag
     except Exception:  # noqa: BLE001 — git 이 없는 환경에서는 검사하지 않는다
         return False
 
@@ -217,12 +229,13 @@ def check(message: str, root=None, *, source: str = "worktree", staged=None, pre
             errors.append(f"Ledger 에 적힌 경로가 없다: {rel}")
 
     files = repo.staged_files(root) if staged is None else staged
-    frozen = [f for f in files if f in FROZEN_PATHS]
-    if frozen and "Deviation" not in trailers:
-        tagged = prereg_tagged(root) if prereg is None else prereg
-        if tagged:
+    for tag, paths in FROZEN_BY_TAG:
+        frozen = [f for f in files if f in paths]
+        if not frozen or "Deviation" in trailers:
+            continue
+        if prereg_tagged(root, tag) if prereg is None else prereg:
             errors.append(
-                f"{PREREG_TAG} 뒤 동결 파일을 바꾸는 커밋에는 'Deviation:' 트레일러가 필요하다 "
+                f"{tag} 뒤 동결 파일을 바꾸는 커밋에는 'Deviation:' 트레일러가 필요하다 "
                 "(docs/deviation_log.md 에 같은 번호로 적는다):"
             )
             errors.extend(f"    {f}" for f in frozen)
