@@ -138,3 +138,11 @@ def test_deviation_required_after_prereg_tag():
     assert not ccm.check(ok, ROOT, source="worktree", staged=frozen, prereg=True)
     # 동결 파일이 아니면 태그 뒤에도 필요 없다
     assert not ccm.check(msg, ROOT, source="worktree", staged=["src/models/dense.py"], prereg=True)
+
+
+def test_deviation_required_for_prereg_v2_paths():
+    msg = "fix(model): 강제 분배\n\n이유.\n\nInvalidates: none"
+    staged = ["src/models/cross_model.py"]
+    e = ccm.check(msg, ROOT, source="worktree", staged=staged, prereg=True)
+    assert any("prereg-v2" in x for x in e)
+    assert not ccm.check(msg, ROOT, source="worktree", staged=staged, prereg=False)

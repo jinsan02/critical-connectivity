@@ -12,6 +12,13 @@
 Adapter 는 Parallel-Mixing 과 같은 모듈 · 같은 초기값이다. 등록 순서(임베딩 → 체인 →
 출력층 → Router → Adapter)도 맞춰, 같은 ``init_seed`` 면 공유 부분 초기값이 같다.
 Top-2 · Top-4 (EXP-04) 는 아직 없다.
+
+Router 0 분배 강제 (P3b, prereg-v2 H8): ``force_k`` 를 주면 학습 forward 처음 ``force_steps``
+번 동안 Router 0 의 선택을 블록 0 ~ k−1 중 (a·31 + b) mod k 번째로 바꾼다 (입력을 k 개 체인에
+고르게). 게이트는 그 블록의 Router 확률이라 Router 는 계속 기울기를 받는다. 횟수는 버퍼
+``force_count`` 로 세고 (state_dict 에 들어가 재개 · 체크포인트와 함께 간다), 기울기를 계산하는
+학습 forward 에서만 늘어난다. 분기 없이 ``torch.where`` 로 골라 CUDA Graph 로 캡처할 수 있다.
+``force_k`` 가 없으면 버퍼도 없어 기존 모델과 state_dict · 계산이 같다.
 """
 
 from __future__ import annotations
@@ -23,7 +30,7 @@ from torch import nn
 
 from src.connectivity.adapter import EdgeAdapters
 from src.connectivity.masks import ConnectionMask
-from src.connectivity.router import Router, entropy, load_balance_loss, z_loss
+from src.connectivity.router import Router, entropy, hash_choice, load_balance_loss, z_loss
 from src.models.pool import check_impl, layer_blocks, pool_forward
 from src.models.transformer import Block, BlockConfig, Embedding, Head
 
@@ -54,11 +61,19 @@ class CrossModel(nn.Module):
         lb_coef: float = 0.01,
         z_coef: float = 1e-3,
         impl: str = "batched",
+        force_k: int | None = None,
+        force_steps: int = 1000,
     ):
         super().__init__()
         self.impl = check_impl(impl)
         if top_k != 1:
             raise NotImplementedError("Top-2 · Top-4 (EXP-04) 는 아직 구현하지 않았다")
+        if force_k is not None:
+            if router == "hash":
+                raise ValueError("force_k 는 로짓이 있는 Router (learned · random) 에만 쓴다")
+            if not 1 <= force_k <= n_chains:
+                raise ValueError(f"force_k 는 1 ~ {n_chains}: {force_k}")
+        self.force_k, self.force_steps = force_k, force_steps
         if (mask.n_models, mask.n_layers) != (n_chains, n_layers):
             raise ValueError(
                 f"마스크 크기 {mask.n_models}×{mask.n_layers} ≠ 모델 {n_chains}×{n_layers}"
@@ -84,6 +99,21 @@ class CrossModel(nn.Module):
             for idx, (_, i, j) in enumerate(edges):
                 eid[k, i, j] = idx
         self.register_buffer("_eid", eid, persistent=False)
+        if force_k is not None:
+            self.register_buffer("force_count", torch.zeros((), dtype=torch.long))
+            fa = torch.zeros(n_chains, dtype=torch.bool)
+            fa[:force_k] = True
+            self.register_buffer("_force_allowed", fa, persistent=False)
+
+    def _force_route0(self, tokens, choice, gate, logits):
+        """Router 0 의 선택 · 게이트를 강제 분배로 바꾼다 (강제 기간 안일 때만)."""
+        b = tokens.shape[0]
+        forced = hash_choice(tokens, self._force_allowed.expand(b, -1))
+        gate_f = logits.softmax(dim=-1).gather(1, forced[:, None]).squeeze(1)
+        on = self.force_count < self.force_steps
+        if self.training and torch.is_grad_enabled():
+            self.force_count.add_(1)
+        return torch.where(on, forced, choice), torch.where(on, gate_f, gate)
 
     def route(self, tokens: torch.Tensor) -> tuple[torch.Tensor, RouteInfo]:
         """마지막 잔차 스트림 (B, T, d) 와 경로 정보."""
@@ -98,6 +128,8 @@ class CrossModel(nn.Module):
             else:
                 allowed = self.allowed[k - 1][prev]
             choice, gate, logits = router(x, allowed, tokens)
+            if prev is None and self.force_k is not None:
+                choice, gate = self._force_route0(tokens, choice, gate, logits)
             if self.impl == "batched":
                 if prev is not None and self._edges_at[k - 1]:
                     x = x + self._adapt_batched(k - 1, prev, choice, x)
