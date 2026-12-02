@@ -1,0 +1,49 @@
+{
+ "repo": "EleutherAI/pythia-160m-deduped",
+ "checkpoints": {
+  "0": {
+   "seconds": 4.4,
+   "commit": "0450b9dc64e8a49a87c9eec8813d0e6979643420"
+  },
+  "128": {
+   "seconds": 4.5,
+   "commit": "1bc1c5a1ab1303b8e65fa5b0031f91e165548bd0"
+  },
+  "256": {
+   "seconds": 4.4,
+   "commit": "9ad684039186ddc60ca54f70c5d24428bd6f896e"
+  },
+  "512": {
+   "seconds": 4.4,
+   "commit": "eaa6383edf563bf355d8b125777f352c2a773bfa"
+  },
+  "1000": {
+   "seconds": 4.6,
+   "commit": "b32e943103191a9795fe2ddf426f4a2cb39801b7"
+  },
+  "2000": {
+   "seconds": 4.5,
+   "commit": "9103d13938c66913324c8105d74e43bf68f7a3b0"
+  },
+  "4000": {
+   "seconds": 4.5,
+   "commit": "538587e9f6f62e53cce85c2b813cc57fa24948a7"
+  },
+  "16000": {
+   "seconds": 4.5,
+   "commit": "6ae446c968b0a667180a53a2b8a0c973e916ba2e"
+  }
+ },
+ "tokens_per_step": 2097152,
+ "torch": "2.15.0+cu132",
+ "transformers": "5.24.1",
+ "device": "NVIDIA GeForce RTX 5070 Ti",
+ "dtype": "float32",
+ "python": "3.12.16",
+ "argv": [
+  "--hf-root",
+  "C:\\exp11\\hf",
+  "--out",
+  "C:\\exp11\\out\\pythia160m-deduped"
+ ]
+}

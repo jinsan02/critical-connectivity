@@ -29,3 +29,5 @@ C:\exp11\venv\Scripts\python.exe scripts\exp11_measure.py --hf-root C:\exp11\hf 
 - 개입(head mean ablation, §28.5)과 그림 R1 · R2 는 다음 단계다.
 
 **동작 확인 (2026-11-30, 본체 CPU 2 스레드, P4 진행 중이라 GPU 는 쓰지 않음).** `--n 40 --steps 0 1000` 로 돌렸고 체크포인트당 약 11 초가 걸렸다. step0 의 최고 탐지 점수는 0.016 이고 반복 정확도는 0 이다. step1000 은 최고 탐지 점수 0.964 (4층 head 10), 반복 정확도 0.478 이다. 반복 없는 대조에서는 점수가 0.02 아래다. induction head 가 약 1,000 스텝에 나타난다는 [63] 의 보고와 같은 경향이다 (표본 40 개의 점검이고 결과로 쓰지 않는다).
+
+**결과 (2026-12-02):** 본체 GPU 로 8개 체크포인트를 모두 쟀다 → [`results/exp11/pythia160m-deduped/`](../../results/exp11/pythia160m-deduped/README.md).

@@ -1,0 +1,19 @@
+{
+ "n": 1000,
+ "length": 50,
+ "token_range": [
+  1000,
+  50000
+ ],
+ "seeds": {
+  "A": 0,
+  "B": 1,
+  "control": 2
+ },
+ "sha256": {
+  "A": "13d30a349d030d85790934a7ee869175fbeb315e03abb4b41d057a632ce6af66",
+  "B": "7053af5495b6fd06e79b10066c6af2005a99668bd414c3c4df43c226f70be3a3",
+  "control": "9172cf9c7a9a5363b14d5795d75a6929a172a03e067d0040b48c5aca54769c38"
+ },
+ "note": "A: head \uc120\ud0dd \u00b7 \uc9c0\ud45c, B: \uac1c\uc785 \uac80\uc99d\uc6a9 (\uc544\uc9c1 \uc548 \uc500), control: \ubc18\ubcf5 \uc5c6\ub294 \ub300\uc870"
+}
