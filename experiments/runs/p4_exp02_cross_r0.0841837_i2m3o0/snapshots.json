@@ -1,0 +1,72 @@
+[
+  {
+    "step": 1000,
+    "reasons": [
+      "step"
+    ],
+    "file": "snap_001000.pt"
+  },
+  {
+    "step": 2000,
+    "reasons": [
+      "step"
+    ],
+    "file": "snap_002000.pt"
+  },
+  {
+    "step": 5000,
+    "reasons": [
+      "step"
+    ],
+    "file": "snap_005000.pt"
+  },
+  {
+    "step": 10000,
+    "reasons": [
+      "step"
+    ],
+    "file": "snap_010000.pt"
+  },
+  {
+    "step": 20000,
+    "reasons": [
+      "step"
+    ],
+    "file": "snap_020000.pt"
+  },
+  {
+    "step": 21600,
+    "reasons": [
+      "rise"
+    ],
+    "file": "snap_021600.pt"
+  },
+  {
+    "step": 27700,
+    "reasons": [
+      "after_candidate"
+    ],
+    "file": "snap_027700.pt"
+  },
+  {
+    "step": 46500,
+    "reasons": [
+      "after_candidate"
+    ],
+    "file": "snap_046500.pt"
+  },
+  {
+    "step": 50000,
+    "reasons": [
+      "step"
+    ],
+    "file": "snap_050000.pt"
+  },
+  {
+    "step": 62300,
+    "reasons": [
+      "after_candidate"
+    ],
+    "file": "snap_062300.pt"
+  }
+]
