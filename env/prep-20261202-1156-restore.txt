@@ -1,0 +1,49 @@
+﻿# restore 2026-12-02T11:56:19.4133725+09:00 DESKTOP-053T952
+== 전원 구성표
+전원 구성표 GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (고성능)
+== GPU
+pstate, temperature.gpu, utilization.gpu [%], memory.used [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W]
+P0, 46, 0 %, 786 MiB, 2955 MHz, 14001 MHz, 88.55 W
+== GPU 를 쓰는 프로세스
+pid, process_name, used_gpu_memory [MiB]
+2328, C:\Windows\System32\dwm.exe, [N/A]
+14340, C:\Windows\System32\ShellHost.exe, [N/A]
+14596, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe, [N/A]
+11988, C:\Windows\explorer.exe, [N/A]
+8296, C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe, [N/A]
+16448, C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe, [N/A]
+16404, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe, [N/A]
+15404, C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe, [N/A]
+20312, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.33\msedgewebview2.exe, [N/A]
+21028, C:\Program Files\WindowsApps\Microsoft.YourPhone_1.26101.118.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe, [N/A]
+10516, C:\Program Files\Riot Vanguard\vgtray.exe, [N/A]
+22412, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe, [N/A]
+23988, C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe, [N/A]
+25144, C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\cua_node\bin\node_modules\@oai\sky\bin\windows\swift\x64\codex-computer-use-swift.exe, [N/A]
+26956, C:\Program Files\AMD\CNext\CNext\AMDRSSrcExt.exe, [N/A]
+4336, C:\Program Files (x86)\Myth.Cool\MythCool.exe, [N/A]
+8504, C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe, [N/A]
+2580, C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe, [N/A]
+27464, C:\Program Files\AMD\CNext\CNext\RadeonSoftware.exe, [N/A]
+14720, C:\Windows\System32\ApplicationFrameHost.exe, [N/A]
+2628, C:\Windows\ImmersiveControlPanel\SystemSettings.exe, [N/A]
+33124, C:\Program Files (x86)\Microsoft\Copilot\Application\copilotapp.exe, [N/A]
+16984, C:\Program Files (x86)\Microsoft\Copilot\Application\undocked_copilot\copilotapphost.exe, [N/A]
+== CPU 시간 상위 15 (Windows 기본 프로세스 제외)
+HwMonitor64                  cpu=12,794.2s  ws=    18MB  C:\Users\노진산(컴퓨터공학부)\AppData\Local\MythCool\Apps\main3e4a22944fe89056fb10865dc315\1.1.26.616\win32\Hardware\HwMonitor64.exe
+MythCool                     cpu= 4,982.0s  ws=    37MB  C:\Program Files (x86)\Myth.Cool\MythCool.exe
+GPP_USB_Center               cpu= 3,882.2s  ws=     6MB  C:\ProgramData\GamePPPublic\UsbCenter\1.1.3.109\GPP_USB_Center.exe
+MythCool                     cpu= 1,756.3s  ws=    11MB  C:\Program Files (x86)\Myth.Cool\MythCool.exe
+NGenuity2Helper              cpu= 1,659.2s  ws=    85MB  C:\Program Files\WindowsApps\33C30B79.NGENUITY_2.38.0.0_x64__922sw8z9z7n5w\Assets\Native\NGenuity2Helper.exe
+MythCool                     cpu= 1,011.1s  ws=    29MB  C:\Program Files (x86)\Myth.Cool\MythCool.exe
+tailscaled                   cpu=   602.2s  ws=   113MB  C:\Program Files\Tailscale\tailscaled.exe
+atkexComSvc                  cpu=   545.9s  ws=    25MB  C:\Program Files (x86)\ASUS\AXSP\5.00.06\atkexComSvc.exe
+RadeonSoftware               cpu=   397.8s  ws=    81MB  C:\Program Files\AMD\CNext\CNext\Radeonsoftware.exe
+nvcontainer                  cpu=   376.7s  ws=    57MB  C:\Program Files\NVIDIA Corporation\NvContainer\nvcontainer.exe
+ChatGPT                      cpu=   296.0s  ws=   347MB  C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe
+NVIDIA Overlay               cpu=   288.4s  ws=   226MB  C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe
+vgtray                       cpu=   285.0s  ws=    59MB  C:\Program Files\Riot Vanguard\vgtray.exe
+NVIDIA Overlay               cpu=   269.8s  ws=    79MB  C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe
+nvcontainer                  cpu=   266.0s  ws=   112MB  C:\Program Files\NVIDIA Corporation\NvContainer\nvcontainer.exe
+== 메모리
+사용 가능 21.3GB / 전체 31.2GB

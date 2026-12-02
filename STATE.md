@@ -5,7 +5,7 @@
 ## 지금
 
 - 마지막 갱신: 2026-12-02
-- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). Gate 1 남은 것: 공식 처리량 측정(측정 전 정리 승인). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), **P4 완료** (160회, 12-02 10:36, `reports/p4/`). **확증 판정: H3 · H2 지지 안 됨, H1 판정 불가** (P2 ∪ P4, Holm). 종합 탐색 `reports/p1234/`. **prereg-v2 확정** (12-02, `docs/preregistration-v2.md`): 다음은 P3b → P5 → P6 → P7 p=113
+- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). **Gate 1 통과** (12-02 공식 처리량 측정, `docs/throughput-20261202.md`). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), **P4 완료** (160회, 12-02 10:36, `reports/p4/`). **확증 판정: H3 · H2 지지 안 됨, H1 판정 불가** (P2 ∪ P4, Holm). 종합 탐색 `reports/p1234/`. **prereg-v2 확정** (12-02, `docs/preregistration-v2.md`): 다음은 P3b → P5 → P6 → P7 p=113
 - 대상 환경: 본체 desktop-5070 (RTX 5070 Ti 16GB, `C:\critical-connectivity`, conda `critconn`) — 실측 `env/hw-20261125.md`
 - 주 실행자: 사람 + Claude Code · Codex
 
@@ -15,7 +15,7 @@
 | --- | --- | --- | --- | --- |
 | 저장소 세팅 | S0 | 완료 | 뼈대 · 훅 · CI · 템플릿, CI 초록 | 커밋 2139236 |
 | 환경 구축 | E0 | 완료 | `critconn` 설치, 버전 고정, `env/hw-*.md`, 본체 verify 통과 | `env/hw-20261125.md`, `env/install-critconn-20261125-try*.log` |
-| Gate 1 | G1 | 진행 중 | 파라미터 수 · 분할 무결성 · 숫자 빈도 pytest, 1K 스텝 처리량 · VRAM · 동시 수 실측 | 기획서 §12B-7, §15.1 |
+| Gate 1 | G1 | 완료 | 파라미터 수 · 분할 무결성 · 숫자 빈도 pytest, 1K 스텝 처리량 · VRAM · 동시 수 실측 | 기획서 §12B-7, §15.1 |
 | Gate 2 | G2 | 완료 | R1 10 Seeds 중 8개 이상 Grokking, R2 우연 수준 | 원장 `p0_r1_*` · `p0_r2_*` (16 run), 이슈 #12 |
 | Gate 2.5 | G2.5 | 완료 | $S_{\max}$ · 하이퍼파라미터 확정, 사전등록 · `prereg-v1` | §17 |
 | Gate 3 | G3 | 완료 | 모델 간 Hidden State 전달 정상 동작 | Cross-Model · B-5 학습 · Grokking (P1 ~ P4) |
@@ -29,10 +29,10 @@
 2. ~~모델 Dense 계열(R1 · B-1 · B-2 · B-3 · B-4) + 파라미터 수 ±1% pytest~~ → `feat/model-dense` (표: `scripts/count_params.py`)
 2b. ~~Cross-Model · Parallel-Mixing · Router · Adapter · 마스크~~ → `feat/conn-cross` (Adapter 3,612,672 · Router 18,496, `scripts/count_params.py`)
 2c. Top-2 · Top-4 Router (EXP-04 · P4 전), 가지치기 (EXP-05)
-3. ~~처리량 벤치마크 · Cross-Model 속도~~ → `upgrade/fast-step` 예비 실측 (T-009 해결: Cross-Model 6.9×, 동시 실행 이득 없음). 남은 것: 측정 전 정리(`prep-measure -Apply`, 사람 승인) 뒤 공식 측정 → 기획서 §15.1 확정
+3. ~~처리량 벤치마크 · Cross-Model 속도 · 공식 측정~~ → `docs/throughput-20261202.md` (12-02): 예비 측정과 1% 안에서 같음, 동시 실행 이득 없음 (0.92×). 종료 목록 앱은 끄지 못하고 잼 (T-017)
 3b. ~~학습 루프 + 작업 대기열 + 조기 종료~~ → `feat/train-loop` (Seed 묶음 학습은 아직 — R1 · Dense-8M 용, 필요하면 추가)
 4. ~~원장 열 · run_id 규칙 확정~~ → `feat/ledger-record` (LEDGER_SCHEMA v1, 학습 스크립트가 원장 행을 씀). ~~Gate 2 — R1 10 Seeds (P0) · R2 음성 대조~~ → `exp/p0-gate2` 통과 (R1 10/10, T-011 git_dirty 수정)
-5. (보조) EXP-11 학습 나이테 MVP — Pythia-160M 공개 체크포인트 8개 (기획서 v0.6 §28.6). 다운로드 완료 (11-30, `C:\exp11`, sha256 대조). 측정 코드 `scripts/exp11_measure.py` (CPU 동작 확인: step1000 최고 탐지 점수 0.96), 전체 측정은 P4 뒤 GPU. 다음: head mean ablation · 그림 R1 · R2
+5. (보조) EXP-11 학습 나이테 MVP — 측정 완료 (12-02, `results/exp11/pythia160m-deduped/`): 반복 패턴 head 가 step 512 ~ 1000 사이에 나타남 (최고 점수 0.04 → 0.97, 반복 정확도 0 → 0.50). 남은 것: head mean ablation · 그림 R1 · R2 (GPU 빌 때)
 6. 파일럿 P1 — 설계 `docs/p1-pilot.md` (7종 × 12회 = 84). ~~84회 완료~~ (2026-11-28). 선택 확정 (`docs/p1-pilot.md` 9절): B-1 h11 · B-2 h12 · B-3 h11 · B-4 h04 · B-5 h11 · B-6 h12 · Cross-Model h05, 모두 wd 1.0. ~~지속 창 수정~~ (`early_stop.py` `max_window` · `confirm_extension`)
 7. ~~P2 1차 밀도 탐색~~ (2026-11-29 11:18 완료, 60회 실패 0) — 결과 `reports/p2/README.md`. Cross-Model 은 ρ 6% 이하 9/18 (C-015 정정) · 10% 이상 12/12 Grokking, B-5 29/30. P2 만의 H3 중간 값 ΔAIC −0.30 (판정은 P2 ∪ P4)
 8. ~~Gate 2.5 사전등록~~ — `docs/preregistration.md` 확정, 태그 `prereg-v1` (2026-11-28). 이후 동결 파일 변경은 `Deviation:` + `docs/deviation_log.md`
@@ -129,6 +129,7 @@
 
 ## 최근 변경
 
+- 2026-12-02 · Claude Code · **Gate 1 통과** (공식 처리량 `docs/throughput-20261202.md`, T-017 · C-018), T-015 확인 (B-5 는 실행마다 달라짐, Cross-Model 은 같음), EXP-11 측정 결과 (`results/exp11/`)
 - 2026-12-02 · Claude Code · **prereg-v2 확정** (`docs/preregistration-v2.md`): Router 0 강제 분배 (`force_k`), `src/analysis/neff.py` · `v2.py` · `scripts/analyze_v2.py`, 대기열 P3b · P5, 커밋 훅에 v2 동결 파일
 - 2026-12-02 · Claude Code · **P4 완료** 기록 (`record/p4-exp02`): 160회 원장 · 산출물 · $C_{eff}$, 확증 판정 (`reports/p4/`: H3 · H2 지지 안 됨, H1 판정 불가), P1 ~ P4 종합 탐색 (`reports/p1234/`), 그림 2묶음
 - 2026-11-30 · Claude Code · EXP-11 측정 코드 (`src/analysis/rings.py` · `scripts/exp11_measure.py`), 본체 CPU 동작 확인
