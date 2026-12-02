@@ -4,8 +4,8 @@
 
 ## 지금
 
-- 마지막 갱신: 2026-11-30
-- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). Gate 1 남은 것: 공식 처리량 측정(측정 전 정리 승인). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), P4 진행 중 (160회, 11-30 06:10 시작)
+- 마지막 갱신: 2026-12-02
+- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). Gate 1 남은 것: 공식 처리량 측정(측정 전 정리 승인). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), **P4 완료** (160회, 12-02 10:36, `reports/p4/`). **확증 판정: H3 · H2 지지 안 됨, H1 판정 불가** (P2 ∪ P4, Holm). 종합 탐색 `reports/p1234/`
 - 대상 환경: 본체 desktop-5070 (RTX 5070 Ti 16GB, `C:\critical-connectivity`, conda `critconn`) — 실측 `env/hw-20261125.md`
 - 주 실행자: 사람 + Claude Code · Codex
 
@@ -18,7 +18,10 @@
 | Gate 1 | G1 | 진행 중 | 파라미터 수 · 분할 무결성 · 숫자 빈도 pytest, 1K 스텝 처리량 · VRAM · 동시 수 실측 | 기획서 §12B-7, §15.1 |
 | Gate 2 | G2 | 완료 | R1 10 Seeds 중 8개 이상 Grokking, R2 우연 수준 | 원장 `p0_r1_*` · `p0_r2_*` (16 run), 이슈 #12 |
 | Gate 2.5 | G2.5 | 완료 | $S_{\max}$ · 하이퍼파라미터 확정, 사전등록 · `prereg-v1` | §17 |
-| Gate 3~7 | G3–G7 | 미착수 | 기획서 §17 | §17 |
+| Gate 3 | G3 | 완료 | 모델 간 Hidden State 전달 정상 동작 | Cross-Model · B-5 학습 · Grokking (P1 ~ P4) |
+| Gate 4 | G4 | 완료 | 연결 밀도별 성능 곡선 확보 | P2 ∪ P4 (220 run), `reports/p4/density.md` |
+| Gate 5 | G5 | 진행 중 | 임계점 신뢰구간 및 대조군 | H3 지지 안 됨 (ΔAIC −3.50) — 임계점 대신 완만한 밀도 효과. 대조군 P3. 다음 설계는 prereg-v2 |
+| Gate 6~7 | G6–G7 | 미착수 | 기획서 §17 | §17 |
 
 ## 다음 할 일
 
@@ -37,8 +40,9 @@
 10. ~~H2 입력 코드~~ → D-002 `prediction.load_rows`, 보고서 H2 · Holm 절
 11. P3 → P4 자동 이어 띄우기: 본체 대기 프로세스(`C:/Users/Public/chain_p4.ps1`, 로그 `experiments/logs/chain-p4-*.log`)가 P3 대기열 종료를 기다려 `p4.yaml` 을 띄운다. 본체가 재부팅되면 대기 프로세스도 사라진다. → 11-30 06:10 P4 시작 확인 (`experiments/logs/chain-p4-20261129-1228.log`)
 12. P4 보고서에 탐색 지표: Val 95% 첫 도달 시점의 생존 분석 · Train 붕괴 횟수 (판정에 쓰지 않음, 안건 4)
-13. P4 가 끝나면: 라이브 트리를 main 으로, `measure_ceff --prefix p4_exp02_`, `analyze_density --prefix p2_exp02_ --prefix p4_exp02_` (H3 · H2 · H1 확증), 탐색 지표(12), P4 보고서
+13. ~~P4 뒤 확증 분석 · 탐색 지표(12) · P4 보고서~~ → `reports/p4/README.md` (12-02). H3 지지 안 됨 (ΔAIC −3.50, p 0.881), H2 지지 안 됨 (Δ C-index −0.022, CI −0.060 ~ +0.038), H1 판정 불가 (정의되지 않은 반복 33.4%). 보조: ρ 의 시점 효과 x −0.586 (CI −1.526 ~ −0.040). 남은 것: 라이브 트리를 main 으로 (PR 머지 뒤)
 14. ~~P3 열린 질문: ρ 0 에서 Router 가 무엇을 바꾸나~~ → `reports/p3/routing.md` (탐색). ρ 0 은 Router 0 이 고른 체인 하나만 지나는 하드 분할이라, Router 가 입력을 몇 개 체인에 나누는지(유효 체인 수 $n_{eff}$)가 체인당 데이터 양을 정한다. 해시는 늘 8등분이라 가장 늦다. 모든 ρ 에서 처음 1,000 스텝의 $n_{eff}$ 가 ρ · Router 를 통제한 뒤에도 $T_{grok}$ 을 설명 (2배당 ×2.4, ΔAIC −13). 후속: P4 탐색 지표에 $n_{eff}$ 를 함께 적고, prereg-v2 에서 공변량 · Router 0 분배 고정 대조 실험을 검토
+16. prereg-v2 초안 (사람 결정 필요, 제시안 12-01): ① lockbox 범위 (P7 외부 검증 자료 전체 권장) ② $n_{eff}$ 를 부가설로 (P4 새 자료에서 재현: +1.21, CI +0.40 ~ +1.86) ③ P5 (전달 차원) 30회 · B-5 병행 ④ P6 (Lottery) 기반 모델 해시 Router · 스냅샷 축소 ⑤ P7 은 p=113 25회 먼저 ⑥ P3b Router 0 분배 고정 대조 추가. H2 · H3 가 지지되지 않았으므로 P5 ~ P7 의 질문을 '$C_{eff}$ 검증' 에서 '밀도 · 구조 효과의 범위와 Router 분배' 로 바꿀지 함께 정한다
 15. P1 · P2 · P3 통합 분석 (`reports/p123/README.md`, 탐색): $C_{eff}$ 는 ρ 를 보정하면 시점 설명력이 사라짐 (H2 에 대한 신호), Router 학습이 저밀도 불안정과 함께 감. B-5 비결정성 T-015 — P4 뒤 200 스텝 2회 실행으로 확인
 
 ## 사람에게 요청한 것
@@ -125,6 +129,7 @@
 
 ## 최근 변경
 
+- 2026-12-02 · Claude Code · **P4 완료** 기록 (`record/p4-exp02`): 160회 원장 · 산출물 · $C_{eff}$, 확증 판정 (`reports/p4/`: H3 · H2 지지 안 됨, H1 판정 불가), P1 ~ P4 종합 탐색 (`reports/p1234/`), 그림 2묶음
 - 2026-11-30 · Claude Code · EXP-11 측정 코드 (`src/analysis/rings.py` · `scripts/exp11_measure.py`), 본체 CPU 동작 확인
 - 2026-11-30 · Claude Code · P3 열린 질문 탐색: ρ 0 에서 Router 가 바꾸는 것은 체인 분배 (`reports/p3/routing.md`)
 - 2026-11-30 · Claude Code · 라이선스 (코드 MIT · 문서 CC BY 4.0), 보류 안건 결정 기록 (Gate 1 은 P4 뒤, EXP-11 다운로드, lockbox 는 prereg-v2 때)
