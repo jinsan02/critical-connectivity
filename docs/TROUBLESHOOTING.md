@@ -58,7 +58,7 @@
 
 ## T-018 P4 · P5 run 이 모두 `git_dirty 1` 로 기록됨 — 앞 대기열의 산출물 모으기가 `experiments/ARTIFACTS.tsv` 를 고침
 - 날짜 · 단계 · 영역: 2026-12-04 · P5 기록 · train · infra
-- 상태: 조치 중 — 코드는 바뀌지 않았음을 확인했다. 검사 제외 목록 수정(`src/training/trainer.py`, `prereg-v1` 동결)은 다음 대기열 전에 사람이 정한다
+- 상태: 해결 — 2026-12-04 `RECORD_OUTPUTS` 에 `ARTIFACTS.tsv` 를 더했다 (D-003). 코드는 바뀌지 않았음을 확인했다
 
 ### 발생 로그
 원장 `ok` 행의 `git_dirty`: P0 16/16 · P1 0/84 · P2 0/60 · P3 0/60 · **P4 160/160** · P3b 0/15 · **P5 60/60** 이 1. P4 · P5 의 `git_commit` 은 각각 49df915 · ae7cb43 하나다.
@@ -74,6 +74,7 @@
 ### 개선 · 조치
 - 선택지: `RECORD_OUTPUTS` 에 `experiments/ARTIFACTS.tsv` 를 더한다. `trainer.py` 가 `prereg-v1` 동결 파일이라 `Deviation:` 이 필요하고, 판정 코드가 아니어서 결과에는 영향이 없다. P6 를 띄우기 전에 정한다.
 - 그 전까지는 대기열을 이어 띄울 때 앞 대기열의 `ARTIFACTS.tsv` 변경을 record 커밋으로 먼저 넣거나, 기록에 이 항목을 적는다.
+- **2026-12-04 조치:** 사람 결정('수정할 것 수정')으로 `RECORD_OUTPUTS` 에 `experiments/ARTIFACTS.tsv` 를 더했다 (`Deviation: D-003`). 회귀 테스트가 `ARTIFACTS.tsv` 변경을 dirty 로 치지 않는지 본다.
 
 ### 재발 방지
 record 커밋 본문에 `git_dirty` 분포를 적는다. 대기열 연쇄 스크립트에 위 확인을 넣는다.

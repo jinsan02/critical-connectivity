@@ -332,7 +332,7 @@ def test_gate2_queue_run_ids():
 
 
 def test_git_dirty_ignores_record_outputs(tmp_path):
-    """대기열이 쓰는 원장 · run 요약은 git_dirty 로 치지 않고, 코드 변경은 친다 (T-011)."""
+    """대기열이 쓰는 원장 · 산출물 목록 · run 요약은 git_dirty 로 치지 않고, 코드 변경은 친다 (T-011 · T-018)."""
     import subprocess
 
     from src.training.trainer import _git
@@ -344,6 +344,8 @@ def test_git_dirty_ignores_record_outputs(tmp_path):
     run_dir.mkdir(parents=True)
     ledger = tmp_path / "experiments" / "LEDGER.tsv"
     ledger.write_text("h\n")
+    artifacts = tmp_path / "experiments" / "ARTIFACTS.tsv"
+    artifacts.write_text("h\n")
     (run_dir / "summary.json").write_text("{}")
     (tmp_path / "code.py").write_text("x = 1\n")
     git("init", "-q")
@@ -352,6 +354,7 @@ def test_git_dirty_ignores_record_outputs(tmp_path):
     assert _git(tmp_path)[1] == 0
 
     ledger.write_text("h\nrow\n")
+    artifacts.write_text("h\nrow\n")  # 앞 대기열의 산출물 모으기 (T-018)
     (run_dir / "summary.json").write_text('{"a": 1}')
     (tmp_path / "experiments" / "runs" / "r1").mkdir()
     assert _git(tmp_path)[1] == 0
