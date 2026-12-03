@@ -4,8 +4,8 @@
 
 ## 지금
 
-- 마지막 갱신: 2026-12-02
-- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). **Gate 1 통과** (12-02 공식 처리량 측정, `docs/throughput-20261202.md`). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), **P4 완료** (160회, 12-02 10:36, `reports/p4/`). **확증 판정: H3 · H2 지지 안 됨, H1 판정 불가** (P2 ∪ P4, Holm). 종합 탐색 `reports/p1234/`. **prereg-v2 확정** (12-02, `docs/preregistration-v2.md`): 다음은 P3b → P5 → P6 → P7 p=113
+- 마지막 갱신: 2026-12-04
+- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). **Gate 1 통과** (12-02 공식 처리량 측정, `docs/throughput-20261202.md`). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), **P4 완료** (160회, 12-02 10:36, `reports/p4/`). **확증 판정: H3 · H2 지지 안 됨, H1 판정 불가** (P2 ∪ P4, Holm). 종합 탐색 `reports/p1234/`. **prereg-v2 확정** (12-02, `docs/preregistration-v2.md`): **P3b · P5 완료** (12-04, `reports/v2/`): H8 · H9 · H2b 지지 안 됨. P6 · P7 은 사람 재결정 대기 (GPU 비움)
 - 대상 환경: 본체 desktop-5070 (RTX 5070 Ti 16GB, `C:\critical-connectivity`, conda `critconn`) — 실측 `env/hw-20261125.md`
 - 주 실행자: 사람 + Claude Code · Codex
 
@@ -20,7 +20,7 @@
 | Gate 2.5 | G2.5 | 완료 | $S_{\max}$ · 하이퍼파라미터 확정, 사전등록 · `prereg-v1` | §17 |
 | Gate 3 | G3 | 완료 | 모델 간 Hidden State 전달 정상 동작 | Cross-Model · B-5 학습 · Grokking (P1 ~ P4) |
 | Gate 4 | G4 | 완료 | 연결 밀도별 성능 곡선 확보 | P2 ∪ P4 (220 run), `reports/p4/density.md` |
-| Gate 5 | G5 | 진행 중 | 임계점 신뢰구간 및 대조군 | H3 지지 안 됨 (ΔAIC −3.50) — 임계점 대신 완만한 밀도 효과. 대조군 P3. 다음 설계는 prereg-v2 |
+| Gate 5 | G5 | 진행 중 | 임계점 신뢰구간 및 대조군 | H3 지지 안 됨 (ΔAIC −3.50) — 임계점 대신 완만한 밀도 효과. 대조군 P3. prereg-v2: H8 · H9 · H2b 지지 안 됨 (`reports/v2/`) |
 | Gate 6~7 | G6–G7 | 미착수 | 기획서 §17 | §17 |
 
 ## 다음 할 일
@@ -42,7 +42,7 @@
 12. P4 보고서에 탐색 지표: Val 95% 첫 도달 시점의 생존 분석 · Train 붕괴 횟수 (판정에 쓰지 않음, 안건 4)
 13. ~~P4 뒤 확증 분석 · 탐색 지표(12) · P4 보고서~~ → `reports/p4/README.md` (12-02). H3 지지 안 됨 (ΔAIC −3.50, p 0.881), H2 지지 안 됨 (Δ C-index −0.022, CI −0.060 ~ +0.038), H1 판정 불가 (정의되지 않은 반복 33.4%). 보조: ρ 의 시점 효과 x −0.586 (CI −1.526 ~ −0.040). 남은 것: 라이브 트리를 main 으로 (PR 머지 뒤)
 14. ~~P3 열린 질문: ρ 0 에서 Router 가 무엇을 바꾸나~~ → `reports/p3/routing.md` (탐색). ρ 0 은 Router 0 이 고른 체인 하나만 지나는 하드 분할이라, Router 가 입력을 몇 개 체인에 나누는지(유효 체인 수 $n_{eff}$)가 체인당 데이터 양을 정한다. 해시는 늘 8등분이라 가장 늦다. 모든 ρ 에서 처음 1,000 스텝의 $n_{eff}$ 가 ρ · Router 를 통제한 뒤에도 $T_{grok}$ 을 설명 (2배당 ×2.4, ΔAIC −13). 후속: P4 탐색 지표에 $n_{eff}$ 를 함께 적고, prereg-v2 에서 공변량 · Router 0 분배 고정 대조 실험을 검토
-16. ~~prereg-v2 결정~~ → 12-02 사람 결정 (권장안 7개), `docs/preregistration-v2.md` · 태그 `prereg-v2`. 다음: P3b (`configs/queue/p3b.yaml`, 15회) → P5 (`p5.yaml`, 60회) → P6 코드 · `prereg-v2.1` → P7 p=113 · `prereg-v2.2`
+16. ~~prereg-v2 결정~~ → 12-02 사람 결정 (권장안 7개), `docs/preregistration-v2.md` · 태그 `prereg-v2`. ~~P3b (15회) · P5 (60회)~~ 완료 (12-04, `reports/v2/`, 실패 0). 남은 것: P6 코드 · `prereg-v2.1` → P7 p=113 · `prereg-v2.2` — 사람이 다시 정할 때까지 보류
 15. P1 · P2 · P3 통합 분석 (`reports/p123/README.md`, 탐색): $C_{eff}$ 는 ρ 를 보정하면 시점 설명력이 사라짐 (H2 에 대한 신호), Router 학습이 저밀도 불안정과 함께 감. B-5 비결정성 T-015 — P4 뒤 200 스텝 2회 실행으로 확인
 
 ## 사람에게 요청한 것
@@ -115,6 +115,7 @@
 | 2026-11-30 | EXP-11 MVP: `EleutherAI/pythia-160m-deduped` step0 · 128 · 256 · 512 · 1000 · 2000 · 4000 · 16000 의 `model.safetensors` (Apache-2.0, pickle 형식 `.bin` 은 받지 않음)를 저장소 밖 `C:\exp11` 에 받는다. 패키지는 critconn 을 바꾸지 않는 venv(`--system-site-packages`)에 PyPI 로 설치. 실행은 P4 뒤 GPU | 사람 승인 — conda clone 은 defaults 채널 약관 검사에 걸려(T-002) venv 로 바꿈 |
 | 2026-11-30 | lockbox 내용(열린 질문 4)은 P4 뒤 `prereg-v2` 초안 때 정한다 | 사람 결정 (권장안) |
 | 2026-12-02 | prereg-v2 (`docs/preregistration-v2.md` 9절): 질문을 '구조 효과의 출처' 로, 주 가설 H8 (P3b Router 0 분배 강제 k ∈ {1, 2, 8}, 처음 1,000 스텝) · H5 (P6), 부가설 H9 · H2b (P5 rank 6개 × {Cross-Model, B-5} × 5, ρ 6.1%) · H7 (P7), P6 은 해시 Router 기반 · 되감기와 최종 체크포인트만, P7 은 p = 113 25회 먼저, lockbox 는 P7 외부 검증 자료 전체 | 사람 결정 (권장안 7개) |
+| 2026-12-02 | 실험은 P5 까지만 하고 GPU 대기로 전환한다. P6 · P7 은 사람이 다시 정할 때까지 코드 작성 · 실행하지 않는다 | 사람 결정 — 본체 GPU 를 다른 프로젝트와 나눠 쓴다 |
 
 ## 열린 질문
 
@@ -129,6 +130,7 @@
 
 ## 최근 변경
 
+- 2026-12-04 · Claude Code · **P3b · P5 완료** 기록 (`record/p3b-p5`): 75회 원장 · 산출물 · $C_{eff}$, prereg-v2 확증 판정 (`reports/v2/`: H8 · H9 · H2b 지지 안 됨), P5 뒤 GPU 대기 결정
 - 2026-12-02 · Claude Code · **Gate 1 통과** (공식 처리량 `docs/throughput-20261202.md`, T-017 · C-018), T-015 확인 (B-5 는 실행마다 달라짐, Cross-Model 은 같음), EXP-11 측정 결과 (`results/exp11/`)
 - 2026-12-02 · Claude Code · **prereg-v2 확정** (`docs/preregistration-v2.md`): Router 0 강제 분배 (`force_k`), `src/analysis/neff.py` · `v2.py` · `scripts/analyze_v2.py`, 대기열 P3b · P5, 커밋 훅에 v2 동결 파일
 - 2026-12-02 · Claude Code · **P4 완료** 기록 (`record/p4-exp02`): 160회 원장 · 산출물 · $C_{eff}$, 확증 판정 (`reports/p4/`: H3 · H2 지지 안 됨, H1 판정 불가), P1 ~ P4 종합 탐색 (`reports/p1234/`), 그림 2묶음

@@ -18,6 +18,7 @@
 
 | # | 날짜 | 제목 | 영역 | 상태 |
 | --- | --- | --- | --- | --- |
+| T-018 | 12-04 | P4 · P5 run 이 모두 `git_dirty 1` 로 기록됨 — 앞 대기열의 산출물 모으기가 `experiments/ARTIFACTS.tsv` 를 고침 | train · infra | 조치 중 (코드 변경 없음 확인, 검사 제외 목록 수정은 사람 결정) |
 | T-017 | 12-02 | Gate 1 측정 전 정리(`prep-measure -Apply`)가 SSH 계정과 데스크톱 계정이 달라 `Stop-Process` 확인 대기로 25분 멈춤 | infra · env | 해결 (정리 단계만 끊고 측정, 조건 기록) |
 | T-016 | 11-30 | EXP-11 용 `conda create --clone critconn` 이 defaults 채널 이용약관 검사에서 멈춤 (T-002 재발) | env | 해결 (venv `--system-site-packages`) |
 | T-015 | 11-30 | B-5 Parallel-Mixing 은 같은 Seed · 같은 학습 설정이어도 첫 100 스텝부터 곡선이 달라짐 (Cross-Model 은 비트 단위로 같음) | conn · train | 조치 중 (12-02 실행 간 비결정성 확인, 원인 연산 미확인) |
@@ -52,6 +53,30 @@
 (한 일, 남은 선택지. 토의 결과와 날짜)
 ### 재발 방지
 ```
+
+---
+
+## T-018 P4 · P5 run 이 모두 `git_dirty 1` 로 기록됨 — 앞 대기열의 산출물 모으기가 `experiments/ARTIFACTS.tsv` 를 고침
+- 날짜 · 단계 · 영역: 2026-12-04 · P5 기록 · train · infra
+- 상태: 조치 중 — 코드는 바뀌지 않았음을 확인했다. 검사 제외 목록 수정(`src/training/trainer.py`, `prereg-v1` 동결)은 다음 대기열 전에 사람이 정한다
+
+### 발생 로그
+원장 `ok` 행의 `git_dirty`: P0 16/16 · P1 0/84 · P2 0/60 · P3 0/60 · **P4 160/160** · P3b 0/15 · **P5 60/60** 이 1. P4 · P5 의 `git_commit` 은 각각 49df915 · ae7cb43 하나다.
+
+### 상황 분석
+- `trainer._git` 은 `git status --porcelain --untracked-files=no` 에서 `RECORD_OUTPUTS` (`experiments/LEDGER.tsv` · `experiments/runs`) 만 뺀다 (T-011). `experiments/ARTIFACTS.tsv` 는 빠져 있다.
+- 대기열이 끝나면 `run_queue.py` 가 산출물 모으기(`collect_outputs`)로 `ARTIFACTS.tsv` 에 행을 더한다. P3 → P4, P3b → P5 처럼 **record 커밋 전에 다음 대기열이 이어 뜨면** 그 대기열의 모든 run 이 `ARTIFACTS.tsv` 변경 때문에 dirty 가 된다. P2 → P3, P3 앞의 record 는 다음 대기열 전에 커밋돼 0 이었다 (추정, 시점 기준).
+- 12-04 본체 라이브 트리에서 `experiments/` 밖의 추적 파일 변경은 없다. P5 Cross-Model rank 16 의 s = 0 ~ 3 은 같은 설정인 P4 run 과 $T_{grok}$ · 스텝 수가 같다 (Cross-Model 은 결정적, T-015) — 학습 코드가 같았다는 근거다.
+
+### 영향
+무효가 된 run 없음. `git_dirty` 는 P4 · P5 에서 정보가 없다 (위 근거로 코드 변경 없음).
+
+### 개선 · 조치
+- 선택지: `RECORD_OUTPUTS` 에 `experiments/ARTIFACTS.tsv` 를 더한다. `trainer.py` 가 `prereg-v1` 동결 파일이라 `Deviation:` 이 필요하고, 판정 코드가 아니어서 결과에는 영향이 없다. P6 를 띄우기 전에 정한다.
+- 그 전까지는 대기열을 이어 띄울 때 앞 대기열의 `ARTIFACTS.tsv` 변경을 record 커밋으로 먼저 넣거나, 기록에 이 항목을 적는다.
+
+### 재발 방지
+record 커밋 본문에 `git_dirty` 분포를 적는다. 대기열 연쇄 스크립트에 위 확인을 넣는다.
 
 ---
 
