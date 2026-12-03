@@ -5,7 +5,7 @@
 ## 지금
 
 - 마지막 갱신: 2026-12-04
-- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). **Gate 1 통과** (12-02 공식 처리량 측정, `docs/throughput-20261202.md`). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), **P4 완료** (160회, 12-02 10:36, `reports/p4/`). **확증 판정: H3 · H2 지지 안 됨, H1 판정 불가** (P2 ∪ P4, Holm). 종합 탐색 `reports/p1234/`. **prereg-v2 확정** (12-02, `docs/preregistration-v2.md`): **P3b · P5 완료** (12-04, `reports/v2/`): H8 · H9 · H2b 지지 안 됨. P6 · P7 은 사람 재결정 대기 (GPU 비움)
+- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). **Gate 1 통과** (12-02 공식 처리량 측정, `docs/throughput-20261202.md`). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), **P4 완료** (160회, 12-02 10:36, `reports/p4/`). **확증 판정: H3 · H2 지지 안 됨, H1 판정 불가** (P2 ∪ P4, Holm). 종합 탐색 `reports/p1234/` → P1 ~ P5 와 교호작용 `reports/p12345/` (12-04). **prereg-v2 확정** (12-02, `docs/preregistration-v2.md`): **P3b · P5 완료** (12-04, `reports/v2/`): H8 · H9 · H2b 지지 안 됨. P6 · P7 은 사람 재결정 대기 (GPU 비움)
 - 대상 환경: 본체 desktop-5070 (RTX 5070 Ti 16GB, `C:\critical-connectivity`, conda `critconn`) — 실측 `env/hw-20261125.md`
 - 주 실행자: 사람 + Claude Code · Codex
 
@@ -130,6 +130,7 @@
 
 ## 최근 변경
 
+- 2026-12-04 · Claude Code · **T-018 수정** (`RECORD_OUTPUTS` 에 `ARTIFACTS.tsv`, D-003) · **P1 ~ P5 종합 분석과 교호작용** (`reports/p12345/`): ρ 효과는 학습 Router 에만 강함 (아키텍처 4종 × ρ Holm p 0.001), P4 · P5 안의 교호작용은 없음, P3b 는 강제 해제 뒤 분배 역전
 - 2026-12-04 · Claude Code · **P3b · P5 완료** 기록 (`record/p3b-p5`): 75회 원장 · 산출물 · $C_{eff}$, prereg-v2 확증 판정 (`reports/v2/`: H8 · H9 · H2b 지지 안 됨), P5 뒤 GPU 대기 결정
 - 2026-12-02 · Claude Code · **Gate 1 통과** (공식 처리량 `docs/throughput-20261202.md`, T-017 · C-018), T-015 확인 (B-5 는 실행마다 달라짐, Cross-Model 은 같음), EXP-11 측정 결과 (`results/exp11/`)
 - 2026-12-02 · Claude Code · **prereg-v2 확정** (`docs/preregistration-v2.md`): Router 0 강제 분배 (`force_k`), `src/analysis/neff.py` · `v2.py` · `scripts/analyze_v2.py`, 대기열 P3b · P5, 커밋 훅에 v2 동결 파일
