@@ -1,0 +1,12 @@
+{
+ "run_id": "p3_exp04_cross_k8_i0m0o0",
+ "checkpoint": "t0",
+ "step": 2000,
+ "base_loss": 0.993741399296792,
+ "E": 0.0,
+ "sum_u": 0,
+ "sum_ub": 0,
+ "c_eff": 0,
+ "edges": [],
+ "log_paths": 2.0794415416798357
+}

@@ -105,8 +105,9 @@ def trainable_parameters(model: nn.Module) -> list:
     return [p for p in model.parameters() if p.requires_grad and id(p) not in blocked]
 
 
-# 학습 스크립트가 저장소 안에 쓰는 기록 출력. 코드 변경이 아니므로 git_dirty 에서 뺀다 (T-011).
-RECORD_OUTPUTS = ("experiments/LEDGER.tsv", "experiments/runs")
+# 학습 · 대기열 스크립트가 저장소 안에 쓰는 기록 출력. 코드 변경이 아니므로 git_dirty 에서 뺀다
+# (T-011, ARTIFACTS.tsv 는 T-018 · D-003).
+RECORD_OUTPUTS = ("experiments/LEDGER.tsv", "experiments/ARTIFACTS.tsv", "experiments/runs")
 
 
 def _git(root: Path = ROOT) -> tuple[str, int]:

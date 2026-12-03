@@ -1,0 +1,109 @@
+{
+  "run_id": "p5_exp03_cross_rk64_i3m3o0",
+  "status": "ok",
+  "note": "checkpoints/ 는 git 밖(본체 디스크)에 있다. sha256 으로 원본을 확인한다.",
+  "files": [
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk64_i3m3o0/config.json",
+      "bytes": 1717,
+      "mtime_ns": 1796288786006159800,
+      "sha256": "1d428fce59631ec416c18aaf8756c1b4ec8c54d1a1923752e233fcd6d742467e"
+    },
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk64_i3m3o0/summary.json",
+      "bytes": 1266,
+      "mtime_ns": 1796288786006159800,
+      "sha256": "d0f66b787dbb4afc4c9f09494abccdf2afbb0a53a1cda52c5f37e978fa64e9cb"
+    },
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk64_i3m3o0/metrics.parquet",
+      "bytes": 115359,
+      "mtime_ns": 1796288786006159800,
+      "sha256": "9dd72c41b6e5275077d946cb701cde8a294fa26493a11bb049ac0a3a11c84532"
+    },
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk64_i3m3o0/snapshots.json",
+      "bytes": 1045,
+      "mtime_ns": 1796288398014338600,
+      "sha256": "303971f8c1110c35b3a216ac1a471fd07b1957a2150d504f04e5fd1ab912b9b9"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/final.pt",
+      "bytes": 157352089,
+      "mtime_ns": 1796288785903607000,
+      "sha256": "6f4be2ec6208a554564f1c31c7f7ad899cadd2ec31d400a7d869946b5c44a566"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/grok.pt",
+      "bytes": 157313773,
+      "mtime_ns": 1796288268588971700,
+      "sha256": "98ffca1f88adb621acbd63e788d00389f3727db47c51d7906009be91793e1b26"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/snap_001000.pt",
+      "bytes": 157424993,
+      "mtime_ns": 1796286835610780700,
+      "sha256": "fc7ea9688d7f37e53c06c431b030c792a8257556eaf6b9cebc1f95f35c98ade1"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/snap_002000.pt",
+      "bytes": 157424993,
+      "mtime_ns": 1796286861695697600,
+      "sha256": "e54120f0c172d3f8b1f4a1529e5ab234029bb0faa854d905285a4b7859a495fb"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/snap_005000.pt",
+      "bytes": 157424993,
+      "mtime_ns": 1796286939237191400,
+      "sha256": "31000a72a8acd31a06d0d814ff250b08d20150909dd7f17760db869ba6c9ccba"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/snap_010000.pt",
+      "bytes": 157424993,
+      "mtime_ns": 1796287068607022400,
+      "sha256": "70ea6e99e8de9d535e494c15fe19abc4335823da4b83e2b0c59bd6971c57b691"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/snap_019200.pt",
+      "bytes": 157424993,
+      "mtime_ns": 1796287306448130400,
+      "sha256": "6077254b590afa0e109547c4ab8359d4b6b64423bbdbc86d00096cf6f94d6a0e"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/snap_020000.pt",
+      "bytes": 157424993,
+      "mtime_ns": 1796287327141035100,
+      "sha256": "c711ffb09676ad0133ca46bf9afde9d9d999821cc3b33b0ef82d2af4181989e8"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/snap_027500.pt",
+      "bytes": 157424993,
+      "mtime_ns": 1796287521400869300,
+      "sha256": "267e2d6ef3b54a71384ef04d90c623eea9af77b82c247e54c55c70aeb7d83b6b"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/snap_039600.pt",
+      "bytes": 157424993,
+      "mtime_ns": 1796287834832597800,
+      "sha256": "d05fec88231344160bcb241cf51a42fdced0d336d862b7c712a536f513f57145"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/snap_050000.pt",
+      "bytes": 157424993,
+      "mtime_ns": 1796288104755801300,
+      "sha256": "4b7c86d99843f9623bebfb1c493b16a57623da2eb84e7e53387c939804ad6b2f"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/snap_061300.pt",
+      "bytes": 157424993,
+      "mtime_ns": 1796288398014338600,
+      "sha256": "cbf7aebc1bf16926216514714112d7023938b41572287f16ece36181d38fd371"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk64_i3m3o0/t0.pt",
+      "bytes": 157310485,
+      "mtime_ns": 1796286861502020300,
+      "sha256": "8a09319454b7e52324d8e0e4dd3fcaa35f556e722e450f5b4448422bc48f955c"
+    }
+  ]
+}

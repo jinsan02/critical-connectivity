@@ -1,0 +1,85 @@
+{
+  "run_id": "p5_exp03_cross_rk256_i1m1o0",
+  "status": "ok",
+  "note": "checkpoints/ 는 git 밖(본체 디스크)에 있다. sha256 으로 원본을 확인한다.",
+  "files": [
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk256_i1m1o0/config.json",
+      "bytes": 1719,
+      "mtime_ns": 1796253760962124400,
+      "sha256": "c70fa15a0030da1dc1fce47aca079ca455708dc76d527959d4baa1c98683a5d1"
+    },
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk256_i1m1o0/summary.json",
+      "bytes": 1261,
+      "mtime_ns": 1796253760962124400,
+      "sha256": "7a0c0f0ba8bb9bdac2afb8c645b129dd9ce3e9d7cca9a0fbf56ad8bd07b20fee"
+    },
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk256_i1m1o0/metrics.parquet",
+      "bytes": 127884,
+      "mtime_ns": 1796253760962124400,
+      "sha256": "24f5226df3a84570892d540826ce7d50b3f067b654121a7d3f5a715de9693361"
+    },
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk256_i1m1o0/snapshots.json",
+      "bytes": 709,
+      "mtime_ns": 1796252077949395600,
+      "sha256": "773d8a36d1a25e2bcf1bd9f6d076876f66c2d57232238b7349e3679a96b044fd"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk256_i1m1o0/final.pt",
+      "bytes": 244058969,
+      "mtime_ns": 1796253760844164300,
+      "sha256": "aabaca795184aed361c11c2f59c85fbe5746353e4a6e7677f49e2d78f6ae017f"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk256_i1m1o0/snap_001000.pt",
+      "bytes": 244131873,
+      "mtime_ns": 1796250133625324600,
+      "sha256": "6bcd5e91b23a49b554badae323a48bfc8315dced506624800d50c28cd220c918"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk256_i1m1o0/snap_002000.pt",
+      "bytes": 244131873,
+      "mtime_ns": 1796250170585515300,
+      "sha256": "5b162e3b1b028e0ea673c6ea83924dd0d0e532848134f8126ca3849a490522dc"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk256_i1m1o0/snap_005000.pt",
+      "bytes": 244131873,
+      "mtime_ns": 1796250280103868900,
+      "sha256": "6ce03fc7f2bad7d980d0ba8653454e6f227d2d0670cb25ef94c8613336ff5a3b"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk256_i1m1o0/snap_010000.pt",
+      "bytes": 244131873,
+      "mtime_ns": 1796250463185128700,
+      "sha256": "d7ff1e3033dd9bf2fe5c81ba1ff9a51a5ae3a044e0e308d3e206d5c6c41c5fc7"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk256_i1m1o0/snap_020000.pt",
+      "bytes": 244131873,
+      "mtime_ns": 1796250829279960200,
+      "sha256": "274fe54da7405d905895772f20f6f75fead9240e5d33e2c18b65cb573d5bb4d1"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk256_i1m1o0/snap_050000.pt",
+      "bytes": 244131873,
+      "mtime_ns": 1796251927506928700,
+      "sha256": "79667636b682dfb965ad59bbb40530c20c738768780d049b4868088b0c8c995f"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk256_i1m1o0/snap_054100.pt",
+      "bytes": 244131873,
+      "mtime_ns": 1796252077945391300,
+      "sha256": "092ff006d8a4223e041d3ee43cc5972e370615ded9de04e30cf7a14ede1b7331"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk256_i1m1o0/t0.pt",
+      "bytes": 244017365,
+      "mtime_ns": 1796250170360733300,
+      "sha256": "f5152b65edb7b7733d041866d48f388d8f24b30005c98b3494f1ecd0f8a763e8"
+    }
+  ]
+}
