@@ -1,0 +1,109 @@
+{
+  "run_id": "p5_exp03_cross_rk288_i2m2o0",
+  "status": "ok",
+  "note": "checkpoints/ 는 git 밖(본체 디스크)에 있다. sha256 으로 원본을 확인한다.",
+  "files": [
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk288_i2m2o0/config.json",
+      "bytes": 1719,
+      "mtime_ns": 1796276166037661300,
+      "sha256": "1ae013f61b63b8cbbd5ab280e136e6ae64fa71c11ba227b5d712ee9e202f8b1f"
+    },
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk288_i2m2o0/summary.json",
+      "bytes": 1277,
+      "mtime_ns": 1796276166037661300,
+      "sha256": "7a26bc4367354df854ad76cc2d9204d58de628043920d44b54b548dca8d3a47a"
+    },
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk288_i2m2o0/metrics.parquet",
+      "bytes": 123057,
+      "mtime_ns": 1796276166037661300,
+      "sha256": "5652c6a6c3bbd937534bd5129edf2603a137f619d10819f0cd0c2ab163e49155"
+    },
+    {
+      "path": "experiments/runs/p5_exp03_cross_rk288_i2m2o0/snapshots.json",
+      "bytes": 1157,
+      "mtime_ns": 1796275996483437100,
+      "sha256": "a303acdca83b21138531c27470cffd8cc7e4e7b7807b39f06a6ad07ae5b5fb7f"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/final.pt",
+      "bytes": 258509657,
+      "mtime_ns": 1796276165942931400,
+      "sha256": "739eb76640bd1dbb229d33eb9b46966ab7dc80ca404768b0749556c4a793100d"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_001000.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796271980042684500,
+      "sha256": "21b1c83a0920a7479d1023b50755a258df1c6e070e4e82e6643b15412cab6209"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_002000.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796272018940023200,
+      "sha256": "06e60a5c493584fa678222beb3cba8ece8ac5ee15f79820de878b0048df801e2"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_005000.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796272134677638200,
+      "sha256": "b105865964d485581d0883261c88d1b3fe694aa3e3f40a61c13984b022d9782b"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_005900.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796272170277170400,
+      "sha256": "2bf828ab6c0c42b6ceb247a1c3f831712368cb3335933fe376d4e04b47ad2e2d"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_010000.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796272328098085000,
+      "sha256": "c9a65ceea47b094fdbfae7633c3661df621200e977bb46753c14a71efe45f5ff"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_020000.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796272714678727300,
+      "sha256": "2e5fe415b31d46a799ad662972476cdfd378bd28b9fb765a1e174391b9c3c568"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_050000.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796273871392578100,
+      "sha256": "bcc029ca8afc4cd96a2f95c39ac1435db8bd4ff6355eef2aeddc5501aba9b595"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_078000.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796274954938443400,
+      "sha256": "a8184f15dc1fff70ac8f4f059696974a15e6ed91ad5124e633e86efb52750334"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_085600.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796275248361170000,
+      "sha256": "26c31e53132e15cde0b626083aa372205ff5ca4a8591b83d0378bc57fe3cdcd0"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_099200.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796275772654620900,
+      "sha256": "b6d228b790e624df61e71a8af4db0485df972e91b7caec3dd9e046ad73e970c2"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/snap_105000.pt",
+      "bytes": 258582561,
+      "mtime_ns": 1796275996483437100,
+      "sha256": "c8b18cba3ec9e31a44599b2f7128f206c1d141537a367a1073fa343bf8af72e1"
+    },
+    {
+      "path": "checkpoints/p5_exp03_cross_rk288_i2m2o0/t0.pt",
+      "bytes": 258468053,
+      "mtime_ns": 1796272018709834300,
+      "sha256": "6b1cbbab8c0cded5b4e636f20764a7a798b056cd6d5a2c7d1de56968958256bd"
+    }
+  ]
+}

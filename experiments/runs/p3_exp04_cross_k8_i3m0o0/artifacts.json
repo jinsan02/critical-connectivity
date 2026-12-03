@@ -1,0 +1,109 @@
+{
+  "run_id": "p3_exp04_cross_k8_i3m0o0",
+  "status": "ok",
+  "note": "checkpoints/ 는 git 밖(본체 디스크)에 있다. sha256 으로 원본을 확인한다.",
+  "files": [
+    {
+      "path": "experiments/runs/p3_exp04_cross_k8_i3m0o0/config.json",
+      "bytes": 1754,
+      "mtime_ns": 1796213227244052400,
+      "sha256": "c5632ba263be43733fa75afd4abb29aa105b39d0f2e56182869cbd3b95437f21"
+    },
+    {
+      "path": "experiments/runs/p3_exp04_cross_k8_i3m0o0/summary.json",
+      "bytes": 1255,
+      "mtime_ns": 1796213227244052400,
+      "sha256": "9cdd4417acca93b9764c73cc7b1ce888a7a651c7ac85d4a4858b895320904911"
+    },
+    {
+      "path": "experiments/runs/p3_exp04_cross_k8_i3m0o0/metrics.parquet",
+      "bytes": 48104,
+      "mtime_ns": 1796213227244052400,
+      "sha256": "ea20857c86d48fd4145df7f459eeebe0408ef7eb3ce83c8e328364219b3a4f49"
+    },
+    {
+      "path": "experiments/runs/p3_exp04_cross_k8_i3m0o0/snapshots.json",
+      "bytes": 1044,
+      "mtime_ns": 1796212891904755000,
+      "sha256": "2e900ae14cad9af6bd5af71f45cbcd3b90900f6d28dc1ede4b84caa9918b6f64"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/final.pt",
+      "bytes": 135676438,
+      "mtime_ns": 1796213227165249800,
+      "sha256": "9f02a90cdf61be6c0bd01d5362452836734214e3a2f35bf95a5309f6982af16f"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/grok.pt",
+      "bytes": 135638057,
+      "mtime_ns": 1796212780469858400,
+      "sha256": "793d518ad099ae3ee90b7782751f23972b29f05351281533bef38134ad6363ca"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/snap_001000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796211391448375300,
+      "sha256": "bc6e4caf2bbecda111a4591790b7fd7342823820a6a25a77a8fd38e9f447b91b"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/snap_002000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796211413984689200,
+      "sha256": "71a9cadfd67c072898f9444e031037209b0611e1d89c2e55b6d2d8276e39d17c"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/snap_004300.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796211465217688500,
+      "sha256": "551cbc84ede8eccab399af4c73cef38f052ca9e865a91c7fa0090d0fc4eaf937"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/snap_005000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796211480934944600,
+      "sha256": "259d7926e765588f829081b74aea526ac4c8b3197f004b6222d0ec364e902cf3"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/snap_010000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796211593211462300,
+      "sha256": "c09b89313f7dbf32ba073dad2d3526abc229acd1e2c2d878e145cc24d167e3cd"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/snap_020000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796211816905578600,
+      "sha256": "2190e3ecd52e0fb6f11b2914ef9b53515a0369fb10fb95ed700d0819ab913d49"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/snap_050000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796212485761295800,
+      "sha256": "23bb1520d3e9b4af36882afec484665f2cbd86451f7296b7a99b29edac498b15"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/snap_051700.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796212524345567400,
+      "sha256": "8f5ab17ff552d3ee88db16a21943860e965175d2f7d18c6ad7a1a99225498bec"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/snap_057200.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796212647079593800,
+      "sha256": "659a47df55762e3df473bf7db048afd39f8e8760f657eef6029179614e6c49b8"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/snap_068200.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796212891903012900,
+      "sha256": "1b7f93671a55d4be00e9e794108606bea5a2b4bff3fcd440d1ee1255fd30eafc"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k8_i3m0o0/t0.pt",
+      "bytes": 135634767,
+      "mtime_ns": 1796211413813323100,
+      "sha256": "429bea4da837c3bacba14ab4ae0e80582886e9fa6586450242fb513fa93ff251"
+    }
+  ]
+}

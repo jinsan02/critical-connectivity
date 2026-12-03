@@ -1,0 +1,109 @@
+{
+  "run_id": "p3_exp04_cross_k1_i0m0o0",
+  "status": "ok",
+  "note": "checkpoints/ 는 git 밖(본체 디스크)에 있다. sha256 으로 원본을 확인한다.",
+  "files": [
+    {
+      "path": "experiments/runs/p3_exp04_cross_k1_i0m0o0/config.json",
+      "bytes": 1754,
+      "mtime_ns": 1796197571875883400,
+      "sha256": "f0b75e7865598dca983e7fc8e6d71e7dd3936c45b85ce996c1b9560494c4c429"
+    },
+    {
+      "path": "experiments/runs/p3_exp04_cross_k1_i0m0o0/summary.json",
+      "bytes": 1272,
+      "mtime_ns": 1796197571875883400,
+      "sha256": "495ac54aa4240e46df8b146c12e5eee3614379a7ecad7dabf38162526b09cb4f"
+    },
+    {
+      "path": "experiments/runs/p3_exp04_cross_k1_i0m0o0/metrics.parquet",
+      "bytes": 66541,
+      "mtime_ns": 1796197571873881300,
+      "sha256": "d498c2cd6ca3ee25d0b627a2b2d3028a9bd7486fcdb67bd7ef7f3f98acb8a54f"
+    },
+    {
+      "path": "experiments/runs/p3_exp04_cross_k1_i0m0o0/snapshots.json",
+      "bytes": 1045,
+      "mtime_ns": 1796197237702868000,
+      "sha256": "92d603b69392866be4b59f7fe87101e666d22ebfe8225036a0fa9a3f27e10792"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/final.pt",
+      "bytes": 135676438,
+      "mtime_ns": 1796197571782002700,
+      "sha256": "ca27c0f4f61709e0d02e3a3d3b8212d7298bd37de696723575c6425dec7ea3ea"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/grok.pt",
+      "bytes": 135638057,
+      "mtime_ns": 1796197126386073300,
+      "sha256": "3f21cf7a030bba994cb129b331fd735cd4581d0d9950839c554d0f7f9ca2e3fd"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/snap_001000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796194998828587400,
+      "sha256": "1f66c797868278674940d63eda45346af6401578dc814ac5d484dea976dbfd43"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/snap_002000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796195021203146700,
+      "sha256": "8ca2c28ed694cf3a422b29820f6a8769f688222e8370eabdef632391a876950d"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/snap_002900.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796195041208883400,
+      "sha256": "b664213593ce3b23106147586343754e2c7dd71b2db3c992cf42636f2c985220"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/snap_005000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796195087907241500,
+      "sha256": "7e7c55bf62c7305b4e07a56cd88cec7fa5a3f5f27840efb4540d931dbb956998"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/snap_010000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796195199548447400,
+      "sha256": "276a31868e1abd403e9f69c9dd76d13df366c2ffc14369729c6361c210c277ff"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/snap_020000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796195422410055200,
+      "sha256": "16934351b867fc00c2b074d6602872b696bf6c06855368d1926fe1410de1a5b3"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/snap_050000.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796196091957791000,
+      "sha256": "d4a4a1321c2a516f7de4ed6f3374f114e5d8327276eb5d5c2f4ef5ce3ed506b2"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/snap_076100.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796196674399152700,
+      "sha256": "c437190c26b86e858efce9faf7ddd93df6389b408a563accb22640dcc4558b24"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/snap_087600.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796196931377900800,
+      "sha256": "f2cceeef64a00e87819d688c9bd7cc04a09e383b1731b1c4b814fddea983d23d"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/snap_101300.pt",
+      "bytes": 135749284,
+      "mtime_ns": 1796197237698862100,
+      "sha256": "f23c9a6edb885346605925cf464312cf0a1e393bb1e783a65c7084bed08ecc63"
+    },
+    {
+      "path": "checkpoints/p3_exp04_cross_k1_i0m0o0/t0.pt",
+      "bytes": 135634767,
+      "mtime_ns": 1796195021021717500,
+      "sha256": "1d3e7af15b5e857e7c786c22a5bb7155990c8a583ac276c500c0107d7d276de2"
+    }
+  ]
+}
