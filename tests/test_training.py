@@ -332,7 +332,7 @@ def test_gate2_queue_run_ids():
 
 
 def test_git_dirty_ignores_record_outputs(tmp_path):
-    """대기열이 쓰는 원장 · 산출물 목록 · run 요약은 git_dirty 로 치지 않고, 코드 변경은 친다 (T-011 · T-018)."""
+    """원장 · 산출물 목록 · run 요약은 git_dirty 가 아니고, 코드 변경은 dirty 다 (T-011 · T-018)."""
     import subprocess
 
     from src.training.trainer import _git
