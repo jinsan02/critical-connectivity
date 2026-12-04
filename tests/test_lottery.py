@@ -47,23 +47,55 @@ def test_rank_ties_follow_edge_order():
     assert zeros == order
 
 
-def test_top_bottom_and_manipulation():
+class FakeAblator:
+    """간선마다 무게가 있고, 함께 막으면 무게의 합만큼 손실이 오르는 가짜 모델."""
+
+    def __init__(self, weights, base=1.0):
+        self.w, self.base, self.edges = weights, base, list(weights)
+
+    def delta(self, edges):
+        return float(sum(self.w[e] for e in edges))
+
+
+def test_top_bottom_and_joint_manipulation():
     cands = candidate_edges()
     important = edge_order(7)[:24]
-    deltas = {e: (1.0 if e in important else 0.001) for e in cands}
+    ab = FakeAblator({e: (0.02 if e in important else 0.0001) for e in cands})
+    deltas = lottery.edge_deltas(ab)
     top, bottom = lottery.top_bottom(lottery.rank_edges(deltas, 0), 24)
     assert set(top) == set(important) and not set(bottom) & set(important)
-    m = lottery.manipulation(deltas, top, n_random=200)
-    assert m.ok and m.top_sum == pytest.approx(24.0)
-    flat = {e: 0.01 for e in cands}
-    assert not lottery.manipulation(flat, lottery.rank_edges(flat, 0)[:24], n_random=200).ok
+    m = lottery.manipulation(ab, top, n_random=200)
+    assert m.ok and m.top_joint == pytest.approx(0.48) and m.random_p95 < 0.1
+    # 무작위보다는 크지만 기준 손실의 10% 에 못 미치면 미달 (②)
+    small = FakeAblator({e: (0.001 if e in important else 0.0) for e in cands})
+    m2 = lottery.manipulation(small, top, n_random=200)
+    assert m2.top_joint > m2.random_p95 and not m2.ok
+    # 고르게 퍼져 있으면 무작위 95 백분위를 넘지 못한다 (①)
+    flat = FakeAblator({e: 0.01 for e in cands})
+    assert not lottery.manipulation(flat, top, n_random=200).ok
     with pytest.raises(ValueError):
         lottery.top_bottom(top, 24)
 
 
+def test_joint_check_rules():
+    assert lottery.joint_check(0.5, [0.1, 0.2, 0.3], base_loss=1.0).ok
+    assert not lottery.joint_check(0.05, [0.01, 0.02], base_loss=1.0).ok  # 10% 미만
+    assert not lottery.joint_check(0.5, [0.1] * 90 + [0.9] * 10, base_loss=1.0).ok  # p95 이하
+
+
+def test_measure_base_record():
+    cands = candidate_edges()
+    important = edge_order(3)[:24]
+    ab = FakeAblator({e: (0.02 if e in important else 0.0) for e in cands}, base=0.5)
+    rec = lottery.measure_base(ab, "r", 123, mask_seed=3, n=24)
+    assert {tuple(e) for e in rec["top"]} == set(important)
+    assert rec["manipulation"]["ok"] and rec["step"] == 123 and len(rec["deltas"]) == 392
+    assert lottery.Manipulation(**rec["manipulation"]).top_joint == pytest.approx(0.48)
+
+
 def test_h5_manipulation_needs_six():
-    ok = lottery.Manipulation(True, 1, 0, 0)
-    no = lottery.Manipulation(False, 0, 1, 0)
+    ok = lottery.Manipulation(True, 1, 0, 0, 1)
+    no = lottery.Manipulation(False, 0, 1, 0, 1)
     assert lottery.h5_manipulation_ok([ok] * 6 + [no] * 4)
     assert not lottery.h5_manipulation_ok([ok] * 5 + [no] * 5)
 
@@ -71,7 +103,7 @@ def test_h5_manipulation_needs_six():
 def test_masks_record_needs_all_candidates():
     deltas = {e: 0.0 for e in candidate_edges()[:100]}
     with pytest.raises(ValueError, match="392"):
-        lottery.masks_record("r", 1, 0.1, deltas, 0, 24)
+        lottery.masks_record("r", 1, 0.1, deltas, 0, 24, lottery.joint_check(1, [0], 1))
 
 
 def _summary(root, run_id, t_grok, steps, t_mem=500):

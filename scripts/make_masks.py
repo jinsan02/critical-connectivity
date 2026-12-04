@@ -9,9 +9,9 @@
    ``p3_exp04_crossrand_r1_i<s>m<s>o0`` 와 같아야 한다. 다르면 멈춘다 (2단계 시작 안 함).
 2. **Grokking 확인 (6절):** Grokking 하지 못한 L01 이 3개 이상이면 멈춘다. 1 ~ 2개면 그 Seed 의
    2단계 run 만 빼고 기록에 남긴다.
-3. **마스크:** Grokking 한 L01 마다 ``checkpoints/<run_id>/final.pt`` 에서 Calibration Δ$L_e$
-   를 재고
-   ``experiments/runs/<run_id>/masks.json`` 에 쓴다 (있으면 다시 읽는다). 결과 지표는 읽지 않는다.
+3. **마스크:** Grokking 한 L01 마다 ``checkpoints/<run_id>/final.pt`` 에서 Calibration Δ$L_e$ 를
+   하나씩 재서 순위를 매기고, 상위 24개를 함께 막아 조작 확인을 한다 (4.1절). 결과는
+   ``experiments/runs/<run_id>/masks.json`` (있으면 다시 읽는다). 결과 지표는 읽지 않는다.
 4. **대기열:** ``configs/queue/p6b.yaml`` (L02 ~ L06).
 """
 
@@ -98,8 +98,8 @@ def masks_for(root: Path, s: int, n: int, device: str) -> dict:
         return json.loads(out.read_text(encoding="utf-8"))
     cfg = json.loads((out.parent / "config.json").read_text(encoding="utf-8"))
     st = torch.load(root / "checkpoints" / rid / "final.pt", map_location="cpu", weights_only=False)
-    base, deltas = lottery.edge_deltas(cfg["model"], cfg["data"], st["state_dict"], device=device)
-    rec = lottery.masks_record(rid, int(st["step"]), base, deltas, s, n)
+    ab = lottery.Ablator(cfg["model"], cfg["data"], st["state_dict"], device=device)
+    rec = lottery.measure_base(ab, rid, int(st["step"]), s, n)
     out.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return rec
 
@@ -170,7 +170,8 @@ def main(argv: list[str] | None = None) -> int:
     for s, r in recs.items():
         m = r["manipulation"]
         print(
-            f"s={s}: 상위 ΣΔ {m['top_sum']:.4g} · 무작위 95% {m['random_p95']:.4g} "
+            f"s={s}: 상위 함께 막기 ΔL {m['top_joint']:.4g} · 무작위 95% {m['random_p95']:.4g} "
+            f"· 기준 손실 × {m['min_rel']:.0%} = {m['min_rel'] * m['base_loss']:.4g} "
             f"→ {'통과' if m['ok'] else '미달'}"
         )
     verdict = "판정 가능" if n_ok >= 6 else "H5 판정 불가 (조작 실패, 4.1절) — 2단계는 그대로 돈다"
