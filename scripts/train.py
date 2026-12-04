@@ -47,6 +47,18 @@ def apply_sets(cfgs: dict, sets: list[str]) -> None:
         node[leaf] = yaml.safe_load(raw)
 
 
+def load_initial_weights(model, path: Path) -> None:
+    """체크포인트(``{"state_dict": ...}``, BF16 가능)를 모델에 FP32 로 싣는다.
+
+    키가 모두 맞아야 한다.
+    """
+    import torch  # noqa: PLC0415
+
+    st = torch.load(path, map_location="cpu", weights_only=False)
+    with torch.no_grad():
+        model.load_state_dict({k: v.float() for k, v in st["state_dict"].items()}, strict=True)
+
+
 def ledger_fields(fields: dict) -> dict:
     """요약 → 원장 열. 원장의 val_acc 는 평가 분할 정확도다 (R1 은 test)."""
     out = dict(fields)
@@ -66,10 +78,18 @@ def run_job(
     phase: str | None = None,
     exp: str | None = None,
     variant: str | None = None,
+    init_from: str | None = None,
 ) -> dict:
-    """설정을 읽어 학습하고 원장에 start · ok/fail 행을 쓴다. 요약을 돌려준다."""
+    """설정을 읽어 학습하고 원장에 start · ok/fail 행을 쓴다. 요약을 돌려준다.
+
+    ``init_from`` (``out`` 기준 체크포인트 경로) 이 있으면 처음 시작할 때 그 가중치로 바꿔 싣는다
+    (P6 L02, ``docs/preregistration-v2.1.md`` 3절). 경로는 설정 ``model.init_from`` 에 남는다.
+    재개할 때는 재개 파일이 우선이다.
+    """
     cfgs = {"model": load_config(model), "data": load_config(data), "train": load_config(train)}
     apply_sets(cfgs, sets)
+    if init_from:
+        cfgs["model"]["init_from"] = str(init_from)
     if run_id is None:
         if not (phase and exp):
             raise SystemExit("run_id 를 주거나 phase · exp 를 준다")
@@ -79,6 +99,8 @@ def run_job(
     trainer = Trainer(
         cfgs["model"], cfgs["data"], TrainConfig.from_dict(cfgs["train"]), paths, run_id, device
     )
+    if init_from and not resumed:
+        load_initial_weights(trainer.model, Path(out) / init_from)
     ledger = Path(out) / "experiments" / "LEDGER.tsv"
     fields = {**trainer.base_fields(), "phase": phase, "exp_id": exp}
     append(ledger, ledger_row(fields, "start", "resume" if resumed else ""))

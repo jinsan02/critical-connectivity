@@ -67,6 +67,7 @@ def load_queue(path: Path) -> list[dict]:
             "phase": j.get("phase", d.get("phase")),
             "exp": j.get("exp", d.get("exp")),
             "variant": j.get("variant"),
+            "init_from": j.get("init_from"),
         }
         job["run_id"] = j.get("run_id") or resolve_run_id(job)
         if job["run_id"] in seen:
@@ -133,6 +134,7 @@ def main(argv=None) -> int:
                 j["phase"],
                 j["exp"],
                 j["variant"],
+                j["init_from"],
             )
             say(
                 f"[{n}/{len(todo)}] {j['run_id']} 끝: {s['stop_reason']} · "
