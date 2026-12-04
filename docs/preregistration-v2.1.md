@@ -2,7 +2,7 @@
 
 [`preregistration-v2.md`](preregistration-v2.md) (`prereg-v2`) 의 P6 를 실행할 수 있게 자세히 정한다. v2 의 가설 위계 · 기각 조건 · Holm 가족(H8 · H5)은 그대로다. 바뀐 두 가지(기반 모델, Seed 수)는 [`deviation_log.md`](deviation_log.md) D-004 에 적었다.
 
-> **상태: 초안 (2026-12-04).** 사람이 권장안을 골랐다 (아래 9절). 7절의 코드를 쓰고 테스트를 통과하면 이 문서와 함께 태그 `prereg-v2.1` 로 동결하고, 그 뒤에 P6 를 시작한다. 시작 시각은 본체 GPU 를 함께 쓰는 STRATA 세션과 맞춘다.
+> **상태: 확정 (2026-12-04).** 9절의 결정 5개를 사람이 정했다. 이 판과 7절의 코드(테스트 통과, PR #45)를 태그 `prereg-v2.1` 로 동결한다. 동결 뒤 바뀌는 것은 [`deviation_log.md`](deviation_log.md) 에 적는다. P6 시작 시각은 본체 GPU 를 함께 쓰는 STRATA 세션과 맞춘다.
 
 ## 0. 자료 상태 (투명성)
 
