@@ -120,9 +120,23 @@ class ConnectionMask:
 
 
 def mask_from_config(cfg: dict) -> ConnectionMask:
-    """모델 설정의 ``density`` (또는 ``n_edges``) · ``mask_seed`` → 마스크."""
+    """모델 설정의 ``density`` (또는 ``n_edges``) · ``mask_seed`` → 마스크.
+
+    ``edges`` (``[[l, i, j], ...]``) 가 있으면 그 간선 목록을 그대로 쓴다 (P6 중요 경로 마스크,
+    ``docs/preregistration-v2.1.md`` 3절). 이때 ``density`` 도 있으면 간선 수가 맞는지 본다.
+    """
     n_models, n_layers = cfg["n_chains"], cfg["n_layers"]
     seed = int(cfg.get("mask_seed", 0))
+    if cfg.get("edges") is not None:
+        edges = tuple(tuple(int(v) for v in e) for e in cfg["edges"])
+        mask = ConnectionMask(n_models, n_layers, edges, seed)
+        if len(mask.edges) != len(edges):
+            raise ValueError(f"간선 목록에 중복이 있다: {len(edges)} → {len(mask.edges)}")
+        if "density" in cfg and n_edges_for_density(
+            float(cfg["density"]), mask.n_candidates
+        ) != len(mask.edges):
+            raise ValueError(f"density {cfg['density']} 와 간선 {len(mask.edges)}개가 맞지 않는다")
+        return mask
     if "n_edges" in cfg:
         return ConnectionMask.nested(
             seed, n_edges=int(cfg["n_edges"]), n_models=n_models, n_layers=n_layers
