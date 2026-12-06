@@ -18,6 +18,7 @@
 
 | # | 날짜 | 제목 | 영역 | 상태 |
 | --- | --- | --- | --- | --- |
+| T-019 | 12-06 | worktree(`C:\cc-dev`)에서 돈 P6 1단계 대기열이 끝나며 기존 run 455개의 `artifacts.json` · `ARTIFACTS.tsv` 행을 '체크포인트 없음' 으로 다시 씀, 첫 실행은 `experiments\logs` 가 없어 시작도 못 함 | infra | 해결 (P6 행만 남기고 되돌림, 기록 전 확인) |
 | T-018 | 12-04 | P4 · P5 run 이 모두 `git_dirty 1` 로 기록됨 — 앞 대기열의 산출물 모으기가 `experiments/ARTIFACTS.tsv` 를 고침 | train · infra | 조치 중 (코드 변경 없음 확인, 검사 제외 목록 수정은 사람 결정) |
 | T-017 | 12-02 | Gate 1 측정 전 정리(`prep-measure -Apply`)가 SSH 계정과 데스크톱 계정이 달라 `Stop-Process` 확인 대기로 25분 멈춤 | infra · env | 해결 (정리 단계만 끊고 측정, 조건 기록) |
 | T-016 | 11-30 | EXP-11 용 `conda create --clone critconn` 이 defaults 채널 이용약관 검사에서 멈춤 (T-002 재발) | env | 해결 (venv `--system-site-packages`) |
@@ -55,6 +56,29 @@
 ```
 
 ---
+
+## T-019 worktree 에서 돈 대기열이 기존 run 455개의 산출물 기록을 '체크포인트 없음' 으로 다시 씀
+- 날짜 · 단계 · 영역: 2026-12-06 · P6 1단계 · infra
+- 상태: 해결 — P6 run 10개의 행만 남기고 나머지는 `git restore` 로 되돌렸다. 기록 커밋 전에 확인한다
+
+### 발생 로그
+- 16:43 첫 실행: 띄우는 스크립트가 출력을 `C:\cc-dev\experiments\logs\launch-p6a-*.log` 로 보냈는데 그 폴더가 없어 PowerShell 리디렉션이 실패했고, 대기열은 시작되지 않았다 (GPU 0%, 프로세스 없음). 폴더를 만드는 줄을 넣어 16:44 에 다시 띄웠다.
+- 18:32 대기열 끝: `산출물 모으기: run 465개, 빠진 것 있는 run 455개`. `git status` 에 기존 run 455개의 `artifacts.json` 과 `ARTIFACTS.tsv` 455행 변경 (+10행 P6).
+
+### 상황 분석
+- P6 는 P6 코드가 있는 worktree `C:\cc-dev` 에서 돌렸다 (라이브 트리 `C:\critical-connectivity` 는 ae7cb43). worktree 에는 git 이 추적하는 파일만 있다. 체크포인트 · 지표 Parquet · `experiments/logs` 는 추적하지 않으므로 없다.
+- `run_queue.py` 의 산출물 모으기는 대기열의 run 만이 아니라 `experiments/runs` 의 **모든** run 을 다시 훑어 `artifacts.json` 과 `ARTIFACTS.tsv` 를 고쳐 쓴다. worktree 에서는 기존 run 의 체크포인트가 없으니 '빠짐' 으로 적혔다 (예: P0 R1 `checkpoint_mb` 1.3 → 0.0, `missing checkpoints`). 파일 해시 · 줄바꿈도 바뀌었다.
+
+### 영향
+무효가 된 run 없음. 커밋 전이라 기존 기록은 바뀌지 않았다. 그대로 record 커밋을 했다면 기존 run 455개의 산출물 기록이 틀린 값으로 덮였을 것이다.
+
+### 개선 · 조치
+- `ARTIFACTS.tsv` 에서 P6 10행만 따로 두고, `git restore experiments/ARTIFACTS.tsv experiments/runs` 뒤 그 10행을 끝에 더했다 (변경: ARTIFACTS +10, LEDGER +20).
+- 띄우는 스크립트에 `New-Item -ItemType Directory -Force ...\experiments\logs` 를 넣었다.
+
+### 재발 방지
+- worktree 에서 대기열을 돌린 뒤 record 커밋 전에 `git diff --stat` 으로 기존 run 이 바뀌지 않았는지 본다. P6 2단계 · P7 도 같은 worktree 라 같은 일이 생긴다.
+- `run_queue.py --no-collect` 는 새 run 의 산출물 행도 만들지 않아 쓰지 않는다. 모으기를 대기열의 run 으로 좁히는 것은 코드 변경이라 사람 결정으로 남긴다 (`run_queue.py` 는 동결 대상 아님). 그때까지는 위 되돌리기 절차를 쓴다.
 
 ## T-018 P4 · P5 run 이 모두 `git_dirty 1` 로 기록됨 — 앞 대기열의 산출물 모으기가 `experiments/ARTIFACTS.tsv` 를 고침
 - 날짜 · 단계 · 영역: 2026-12-04 · P5 기록 · train · infra
