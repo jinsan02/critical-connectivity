@@ -94,10 +94,19 @@ FROZEN_PATHS_V21 = (
     "scripts/train.py",
     "configs/queue/p6a.yaml",
 )
+# prereg-v2.2 (docs/preregistration-v2.2.md 7절, P7). 태그 뒤 변경은 같은 Deviation 규칙.
+PREREG_V22_TAG = "prereg-v2.2"
+FROZEN_PATHS_V22 = (
+    "configs/data/add113.yaml",
+    "configs/queue/p7.yaml",
+    "src/analysis/p7.py",
+    "scripts/analyze_p7.py",
+)
 FROZEN_BY_TAG = (
     (PREREG_TAG, FROZEN_PATHS),
     (PREREG_V2_TAG, FROZEN_PATHS_V2),
     (PREREG_V21_TAG, FROZEN_PATHS_V21),
+    (PREREG_V22_TAG, FROZEN_PATHS_V22),
 )
 
 # record 커밋에서 스테이지가 허용되는 경로.

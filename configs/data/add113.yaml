@@ -1,0 +1,10 @@
+# P7 외부 검증 과제 (prereg-v2.2 3절) — add mod 113, 분할은 add97 (D01) 과 같은 방식 · 비율.
+# 바꾸는 것은 p 하나다. P0 R1 앵커 (r1_add113.yaml, Train 30%) 와는 다른 분할이다.
+name: add113
+p: 113
+op: add
+split:
+  method: pair
+  seed: 0
+  fractions: {train: 0.4, val: 0.1, calib: 0.1, test: 0.4}
+sha256: e34d9abaa5c3e7ca0b9d972ee4301e2ff7d6168a7d3ac6597519133f7fa8a684
