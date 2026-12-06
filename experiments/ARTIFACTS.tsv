@@ -454,3 +454,13 @@ p5_exp03_pmix_rk64_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_00240
 p5_exp03_pmix_rk64_i2m2o0	ok	1	1	1	final grok snap_001000 snap_001900 snap_002000 snap_005000 snap_010000 snap_011100 snap_020000 t0	1500.6	0	
 p5_exp03_pmix_rk64_i3m3o0	ok	1	1	1	final grok snap_001000 snap_001800 snap_002000 snap_005000 snap_008300 snap_010000 snap_020000 t0	1500.6	0	
 p5_exp03_pmix_rk64_i4m4o0	ok	1	1	1	final grok snap_001000 snap_001900 snap_002000 snap_005000 snap_010000 snap_010700 snap_020000 t0	1500.6	0	
+p6_exp05_crossrand_l01_i0m0o0	ok	1	1	1	final grok t0	388.1	0	
+p6_exp05_crossrand_l01_i1m1o0	ok	1	1	1	final grok t0	388.1	0	
+p6_exp05_crossrand_l01_i2m2o0	ok	1	1	1	final grok t0	388.1	0	
+p6_exp05_crossrand_l01_i3m3o0	ok	1	1	1	final grok t0	388.1	0	
+p6_exp05_crossrand_l01_i4m4o0	ok	1	1	1	final grok t0	388.1	0	
+p6_exp05_crossrand_l01_i5m5o0	ok	1	1	1	final grok t0	388.1	0	
+p6_exp05_crossrand_l01_i6m6o0	ok	1	1	1	final grok t0	388.1	0	
+p6_exp05_crossrand_l01_i7m7o0	ok	1	1	1	final grok t0	388.1	0	
+p6_exp05_crossrand_l01_i8m8o0	ok	1	1	1	final grok t0	388.1	0	
+p6_exp05_crossrand_l01_i9m9o0	ok	1	1	1	final grok t0	388.1	0	
