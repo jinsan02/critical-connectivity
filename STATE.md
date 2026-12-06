@@ -42,7 +42,7 @@
 12. P4 보고서에 탐색 지표: Val 95% 첫 도달 시점의 생존 분석 · Train 붕괴 횟수 (판정에 쓰지 않음, 안건 4)
 13. ~~P4 뒤 확증 분석 · 탐색 지표(12) · P4 보고서~~ → `reports/p4/README.md` (12-02). H3 지지 안 됨 (ΔAIC −3.50, p 0.881), H2 지지 안 됨 (Δ C-index −0.022, CI −0.060 ~ +0.038), H1 판정 불가 (정의되지 않은 반복 33.4%). 보조: ρ 의 시점 효과 x −0.586 (CI −1.526 ~ −0.040). 남은 것: 라이브 트리를 main 으로 (PR 머지 뒤)
 14. ~~P3 열린 질문: ρ 0 에서 Router 가 무엇을 바꾸나~~ → `reports/p3/routing.md` (탐색). ρ 0 은 Router 0 이 고른 체인 하나만 지나는 하드 분할이라, Router 가 입력을 몇 개 체인에 나누는지(유효 체인 수 $n_{eff}$)가 체인당 데이터 양을 정한다. 해시는 늘 8등분이라 가장 늦다. 모든 ρ 에서 처음 1,000 스텝의 $n_{eff}$ 가 ρ · Router 를 통제한 뒤에도 $T_{grok}$ 을 설명 (2배당 ×2.4, ΔAIC −13). 후속: P4 탐색 지표에 $n_{eff}$ 를 함께 적고, prereg-v2 에서 공변량 · Router 0 분배 고정 대조 실험을 검토
-16. ~~prereg-v2 결정~~ → 12-02 사람 결정 (권장안 7개), `docs/preregistration-v2.md` · 태그 `prereg-v2`. ~~P3b (15회) · P5 (60회)~~ 완료 (12-04, `reports/v2/`, 실패 0). 남은 것: ~~P6 설계 · 코드 · 테스트~~ → 태그 `prereg-v2.1` (12-04, `docs/preregistration-v2.1.md`) → STRATA 와 GPU 시간을 맞춰 P6 45회 (1단계 `configs/queue/p6a.yaml` 10회 → `scripts/make_masks.py` → 2단계 `p6b.yaml` 35회) → P7 p=113 · `prereg-v2.2` (H7 동등성 검정으로 재정의)
+16. ~~prereg-v2 결정~~ → 12-02 사람 결정 (권장안 7개), `docs/preregistration-v2.md` · 태그 `prereg-v2`. ~~P3b (15회) · P5 (60회)~~ 완료 (12-04, `reports/v2/`, 실패 0). 남은 것: ~~P6 설계 · 코드 · 테스트~~ → 태그 `prereg-v2.1` (12-04, `docs/preregistration-v2.1.md`) → STRATA 와 GPU 시간을 맞춰 P6 45회 (1단계 `configs/queue/p6a.yaml` 10회 → `scripts/make_masks.py` → 2단계 `p6b.yaml` 35회) → ~~`prereg-v2.2`~~ (12-06, `docs/preregistration-v2.2.md`, D-005) → P6 record 커밋 뒤 P7 25회 (`configs/queue/p7.yaml`, 띄울 때 태그 `lockbox-opened`) → `scripts/analyze_p7.py`
 15. P1 · P2 · P3 통합 분석 (`reports/p123/README.md`, 탐색): $C_{eff}$ 는 ρ 를 보정하면 시점 설명력이 사라짐 (H2 에 대한 신호), Router 학습이 저밀도 불안정과 함께 감. B-5 비결정성 T-015 — P4 뒤 200 스텝 2회 실행으로 확인
 
 ## 사람에게 요청한 것
@@ -117,6 +117,7 @@
 | 2026-12-02 | prereg-v2 (`docs/preregistration-v2.md` 9절): 질문을 '구조 효과의 출처' 로, 주 가설 H8 (P3b Router 0 분배 강제 k ∈ {1, 2, 8}, 처음 1,000 스텝) · H5 (P6), 부가설 H9 · H2b (P5 rank 6개 × {Cross-Model, B-5} × 5, ρ 6.1%) · H7 (P7), P6 은 해시 Router 기반 · 되감기와 최종 체크포인트만, P7 은 p = 113 25회 먼저, lockbox 는 P7 외부 검증 자료 전체 | 사람 결정 (권장안 7개) |
 | 2026-12-02 | 실험은 P5 까지만 하고 GPU 대기로 전환한다. P6 · P7 은 사람이 다시 정할 때까지 코드 작성 · 실행하지 않는다 | 사람 결정 — 본체 GPU 를 다른 프로젝트와 나눠 쓴다 |
 | 2026-12-04 | P6 · P7 계획 (`docs/preregistration-v2.1.md` 9절): P6 기반 모델을 고정 무작위 Router 로, 판정 조건 L03 · L05 를 Seed 10 으로 (D-004), P7 의 H7 은 `prereg-v2.2` 에서 동등성 검정으로 다시 정의, 시작은 코드 동결 뒤 STRATA 와 GPU 시간을 맞춰서 | 사람 결정 (권장안 4개) — P1 ~ P5 종합 분석에서 해시 Router 가 ρ 에 반응하지 않음 |
+| 2026-12-06 | P6 시작 (1단계 16:44, `C:\cc-dev` `record/p6-stage1`). P7 설계 (`docs/preregistration-v2.2.md` 9절): H7 을 log T 의 ρ 기울기 동등성 (TOST, δ = 0.9989) 으로, add mod 113 · 분할 비율 add97 과 같게, 학습 Router ρ 5단계 × Seed 5, lockbox 는 결과로 (D-005) | 사람 결정 (권장안 5개) |
 
 ## 열린 질문
 
@@ -131,6 +132,7 @@
 
 ## 최근 변경
 
+- 2026-12-06 · Claude Code · **prereg-v2.2 확정 · 동결**: P7 설계 (H7 ρ 기울기 동등성, D-005), `add113.yaml` · `p7.yaml` · `src/analysis/p7.py` · `scripts/analyze_p7.py` · 테스트 6개, `FROZEN_PATHS_V22`
 - 2026-12-04 · Claude Code · **prereg-v2.1 확정 · 동결** (PR #45): P6 코드 (간선 중요도 · 함께 막기 조작 확인 · 마스크 · 대기열 · L02 가중치 싣기 · H5 분석, 테스트 16개), `FROZEN_PATHS_V21`
 - 2026-12-04 · Claude Code · **P6 설계 초안** (`docs/preregistration-v2.1.md`, D-004): 고정 무작위 Router 기반 L01 ~ L06 45회, H5 = L03 대 L05 (Seed 10 짝), 간선 중요도 · 조작 확인 · 결정성 확인 규칙, P7 H7 재정의 방향
 - 2026-12-04 · Claude Code · **T-018 수정** (`RECORD_OUTPUTS` 에 `ARTIFACTS.tsv`, D-003) · **P1 ~ P5 종합 분석과 교호작용** (`reports/p12345/`): ρ 효과는 학습 Router 에만 강함 (아키텍처 4종 × ρ Holm p 0.001), P4 · P5 안의 교호작용은 없음, P3b 는 강제 해제 뒤 분배 역전

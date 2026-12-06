@@ -1,0 +1,35 @@
+# P7 외부 검증 (EXP-06, prereg-v2.2 H7): 학습 Router Cross-Model, add mod 113 (분할 비율 add97 과 같음).
+# ρ 5단계 {0, 2%, 6.1%, 25%, 100%} (교차 간선 0 · 8 · 24 · 98 · 392개) × Seed s = init_seed = mask_seed 0 ~ 4 = 25회.
+# 학습 설정은 P2 · P4 학습 Router 와 같다 (lr 3e-4 · wd 1.0 · init 0.02). 중간 스냅샷은 끈다 (t0 · final 만).
+# 순서: Seed 하나마다 5개 ρ. prereg-v2.2 태그 뒤, P6 record 커밋 뒤에 띄운다 (띄울 때 태그 lockbox-opened).
+defaults:
+  phase: p7
+  exp: exp06
+  data: configs/data/add113.yaml
+  train: configs/train/base.yaml
+jobs:
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.0, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.02, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.0612245, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.25, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 1.0, model.mask_seed: 0, train.init_seed: 0, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.0, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.02, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.0612245, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.25, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 1.0, model.mask_seed: 1, train.init_seed: 1, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.0, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.02, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.0612245, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.25, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 1.0, model.mask_seed: 2, train.init_seed: 2, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.0, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.02, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.0612245, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.25, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 1.0, model.mask_seed: 3, train.init_seed: 3, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.0, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.02, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.0612245, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 0.25, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
+  - {model: configs/model/cross_model.yaml, set: {model.density: 1.0, model.mask_seed: 4, train.init_seed: 4, train.lr: 3.0e-4, train.weight_decay: 1.0, model.init_std: 0.02, train.snapshots: {steps: [], rise_acc: null, after_candidate: null}}}
