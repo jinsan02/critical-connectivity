@@ -1,0 +1,43 @@
+{
+  "run_id": "p6_exp05_crossrand_l05_i4m4o0",
+  "status": "ok",
+  "note": "checkpoints/ 는 git 밖(본체 디스크)에 있다. sha256 으로 원본을 확인한다.",
+  "files": [
+    {
+      "path": "experiments/runs/p6_exp05_crossrand_l05_i4m4o0/config.json",
+      "bytes": 2904,
+      "mtime_ns": 1796583432660809000,
+      "sha256": "cb065eea621b4d37f2a929fd8ef43f565b9ad84123ce58ac54e55b99f71703f6"
+    },
+    {
+      "path": "experiments/runs/p6_exp05_crossrand_l05_i4m4o0/summary.json",
+      "bytes": 1276,
+      "mtime_ns": 1796583432660809000,
+      "sha256": "135bbed09cccf87ab3dcf607cf752d02c905a0d6a45837666572f3e8172308ea"
+    },
+    {
+      "path": "experiments/runs/p6_exp05_crossrand_l05_i4m4o0/metrics.parquet",
+      "bytes": 22617,
+      "mtime_ns": 1796583432660809000,
+      "sha256": "772cead529231f9f8e3f2bb5cf17870169b9bddd25c880a397cf16c63a5ed993"
+    },
+    {
+      "path": "checkpoints/p6_exp05_crossrand_l05_i4m4o0/final.pt",
+      "bytes": 135676057,
+      "mtime_ns": 1796583432600674500,
+      "sha256": "329935ba15bde26ec6456a4ea040c4e84ddb3111559c14dbc72141760ae880c6"
+    },
+    {
+      "path": "checkpoints/p6_exp05_crossrand_l05_i4m4o0/grok.pt",
+      "bytes": 135637741,
+      "mtime_ns": 1796582952295678400,
+      "sha256": "765e1ccd0d9dbd5261a3d1309b13a4b9d834b93e52d2a692d54e6cce25d38715"
+    },
+    {
+      "path": "checkpoints/p6_exp05_crossrand_l05_i4m4o0/t0.pt",
+      "bytes": 135634453,
+      "mtime_ns": 1796582947388060800,
+      "sha256": "568cb5e6f5e51646f28ff4e550e183a29a921b009dffd6c5aa4b23e9bec2ff36"
+    }
+  ]
+}
