@@ -34,7 +34,9 @@
 
 | Gate | 통과 기준 (기획서 §12B-7, §17) | 태그 |
 | --- | --- | --- |
-| Gate 1 | 파라미터 수 · 분할 무결성 · 숫자 빈도 · 1K 스텝 처리량 실측 | `gate1-passed` |
+| Gate 1 | 파라미터 수 · 분할 무결성 · 숫자 빈도 · 1K 스텝 처리량 실측 | — (계획은 `gate1-passed`, 만들지 않음. 근거 `docs/throughput-20261202.md`) |
 | Gate 2 | R1 10 Seeds 중 8개 이상 Grokking, R2 우연 수준 ±2%p | — |
 | Gate 2.5 | $S_{\max}$ · 하이퍼파라미터 확정, 가설 · 지표 · 분석 코드 동결 | `prereg-v1` |
-| Gate 3~7 | 기획서 §17 | — |
+| 사전등록 개정 | v2 (P3b · P5) · v2.1 (P6) · v2.2 (P7) 동결 | `prereg-v2` · `prereg-v2.1` · `prereg-v2.2` |
+| lockbox | P7 대기열을 띄운 시점 (prereg-v2.2 4절) | `lockbox-opened` |
+| Gate 3~7 | 기획서 §17 (Gate 3 ~ 5 완료, 6 ~ 7 하지 않음 — `STATE.md`) | — |
