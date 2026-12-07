@@ -454,3 +454,28 @@ p5_exp03_pmix_rk64_i1m1o0	ok	1	1	1	final grok snap_001000 snap_002000 snap_00240
 p5_exp03_pmix_rk64_i2m2o0	ok	1	1	1	final grok snap_001000 snap_001900 snap_002000 snap_005000 snap_010000 snap_011100 snap_020000 t0	1500.6	0	
 p5_exp03_pmix_rk64_i3m3o0	ok	1	1	1	final grok snap_001000 snap_001800 snap_002000 snap_005000 snap_008300 snap_010000 snap_020000 t0	1500.6	0	
 p5_exp03_pmix_rk64_i4m4o0	ok	1	1	1	final grok snap_001000 snap_001900 snap_002000 snap_005000 snap_010000 snap_010700 snap_020000 t0	1500.6	0	
+p7_exp06_cross_r0.02_i0m0o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.02_i1m1o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.02_i2m2o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.02_i3m3o0	ok	1	1	1	final t0	258.8	0	
+p7_exp06_cross_r0.02_i4m4o0	ok	1	1	1	final t0	258.8	0	
+p7_exp06_cross_r0.0612245_i0m0o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.0612245_i1m1o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.0612245_i2m2o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.0612245_i3m3o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.0612245_i4m4o0	ok	1	1	1	final t0	258.8	0	
+p7_exp06_cross_r0.25_i0m0o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.25_i1m1o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.25_i2m2o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.25_i3m3o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0.25_i4m4o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0_i0m0o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0_i1m1o0	ok	1	1	1	final t0	258.8	0	
+p7_exp06_cross_r0_i2m2o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0_i3m3o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r0_i4m4o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r1_i0m0o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r1_i1m1o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r1_i2m2o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r1_i3m3o0	ok	1	1	1	final grok t0	388.1	0	
+p7_exp06_cross_r1_i4m4o0	ok	1	1	1	final grok t0	388.1	0	
