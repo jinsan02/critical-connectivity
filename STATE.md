@@ -5,7 +5,7 @@
 ## 지금
 
 - 마지막 갱신: 2026-12-07
-- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). **Gate 1 통과** (12-02 공식 처리량 측정, `docs/throughput-20261202.md`). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), **P4 완료** (160회, 12-02 10:36, `reports/p4/`). **확증 판정: H3 · H2 지지 안 됨, H1 판정 불가** (P2 ∪ P4, Holm). 종합 탐색 `reports/p1234/` → P1 ~ P5 와 교호작용 `reports/p12345/` (12-04). **prereg-v2 확정** (12-02, `docs/preregistration-v2.md`): **P3b · P5 완료** (12-04, `reports/v2/`): H8 · H9 · H2b 지지 안 됨. **P6 완료** (12-07, 45회, `reports/p6/`): **H5 지지 안 됨** (L03 대 L05 시간 비 ×1.07, 조작 확인 8/10 통과), Holm {H8, H5} 모두 유의 아님. **P7 진행 중** (prereg-v2.2, 12-07 06:26 ~)
+- 단계: **Gate 2 통과** — R1 10 Seeds 모두 Grokking, R2 음성 대조 우연 수준 · 양성 대조 빠른 일반화. **파일럿 P1 완료** (7종 × 12회 = 84, 7종 모두 지연 Grokking 후보 있음). **Gate 1 통과** (12-02 공식 처리량 측정, `docs/throughput-20261202.md`). Gate 2.5 사전등록 `prereg-v1`. **P2 완료** (60회, `reports/p2/`), **P3 완료** (60회, `reports/p3/`), **P4 완료** (160회, 12-02 10:36, `reports/p4/`). **확증 판정: H3 · H2 지지 안 됨, H1 판정 불가** (P2 ∪ P4, Holm). 종합 탐색 `reports/p1234/` → P1 ~ P5 와 교호작용 `reports/p12345/` (12-04). **prereg-v2 확정** (12-02, `docs/preregistration-v2.md`): **P3b · P5 완료** (12-04, `reports/v2/`): H8 · H9 · H2b 지지 안 됨. **P6 완료** (12-07, 45회, `reports/p6/`): **H5 지지 안 됨** (L03 대 L05 시간 비 ×1.07, 조작 확인 8/10 통과), Holm {H8, H5} 모두 유의 아님. **P7 완료** (prereg-v2.2, 12-07 14:13, 25회, `reports/p7/`): **H7 지지 안 됨 (정밀하지 않음)** (Δβ +0.765, 90% CI +0.123 ~ +1.475, δ 0.999). 확증 단계 모두 끝
 - 대상 환경: 본체 desktop-5070 (RTX 5070 Ti 16GB, `C:\critical-connectivity`, conda `critconn`) — 실측 `env/hw-20261125.md`
 - 주 실행자: 사람 + Claude Code · Codex
 
@@ -42,7 +42,7 @@
 12. P4 보고서에 탐색 지표: Val 95% 첫 도달 시점의 생존 분석 · Train 붕괴 횟수 (판정에 쓰지 않음, 안건 4)
 13. ~~P4 뒤 확증 분석 · 탐색 지표(12) · P4 보고서~~ → `reports/p4/README.md` (12-02). H3 지지 안 됨 (ΔAIC −3.50, p 0.881), H2 지지 안 됨 (Δ C-index −0.022, CI −0.060 ~ +0.038), H1 판정 불가 (정의되지 않은 반복 33.4%). 보조: ρ 의 시점 효과 x −0.586 (CI −1.526 ~ −0.040). 남은 것: 라이브 트리를 main 으로 (PR 머지 뒤)
 14. ~~P3 열린 질문: ρ 0 에서 Router 가 무엇을 바꾸나~~ → `reports/p3/routing.md` (탐색). ρ 0 은 Router 0 이 고른 체인 하나만 지나는 하드 분할이라, Router 가 입력을 몇 개 체인에 나누는지(유효 체인 수 $n_{eff}$)가 체인당 데이터 양을 정한다. 해시는 늘 8등분이라 가장 늦다. 모든 ρ 에서 처음 1,000 스텝의 $n_{eff}$ 가 ρ · Router 를 통제한 뒤에도 $T_{grok}$ 을 설명 (2배당 ×2.4, ΔAIC −13). 후속: P4 탐색 지표에 $n_{eff}$ 를 함께 적고, prereg-v2 에서 공변량 · Router 0 분배 고정 대조 실험을 검토
-16. ~~prereg-v2 결정~~ → 12-02 사람 결정 (권장안 7개), `docs/preregistration-v2.md` · 태그 `prereg-v2`. ~~P3b (15회) · P5 (60회)~~ 완료 (12-04, `reports/v2/`, 실패 0). 남은 것: ~~P6 설계 · 코드 · 테스트~~ → 태그 `prereg-v2.1` (12-04, `docs/preregistration-v2.1.md`) → ~~P6 45회~~ 완료 (12-07 06:26, 실패 0, `reports/p6/`): **H5 지지 안 됨** → ~~`prereg-v2.2`~~ (12-06, `docs/preregistration-v2.2.md`, D-005) → P7 25회 진행 중 (12-07 06:26 시작, `C:\cc-dev2` `record/p7`, 로컬 태그 `lockbox-opened`) → P7 record (T-019 되돌리기) → `scripts/analyze_p7.py`
+16. ~~prereg-v2 결정~~ → 12-02 사람 결정 (권장안 7개), `docs/preregistration-v2.md` · 태그 `prereg-v2`. ~~P3b (15회) · P5 (60회)~~ 완료 (12-04, `reports/v2/`, 실패 0). 남은 것: ~~P6 설계 · 코드 · 테스트~~ → 태그 `prereg-v2.1` (12-04, `docs/preregistration-v2.1.md`) → ~~P6 45회~~ 완료 (12-07 06:26, 실패 0, `reports/p6/`): **H5 지지 안 됨** → ~~`prereg-v2.2`~~ (12-06, `docs/preregistration-v2.2.md`, D-005) → ~~P7 25회~~ 완료 (12-07 14:13, 실패 0, `C:\cc-dev2` `record/p7`, 태그 `lockbox-opened` push) → ~~P7 record · `scripts/analyze_p7.py`~~ (`reports/p7/`): **H7 지지 안 됨 (정밀하지 않음)** → P1 ~ P7 최종 종합 (탐색)
 15. P1 · P2 · P3 통합 분석 (`reports/p123/README.md`, 탐색): $C_{eff}$ 는 ρ 를 보정하면 시점 설명력이 사라짐 (H2 에 대한 신호), Router 학습이 저밀도 불안정과 함께 감. B-5 비결정성 T-015 — P4 뒤 200 스텝 2회 실행으로 확인
 
 ## 사람에게 요청한 것
@@ -132,6 +132,7 @@
 
 ## 최근 변경
 
+- 2026-12-07 · Claude Code · **P7 완료 · H7 판정** (`record/p7`): add113 학습 Router Cross-Model 25회 (실패 0, 21/25 Grokking), 태그 `lockbox-opened` push, `reports/p7/` — H7 지지 안 됨 (정밀하지 않음): β(97) −1.998, β(113) −1.248, Δβ +0.765 (90% CI +0.123 ~ +1.475), δ 0.999. T-019 되돌리기
 - 2026-12-07 · Claude Code · **P6 완료 · H5 판정** (`record/p6-stage1`): 1단계 L01 10회 (결정성 통과, 10/10 Grokking) · 마스크 (조작 확인 8/10) · 2단계 35회 (실패 0, 2단계 record 는 무인 스크립트), `reports/p6/` — H5 지지 안 됨 (×1.07, 95% CI ×0.72 ~ ×1.69, p 0.612), H8 Holm 마무리. T-019 · C-020
 - 2026-12-06 · Claude Code · **prereg-v2.2 확정 · 동결**: P7 설계 (H7 ρ 기울기 동등성, D-005), `add113.yaml` · `p7.yaml` · `src/analysis/p7.py` · `scripts/analyze_p7.py` · 테스트 6개, `FROZEN_PATHS_V22`
 - 2026-12-04 · Claude Code · **prereg-v2.1 확정 · 동결** (PR #45): P6 코드 (간선 중요도 · 함께 막기 조작 확인 · 마스크 · 대기열 · L02 가중치 싣기 · H5 분석, 테스트 16개), `FROZEN_PATHS_V21`
