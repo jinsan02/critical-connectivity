@@ -4,7 +4,7 @@
 
 ## 1. 프로젝트
 
-신경망과 소형 모델 군집에서 **창발적 일반화(Grokking)가 아키텍처와 상관없이 같은 임계 연결 밀도에서 일어나는가**를 검정한다. Dense-64M, 8M 모델 8개를 Top-1 Router 로 잇는 Cross-Model, Parallel-Mixing 을 모듈러 덧셈(p=97)으로 비교한다. 혼자 + AI 에이전트로 진행하고, 실험은 본체(RTX 5070 Ti 16GB)에서 돈다. **지금 단계: Gate 1 진행 중 — 데이터 · 모델 · 연결 구조 구현 완료, 학습 루프 없음. 다음은 1K 스텝 벤치마크.** 세부는 `STATE.md`.
+신경망과 소형 모델 군집에서 **창발적 일반화(Grokking)가 아키텍처와 상관없이 같은 임계 연결 밀도에서 일어나는가**를 검정한다. Dense-64M, 8M 모델 8개를 Top-1 Router 로 잇는 Cross-Model, Parallel-Mixing 을 모듈러 덧셈(p=97)으로 비교한다. 혼자 + AI 에이전트로 진행하고, 실험은 본체(RTX 5070 Ti 16GB)에서 돈다. **지금 단계: 실험 종료 (12-07) — P0 ~ P7 run 525회, 확증 가설 8개 중 지지 0 (지지 안 됨 7 · 판정 불가 1). 종합은 `reports/final/README.md`.** 세부는 `STATE.md`.
 
 ## 2. 작업 시작 순서
 
@@ -28,6 +28,7 @@ tail -n 15 experiments/LEDGER.tsv
 | 연구 설계 · 가설 · 실험 · Gate | `docs/plan/research_plan_v0.6.md` | 코드와 다르면 고치지 말고 차이를 알린다 |
 | 규칙 | `docs/RULES.md` | 훅·검사기와 다르면 코드가 맞다 |
 | 커밋 · 브랜치 · 태그 | `docs/COMMIT_CONVENTION.md` | `tools/check_commit_msg.py` 가 집행 |
+| 사전등록 · 판정 기준 | `docs/preregistration.md` · `-v2` · `-v2.1` · `-v2.2` | 동결. 동결 파일을 바꾸면 `Deviation:` 트레일러 + `docs/deviation_log.md` |
 | 원장 열 | `docs/LEDGER_SCHEMA.md` | `tools/validate_ledger.py` 와 같아야 한다 |
 | 환경 | `docs/ENVIRONMENT.md`, `env/critconn.yml` | |
 | 문제 · 삽질 기록 | `docs/TROUBLESHOOTING.md` (T-NNN), `docs/COLLAB-LOG.md` (C-NNN) | 생긴 날 바로 쓴다 |

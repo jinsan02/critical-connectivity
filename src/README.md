@@ -8,4 +8,4 @@
 | `models/` | Dense · MoE · Cross-Model · Parallel-Mixing (§5) — MoE 외 구현됨 | `model` |
 | `connectivity/` | Router · Adapter · 마스크 · 가지치기 (§5.6, §6) — 가지치기 외 구현됨 | `conn` |
 | `training/` | 학습 루프 · 조기 종료 · 체크포인트 · 재개 (§10.2, §14, §15.2) — 구현됨 | `train` |
-| `analysis/` | 창발 · 유효 연결량 · 통계 (§10, §12B) — Gate 2.5 에서 동결 | `analysis` |
+| `analysis/` | 판정 · 통계 · 유효 연결량 · $n_{eff}$ · P6 간선 중요도 · P7 동등성 (§10, §12B, 사전등록 5절) — 사전등록 판마다 동결 (`tools/check_commit_msg.py` `FROZEN_PATHS*`) | `analysis` |

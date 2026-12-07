@@ -20,8 +20,8 @@
 | Gate 2.5 | G2.5 | 완료 | $S_{\max}$ · 하이퍼파라미터 확정, 사전등록 · `prereg-v1` | §17 |
 | Gate 3 | G3 | 완료 | 모델 간 Hidden State 전달 정상 동작 | Cross-Model · B-5 학습 · Grokking (P1 ~ P4) |
 | Gate 4 | G4 | 완료 | 연결 밀도별 성능 곡선 확보 | P2 ∪ P4 (220 run), `reports/p4/density.md` |
-| Gate 5 | G5 | 진행 중 | 임계점 신뢰구간 및 대조군 | H3 지지 안 됨 (ΔAIC −3.50) — 임계점 대신 완만한 밀도 효과. 대조군 P3. prereg-v2: H8 · H9 · H2b 지지 안 됨 (`reports/v2/`), H5 지지 안 됨 (`reports/p6/`) |
-| Gate 6~7 | G6–G7 | 미착수 | 기획서 §17 | §17 |
+| Gate 5 | G5 | 완료 (임계점 없음) | 임계점 신뢰구간 및 대조군 | H3 지지 안 됨 (ΔAIC −3.50) — 임계점 대신 완만한 밀도 효과. 대조군 P3. prereg-v2: H8 · H9 · H2b 지지 안 됨 (`reports/v2/`), H5 지지 안 됨 (`reports/p6/`), H7 지지 안 됨 (`reports/p7/`). 종합 `reports/final/` |
+| Gate 6~7 | G6–G7 | 하지 않음 | 기획서 §17 | 확증 단계는 P7 로 끝났다. 기획서의 H4 와 확장 가설 X1 ~ X5 는 하지 않았다 (`reports/final/` 6절) |
 
 ## 다음 할 일
 
@@ -44,6 +44,7 @@
 14. ~~P3 열린 질문: ρ 0 에서 Router 가 무엇을 바꾸나~~ → `reports/p3/routing.md` (탐색). ρ 0 은 Router 0 이 고른 체인 하나만 지나는 하드 분할이라, Router 가 입력을 몇 개 체인에 나누는지(유효 체인 수 $n_{eff}$)가 체인당 데이터 양을 정한다. 해시는 늘 8등분이라 가장 늦다. 모든 ρ 에서 처음 1,000 스텝의 $n_{eff}$ 가 ρ · Router 를 통제한 뒤에도 $T_{grok}$ 을 설명 (2배당 ×2.4, ΔAIC −13). 후속: P4 탐색 지표에 $n_{eff}$ 를 함께 적고, prereg-v2 에서 공변량 · Router 0 분배 고정 대조 실험을 검토
 16. ~~prereg-v2 결정~~ → 12-02 사람 결정 (권장안 7개), `docs/preregistration-v2.md` · 태그 `prereg-v2`. ~~P3b (15회) · P5 (60회)~~ 완료 (12-04, `reports/v2/`, 실패 0). 남은 것: ~~P6 설계 · 코드 · 테스트~~ → 태그 `prereg-v2.1` (12-04, `docs/preregistration-v2.1.md`) → ~~P6 45회~~ 완료 (12-07 06:26, 실패 0, `reports/p6/`): **H5 지지 안 됨** → ~~`prereg-v2.2`~~ (12-06, `docs/preregistration-v2.2.md`, D-005) → ~~P7 25회~~ 완료 (12-07 14:13, 실패 0, `C:\cc-dev2` `record/p7`, 태그 `lockbox-opened` push) → ~~P7 record · `scripts/analyze_p7.py`~~ (`reports/p7/`): **H7 지지 안 됨 (정밀하지 않음)** → ~~P1 ~ P7 최종 종합~~ (`reports/final/`, 12-07)
 15. P1 · P2 · P3 통합 분석 (`reports/p123/README.md`, 탐색): $C_{eff}$ 는 ρ 를 보정하면 시점 설명력이 사라짐 (H2 에 대한 신호), Router 학습이 저밀도 불안정과 함께 감. B-5 비결정성 T-015 — P4 뒤 200 스텝 2회 실행으로 확인
+17. 실험 이후 남은 것 (모두 선택, 사람이 정할 때): 라이브 트리 `C:\critical-connectivity` 를 main 으로 (13) · 체크포인트 보관 범위 · B-5 비결정성 원인 (T-015) · EXP-11 남은 것 (5) · `experiments/logs/` 커밋 여부 (11-27 결정은 커밋, 실제로는 본체에만 있음)
 
 ## 사람에게 요청한 것
 
@@ -132,6 +133,7 @@
 
 ## 최근 변경
 
+- 2026-12-07 · Claude Code · **문서 최신화** (`docs/refresh-final`): README 개요 · 결과 · 회고를 최종 결과로, AGENTS 지금 단계 · 사전등록 기준, STRUCTURE 트리, `docs/README` 에 사전등록 4판 · 처리량 · 보고서, `reports/README` 단계별 색인, configs · scripts · tests · experiments · src README 를 실제 파일에 맞춤, Gate 5 완료 · Gate 6~7 하지 않음. `experiments/logs/` 가 커밋되지 않은 것을 다음 할 일 17 에 올림
 - 2026-12-07 · Claude Code · **최종 종합** (`reports/final/README.md`): P0 ~ P7 run 525회 · 확증 판정 8개 표 · 탐색에서 남은 것 7가지 · 기획서 §13 예상과 대조 · 한계. 새 판정 없음
 - 2026-12-07 · Claude Code · **P7 완료 · H7 판정** (`record/p7`): add113 학습 Router Cross-Model 25회 (실패 0, 21/25 Grokking), 태그 `lockbox-opened` push, `reports/p7/` — H7 지지 안 됨 (정밀하지 않음): β(97) −1.998, β(113) −1.248, Δβ +0.765 (90% CI +0.123 ~ +1.475), δ 0.999. T-019 되돌리기
 - 2026-12-07 · Claude Code · **P6 완료 · H5 판정** (`record/p6-stage1`): 1단계 L01 10회 (결정성 통과, 10/10 Grokking) · 마스크 (조작 확인 8/10) · 2단계 35회 (실패 0, 2단계 record 는 무인 스크립트), `reports/p6/` — H5 지지 안 됨 (×1.07, 95% CI ×0.72 ~ ×1.69, p 0.612), H8 Holm 마무리. T-019 · C-020

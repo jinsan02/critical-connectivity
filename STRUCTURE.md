@@ -2,12 +2,12 @@
 
 ## 1. 읽는 순서
 
-- **사람:** `README.md` → `STATE.md` → `docs/plan/research_plan_v0.6.md` §1~§3 → `CONTRIBUTING.md`
+- **사람:** `README.md` → `reports/final/README.md` (결과) → `STATE.md` → `docs/plan/research_plan_v0.6.md` §1~§3 → `CONTRIBUTING.md`
 - **AI 에이전트:** `AGENTS.md` 2절 순서 (`STATE` → `STRUCTURE` → `docs/RULES` → 폴더 `README`·`AGENTS` → 기준 문서 해당 절)
 
 ## 2. 폴더 트리
 
-혼자 운영하므로 담당은 모두 `@jinsan02` 다 (`.github/CODEOWNERS`). **(예정)** 은 아직 비어 있다. **[git 밖]** 은 `.gitignore` 와 pre-commit 이 막는다.
+혼자 운영하므로 담당은 모두 `@jinsan02` 다 (`.github/CODEOWNERS`). **[git 밖]** 은 `.gitignore` 와 pre-commit 이 막는다.
 
 ```
 critical-connectivity/
@@ -19,15 +19,18 @@ critical-connectivity/
 ├─ .github/                    CI · PR · 이슈 템플릿 · CODEOWNERS
 ├─ docs/
 │  ├─ RULES.md                 하드룰 — 규칙의 단일 출처
+│  ├─ preregistration*.md · deviation_log.md   사전등록 4판 (동결) · 변경 기록
 │  ├─ COMMIT_CONVENTION.md · WORKFLOW.md · ENVIRONMENT.md · LEDGER_SCHEMA.md
 │  ├─ TROUBLESHOOTING.md · COLLAB-LOG.md   시스템 문제 T-NNN · 협업 삽질 C-NNN
+│  ├─ p1-pilot.md · p2-design.md · throughput-*.md   단계 설계 · 측정 기록
 │  └─ plan/                    기준 기획서 v0.6 + 조사 문서
 ├─ env/                        conda 선언 · 설치 로그 · 하드웨어 실측
-├─ configs/                    data · model 설정 YAML (experiments 는 예정)
-├─ src/                        datasets · models · connectivity · training · analysis(학습 곡선 그림)
-├─ scripts/                    실행 진입점 (데이터 생성 · 파라미터 표, 학습 · 분석은 예정)
-├─ experiments/                LEDGER.tsv · runs/<run_id>/
-├─ reports/                    보고서 · 그림
+├─ configs/                    data · model · train 설정 YAML, queue/ 단계별 대기열 (p0 ~ p7)
+├─ src/                        datasets · models · connectivity · training · analysis (판정 · 통계 · C_eff · 그림)
+├─ scripts/                    실행 진입점 (데이터 생성 · 학습 · 대기열 · 산출물 모으기 · 단계별 분석)
+├─ experiments/                LEDGER.tsv · ARTIFACTS.tsv · runs/<run_id>/ (logs/ 는 본체에만)
+├─ reports/                    단계별 보고서 · final/ 최종 종합
+├─ results/                    figures/ 학습 곡선 그림 · exp11/ 보조 실험 결과
 ├─ tools/ · tests/             훅 본체 · 검사기 · 테스트
 ├─ data/                       [git 밖] 생성 데이터
 ├─ checkpoints/                [git 밖] 체크포인트 (기획서 §15.2, 약 370GB)
@@ -44,9 +47,9 @@ critical-connectivity/
 | 모델 | 기획서 §5, §12A-2 | `src/models/` | `model` |
 | 연결 · Router | 기획서 §5.4~§5.7, §6 | `src/connectivity/` | `conn` |
 | 학습 | 기획서 §14, §15 | `src/training/` | `train` |
-| 분석 | 기획서 §10, §12A, §12B | `src/analysis/` | `analysis` |
+| 분석 | 사전등록 (`docs/preregistration*.md`) → 기획서 §10, §12A, §12B | `src/analysis/`, `reports/` | `analysis` |
 | 실험 실행 | 기획서 §9, §15.1 → `docs/WORKFLOW.md` | `configs/`, `experiments/` | `exp` |
-| 확장 연구 | 기획서 §23~§27 | (예정) | `ext` |
+| 확장 연구 | 기획서 §23~§27 | (하지 않음) | `ext` |
 | 훅 · CI | `docs/RULES.md` → `docs/COMMIT_CONVENTION.md` | `tools/`, `.github/` | `infra` |
 
 ## 4. 큰 실수를 막는 체크리스트
