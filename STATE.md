@@ -133,6 +133,7 @@
 
 ## 최근 변경
 
+- 2026-12-07 · Claude Code · **README 시각화** (`docs/readme-visuals`): `reports/figures/` 에 결과 차트 6장 (`plots.py`, 원장에서) · Excalidraw 구조도 3장, README 를 그림 중심으로 다시 씀 (strata-local-llm 형식), 위키 Portfolio-Guide 갱신
 - 2026-12-07 · Claude Code · **문서 최신화** (`docs/refresh-final`): README 개요 · 결과 · 회고를 최종 결과로, AGENTS 지금 단계 · 사전등록 기준, STRUCTURE 트리, `docs/README` 에 사전등록 4판 · 처리량 · 보고서, `reports/README` 단계별 색인, configs · scripts · tests · experiments · src README 를 실제 파일에 맞춤, Gate 5 완료 · Gate 6~7 하지 않음. `experiments/logs/` 가 커밋되지 않은 것을 다음 할 일 17 에 올림
 - 2026-12-07 · Claude Code · **최종 종합** (`reports/final/README.md`): P0 ~ P7 run 525회 · 확증 판정 8개 표 · 탐색에서 남은 것 7가지 · 기획서 §13 예상과 대조 · 한계. 새 판정 없음
 - 2026-12-07 · Claude Code · **P7 완료 · H7 판정** (`record/p7`): add113 학습 Router Cross-Model 25회 (실패 0, 21/25 Grokking), 태그 `lockbox-opened` push, `reports/p7/` — H7 지지 안 됨 (정밀하지 않음): β(97) −1.998, β(113) −1.248, Δβ +0.765 (90% CI +0.123 ~ +1.475), δ 0.999. T-019 되돌리기

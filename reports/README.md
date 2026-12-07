@@ -19,3 +19,4 @@
 | [`p7/`](p7/README.md) | P7, 12-07 | add113 외부 검증, **H7 판정** (`confirm.md`) | 확증 (v2.2) |
 
 학습 곡선 그림은 [`../results/figures/`](../results/figures/) (`gate2` · `p1_*` · `p2_*` · `p3_*` · `p4_*`) 에 있다.
+요약 차트 6장과 구조도 3장 (README · 위키용) 은 [`figures/`](figures/README.md) 에 있다. 원장에서 `figures/plots.py` 로 다시 그린다.
