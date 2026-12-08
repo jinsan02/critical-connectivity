@@ -1,0 +1,53 @@
+2026-12-07 06:26:28 대기열 p7.yaml: 25개 중 남은 것 25개
+2026-12-07 06:26:28 [1/25] p7_exp06_cross_r0_i0m0o0 (대기) 시작
+2026-12-07 06:47:52 [1/25] p7_exp06_cross_r0_i0m0o0 끝: early_stop · steps 56300 · T_grok 36300 · eval_acc 0.877 · 21.4분
+2026-12-07 06:47:52 [2/25] p7_exp06_cross_r0.02_i0m0o0 (대기) 시작
+2026-12-07 06:59:14 [2/25] p7_exp06_cross_r0.02_i0m0o0 끝: early_stop · steps 28300 · T_grok 8300 · eval_acc 0.848 · 11.4분
+2026-12-07 06:59:14 [3/25] p7_exp06_cross_r0.0612245_i0m0o0 (대기) 시작
+2026-12-07 07:10:22 [3/25] p7_exp06_cross_r0.0612245_i0m0o0 끝: early_stop · steps 27200 · T_grok 7200 · eval_acc 0.971 · 11.1분
+2026-12-07 07:10:22 [4/25] p7_exp06_cross_r0.25_i0m0o0 (대기) 시작
+2026-12-07 07:36:28 [4/25] p7_exp06_cross_r0.25_i0m0o0 끝: early_stop · steps 64700 · T_grok 44700 · eval_acc 0.998 · 26.1분
+2026-12-07 07:36:28 [5/25] p7_exp06_cross_r1_i0m0o0 (대기) 시작
+2026-12-07 07:46:08 [5/25] p7_exp06_cross_r1_i0m0o0 끝: early_stop · steps 24000 · T_grok 4000 · eval_acc 0.998 · 9.7분
+2026-12-07 07:46:08 [6/25] p7_exp06_cross_r0_i1m1o0 (대기) 시작
+2026-12-07 08:24:55 [6/25] p7_exp06_cross_r0_i1m1o0 끝: s_max · steps 101800 · T_grok None · eval_acc 0.889 · 38.8분
+2026-12-07 08:24:55 [7/25] p7_exp06_cross_r0.02_i1m1o0 (대기) 시작
+2026-12-07 08:46:19 [7/25] p7_exp06_cross_r0.02_i1m1o0 끝: early_stop · steps 53900 · T_grok 33900 · eval_acc 0.995 · 21.4분
+2026-12-07 08:46:19 [8/25] p7_exp06_cross_r0.0612245_i1m1o0 (대기) 시작
+2026-12-07 09:05:27 [8/25] p7_exp06_cross_r0.0612245_i1m1o0 끝: early_stop · steps 46300 · T_grok 26300 · eval_acc 0.998 · 19.1분
+2026-12-07 09:05:27 [9/25] p7_exp06_cross_r0.25_i1m1o0 (대기) 시작
+2026-12-07 09:23:40 [9/25] p7_exp06_cross_r0.25_i1m1o0 끝: early_stop · steps 44500 · T_grok 24500 · eval_acc 0.991 · 18.2분
+2026-12-07 09:23:40 [10/25] p7_exp06_cross_r1_i1m1o0 (대기) 시작
+2026-12-07 09:33:33 [10/25] p7_exp06_cross_r1_i1m1o0 끝: early_stop · steps 24500 · T_grok 4500 · eval_acc 1.000 · 9.9분
+2026-12-07 09:33:33 [11/25] p7_exp06_cross_r0_i2m2o0 (대기) 시작
+2026-12-07 09:44:04 [11/25] p7_exp06_cross_r0_i2m2o0 끝: early_stop · steps 27700 · T_grok 7700 · eval_acc 0.990 · 10.5분
+2026-12-07 09:44:04 [12/25] p7_exp06_cross_r0.02_i2m2o0 (대기) 시작
+2026-12-07 10:04:56 [12/25] p7_exp06_cross_r0.02_i2m2o0 끝: early_stop · steps 51300 · T_grok 31300 · eval_acc 0.989 · 20.9분
+2026-12-07 10:04:56 [13/25] p7_exp06_cross_r0.0612245_i2m2o0 (대기) 시작
+2026-12-07 10:21:23 [13/25] p7_exp06_cross_r0.0612245_i2m2o0 끝: early_stop · steps 40300 · T_grok 20300 · eval_acc 0.995 · 16.4분
+2026-12-07 10:21:23 [14/25] p7_exp06_cross_r0.25_i2m2o0 (대기) 시작
+2026-12-07 10:35:33 [14/25] p7_exp06_cross_r0.25_i2m2o0 끝: early_stop · steps 35200 · T_grok 15200 · eval_acc 1.000 · 14.2분
+2026-12-07 10:35:33 [15/25] p7_exp06_cross_r1_i2m2o0 (대기) 시작
+2026-12-07 10:44:57 [15/25] p7_exp06_cross_r1_i2m2o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 1.000 · 9.4분
+2026-12-07 10:44:57 [16/25] p7_exp06_cross_r0_i3m3o0 (대기) 시작
+2026-12-07 11:00:32 [16/25] p7_exp06_cross_r0_i3m3o0 끝: early_stop · steps 41000 · T_grok 21000 · eval_acc 0.987 · 15.6분
+2026-12-07 11:00:32 [17/25] p7_exp06_cross_r0.02_i3m3o0 (대기) 시작
+2026-12-07 11:41:16 [17/25] p7_exp06_cross_r0.02_i3m3o0 끝: s_max · steps 100100 · T_grok None · eval_acc 0.841 · 40.7분
+2026-12-07 11:41:16 [18/25] p7_exp06_cross_r0.0612245_i3m3o0 (대기) 시작
+2026-12-07 11:50:29 [18/25] p7_exp06_cross_r0.0612245_i3m3o0 끝: early_stop · steps 22500 · T_grok 2500 · eval_acc 0.885 · 9.2분
+2026-12-07 11:50:29 [19/25] p7_exp06_cross_r0.25_i3m3o0 (대기) 시작
+2026-12-07 12:02:12 [19/25] p7_exp06_cross_r0.25_i3m3o0 끝: early_stop · steps 29100 · T_grok 9100 · eval_acc 1.000 · 11.7분
+2026-12-07 12:02:12 [20/25] p7_exp06_cross_r1_i3m3o0 (대기) 시작
+2026-12-07 12:12:11 [20/25] p7_exp06_cross_r1_i3m3o0 끝: early_stop · steps 24800 · T_grok 4800 · eval_acc 0.998 · 10.0분
+2026-12-07 12:12:11 [21/25] p7_exp06_cross_r0_i4m4o0 (대기) 시작
+2026-12-07 12:33:45 [21/25] p7_exp06_cross_r0_i4m4o0 끝: early_stop · steps 56800 · T_grok 36800 · eval_acc 0.999 · 21.6분
+2026-12-07 12:33:45 [22/25] p7_exp06_cross_r0.02_i4m4o0 (대기) 시작
+2026-12-07 13:13:48 [22/25] p7_exp06_cross_r0.02_i4m4o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.190 · 40.0분
+2026-12-07 13:13:48 [23/25] p7_exp06_cross_r0.0612245_i4m4o0 (대기) 시작
+2026-12-07 13:54:34 [23/25] p7_exp06_cross_r0.0612245_i4m4o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.298 · 40.8분
+2026-12-07 13:54:34 [24/25] p7_exp06_cross_r0.25_i4m4o0 (대기) 시작
+2026-12-07 14:03:08 [24/25] p7_exp06_cross_r0.25_i4m4o0 끝: early_stop · steps 21200 · T_grok 1200 · eval_acc 0.991 · 8.6분
+2026-12-07 14:03:08 [25/25] p7_exp06_cross_r1_i4m4o0 (대기) 시작
+2026-12-07 14:12:48 [25/25] p7_exp06_cross_r1_i4m4o0 끝: early_stop · steps 24000 · T_grok 4000 · eval_acc 1.000 · 9.7분
+2026-12-07 14:12:48 대기열 끝: 실패 0개
+2026-12-07 14:13:01 산출물 모으기: run 480개, 빠진 것 있는 run 455개

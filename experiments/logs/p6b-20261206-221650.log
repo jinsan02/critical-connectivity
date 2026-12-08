@@ -1,0 +1,73 @@
+2026-12-06 22:16:51 대기열 p6b.yaml: 35개 중 남은 것 35개
+2026-12-06 22:16:51 [1/35] p6_exp05_crossrand_l02_i0m0o0 (대기) 시작
+2026-12-06 22:24:53 [1/35] p6_exp05_crossrand_l02_i0m0o0 끝: early_stop · steps 20100 · T_grok 100 · eval_acc 1.000 · 8.0분
+2026-12-06 22:24:53 [2/35] p6_exp05_crossrand_l03_i0m0o0 (대기) 시작
+2026-12-06 22:39:36 [2/35] p6_exp05_crossrand_l03_i0m0o0 끝: early_stop · steps 36900 · T_grok 16900 · eval_acc 0.991 · 14.7분
+2026-12-06 22:39:36 [3/35] p6_exp05_crossrand_l04_i100m0o0 (대기) 시작
+2026-12-06 23:00:19 [3/35] p6_exp05_crossrand_l04_i100m0o0 끝: early_stop · steps 52000 · T_grok 32000 · eval_acc 0.998 · 20.7분
+2026-12-06 23:00:19 [4/35] p6_exp05_crossrand_l05_i0m0o0 (대기) 시작
+2026-12-06 23:18:49 [4/35] p6_exp05_crossrand_l05_i0m0o0 끝: early_stop · steps 46300 · T_grok 26300 · eval_acc 0.993 · 18.5분
+2026-12-06 23:18:49 [5/35] p6_exp05_crossrand_l06_i0m0o0 (대기) 시작
+2026-12-06 23:32:37 [5/35] p6_exp05_crossrand_l06_i0m0o0 끝: early_stop · steps 35100 · T_grok 15100 · eval_acc 0.999 · 13.8분
+2026-12-06 23:32:37 [6/35] p6_exp05_crossrand_l02_i1m1o0 (대기) 시작
+2026-12-06 23:40:38 [6/35] p6_exp05_crossrand_l02_i1m1o0 끝: early_stop · steps 20100 · T_grok 100 · eval_acc 1.000 · 8.0분
+2026-12-06 23:40:38 [7/35] p6_exp05_crossrand_l03_i1m1o0 (대기) 시작
+2026-12-06 23:49:29 [7/35] p6_exp05_crossrand_l03_i1m1o0 끝: early_stop · steps 22200 · T_grok 2200 · eval_acc 0.961 · 8.8분
+2026-12-06 23:49:29 [8/35] p6_exp05_crossrand_l04_i101m1o0 (대기) 시작
+2026-12-07 00:04:21 [8/35] p6_exp05_crossrand_l04_i101m1o0 끝: early_stop · steps 37400 · T_grok 17400 · eval_acc 0.978 · 14.9분
+2026-12-07 00:04:21 [9/35] p6_exp05_crossrand_l05_i1m1o0 (대기) 시작
+2026-12-07 00:20:52 [9/35] p6_exp05_crossrand_l05_i1m1o0 끝: early_stop · steps 41400 · T_grok 21400 · eval_acc 0.988 · 16.5분
+2026-12-07 00:20:52 [10/35] p6_exp05_crossrand_l06_i1m1o0 (대기) 시작
+2026-12-07 00:35:09 [10/35] p6_exp05_crossrand_l06_i1m1o0 끝: early_stop · steps 35900 · T_grok 15900 · eval_acc 0.964 · 14.3분
+2026-12-07 00:35:09 [11/35] p6_exp05_crossrand_l02_i2m2o0 (대기) 시작
+2026-12-07 00:43:12 [11/35] p6_exp05_crossrand_l02_i2m2o0 끝: early_stop · steps 20100 · T_grok 100 · eval_acc 0.990 · 8.0분
+2026-12-07 00:43:12 [12/35] p6_exp05_crossrand_l03_i2m2o0 (대기) 시작
+2026-12-07 01:02:28 [12/35] p6_exp05_crossrand_l03_i2m2o0 끝: early_stop · steps 48200 · T_grok 28200 · eval_acc 0.999 · 19.3분
+2026-12-07 01:02:28 [13/35] p6_exp05_crossrand_l04_i102m2o0 (대기) 시작
+2026-12-07 01:19:55 [13/35] p6_exp05_crossrand_l04_i102m2o0 끝: early_stop · steps 43700 · T_grok 23700 · eval_acc 0.995 · 17.4분
+2026-12-07 01:19:55 [14/35] p6_exp05_crossrand_l05_i2m2o0 (대기) 시작
+2026-12-07 01:41:16 [14/35] p6_exp05_crossrand_l05_i2m2o0 끝: early_stop · steps 53400 · T_grok 33400 · eval_acc 0.984 · 21.3분
+2026-12-07 01:41:16 [15/35] p6_exp05_crossrand_l06_i2m2o0 (대기) 시작
+2026-12-07 02:03:41 [15/35] p6_exp05_crossrand_l06_i2m2o0 끝: early_stop · steps 56300 · T_grok 36300 · eval_acc 1.000 · 22.5분
+2026-12-07 02:03:41 [16/35] p6_exp05_crossrand_l02_i3m3o0 (대기) 시작
+2026-12-07 02:11:42 [16/35] p6_exp05_crossrand_l02_i3m3o0 끝: early_stop · steps 20100 · T_grok 100 · eval_acc 0.990 · 8.0분
+2026-12-07 02:11:42 [17/35] p6_exp05_crossrand_l03_i3m3o0 (대기) 시작
+2026-12-07 02:26:55 [17/35] p6_exp05_crossrand_l03_i3m3o0 끝: early_stop · steps 38300 · T_grok 18300 · eval_acc 0.997 · 15.2분
+2026-12-07 02:26:55 [18/35] p6_exp05_crossrand_l04_i103m3o0 (대기) 시작
+2026-12-07 02:42:38 [18/35] p6_exp05_crossrand_l04_i103m3o0 끝: early_stop · steps 39500 · T_grok 19500 · eval_acc 0.987 · 15.7분
+2026-12-07 02:42:38 [19/35] p6_exp05_crossrand_l05_i3m3o0 (대기) 시작
+2026-12-07 02:53:05 [19/35] p6_exp05_crossrand_l05_i3m3o0 끝: early_stop · steps 26200 · T_grok 6200 · eval_acc 0.993 · 10.5분
+2026-12-07 02:53:05 [20/35] p6_exp05_crossrand_l06_i3m3o0 (대기) 시작
+2026-12-07 03:08:16 [20/35] p6_exp05_crossrand_l06_i3m3o0 끝: early_stop · steps 38500 · T_grok 18500 · eval_acc 0.985 · 15.2분
+2026-12-07 03:08:16 [21/35] p6_exp05_crossrand_l02_i4m4o0 (대기) 시작
+2026-12-07 03:16:17 [21/35] p6_exp05_crossrand_l02_i4m4o0 끝: early_stop · steps 20100 · T_grok 100 · eval_acc 0.991 · 8.0분
+2026-12-07 03:16:17 [22/35] p6_exp05_crossrand_l03_i4m4o0 (대기) 시작
+2026-12-07 03:33:43 [22/35] p6_exp05_crossrand_l03_i4m4o0 끝: early_stop · steps 43800 · T_grok 23800 · eval_acc 0.994 · 17.4분
+2026-12-07 03:33:43 [23/35] p6_exp05_crossrand_l04_i104m4o0 (대기) 시작
+2026-12-07 03:48:44 [23/35] p6_exp05_crossrand_l04_i104m4o0 끝: early_stop · steps 37800 · T_grok 17800 · eval_acc 0.998 · 15.0분
+2026-12-07 03:48:44 [24/35] p6_exp05_crossrand_l05_i4m4o0 (대기) 시작
+2026-12-07 03:57:12 [24/35] p6_exp05_crossrand_l05_i4m4o0 끝: early_stop · steps 21100 · T_grok 1100 · eval_acc 0.997 · 8.5분
+2026-12-07 03:57:12 [25/35] p6_exp05_crossrand_l06_i4m4o0 (대기) 시작
+2026-12-07 04:12:38 [25/35] p6_exp05_crossrand_l06_i4m4o0 끝: early_stop · steps 38700 · T_grok 18700 · eval_acc 0.999 · 15.4분
+2026-12-07 04:12:38 [26/35] p6_exp05_crossrand_l03_i5m5o0 (대기) 시작
+2026-12-07 04:21:34 [26/35] p6_exp05_crossrand_l03_i5m5o0 끝: early_stop · steps 22400 · T_grok 2400 · eval_acc 0.983 · 8.9분
+2026-12-07 04:21:34 [27/35] p6_exp05_crossrand_l05_i5m5o0 (대기) 시작
+2026-12-07 04:33:13 [27/35] p6_exp05_crossrand_l05_i5m5o0 끝: early_stop · steps 29200 · T_grok 9200 · eval_acc 0.981 · 11.6분
+2026-12-07 04:33:13 [28/35] p6_exp05_crossrand_l03_i6m6o0 (대기) 시작
+2026-12-07 04:53:13 [28/35] p6_exp05_crossrand_l03_i6m6o0 끝: early_stop · steps 50700 · T_grok 30700 · eval_acc 0.999 · 20.0분
+2026-12-07 04:53:13 [29/35] p6_exp05_crossrand_l05_i6m6o0 (대기) 시작
+2026-12-07 05:09:22 [29/35] p6_exp05_crossrand_l05_i6m6o0 끝: early_stop · steps 40500 · T_grok 20500 · eval_acc 1.000 · 16.2분
+2026-12-07 05:09:22 [30/35] p6_exp05_crossrand_l03_i7m7o0 (대기) 시작
+2026-12-07 05:25:31 [30/35] p6_exp05_crossrand_l03_i7m7o0 끝: early_stop · steps 40400 · T_grok 20400 · eval_acc 0.995 · 16.1분
+2026-12-07 05:25:31 [31/35] p6_exp05_crossrand_l05_i7m7o0 (대기) 시작
+2026-12-07 05:38:33 [31/35] p6_exp05_crossrand_l05_i7m7o0 끝: early_stop · steps 32800 · T_grok 12800 · eval_acc 0.973 · 13.0분
+2026-12-07 05:38:33 [32/35] p6_exp05_crossrand_l03_i8m8o0 (대기) 시작
+2026-12-07 05:53:12 [32/35] p6_exp05_crossrand_l03_i8m8o0 끝: early_stop · steps 36700 · T_grok 16700 · eval_acc 0.985 · 14.6분
+2026-12-07 05:53:12 [33/35] p6_exp05_crossrand_l05_i8m8o0 (대기) 시작
+2026-12-07 06:07:47 [33/35] p6_exp05_crossrand_l05_i8m8o0 끝: early_stop · steps 36600 · T_grok 16600 · eval_acc 0.980 · 14.6분
+2026-12-07 06:07:47 [34/35] p6_exp05_crossrand_l03_i9m9o0 (대기) 시작
+2026-12-07 06:16:56 [34/35] p6_exp05_crossrand_l03_i9m9o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 0.967 · 9.2분
+2026-12-07 06:16:56 [35/35] p6_exp05_crossrand_l05_i9m9o0 (대기) 시작
+2026-12-07 06:26:03 [35/35] p6_exp05_crossrand_l05_i9m9o0 끝: early_stop · steps 22900 · T_grok 2900 · eval_acc 0.966 · 9.1분
+2026-12-07 06:26:03 대기열 끝: 실패 0개
+2026-12-07 06:26:18 산출물 모으기: run 500개, 빠진 것 있는 run 455개

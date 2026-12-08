@@ -1,0 +1,23 @@
+2026-12-06 16:44:48 대기열 p6a.yaml: 10개 중 남은 것 10개
+2026-12-06 16:44:48 [1/10] p6_exp05_crossrand_l01_i0m0o0 (대기) 시작
+2026-12-06 16:55:49 [1/10] p6_exp05_crossrand_l01_i0m0o0 끝: early_stop · steps 27500 · T_grok 7500 · eval_acc 1.000 · 11.0분
+2026-12-06 16:55:49 [2/10] p6_exp05_crossrand_l01_i1m1o0 (대기) 시작
+2026-12-06 17:06:58 [2/10] p6_exp05_crossrand_l01_i1m1o0 끝: early_stop · steps 28000 · T_grok 8000 · eval_acc 0.999 · 11.2분
+2026-12-06 17:06:58 [3/10] p6_exp05_crossrand_l01_i2m2o0 (대기) 시작
+2026-12-06 17:16:36 [3/10] p6_exp05_crossrand_l01_i2m2o0 끝: early_stop · steps 24100 · T_grok 4100 · eval_acc 1.000 · 9.6분
+2026-12-06 17:16:36 [4/10] p6_exp05_crossrand_l01_i3m3o0 (대기) 시작
+2026-12-06 17:25:28 [4/10] p6_exp05_crossrand_l01_i3m3o0 끝: early_stop · steps 22700 · T_grok 2700 · eval_acc 0.984 · 8.9분
+2026-12-06 17:25:28 [5/10] p6_exp05_crossrand_l01_i4m4o0 (대기) 시작
+2026-12-06 17:34:36 [5/10] p6_exp05_crossrand_l01_i4m4o0 끝: early_stop · steps 23400 · T_grok 3400 · eval_acc 1.000 · 9.1분
+2026-12-06 17:34:36 [6/10] p6_exp05_crossrand_l01_i5m5o0 (대기) 시작
+2026-12-06 17:46:27 [6/10] p6_exp05_crossrand_l01_i5m5o0 끝: early_stop · steps 30300 · T_grok 10300 · eval_acc 1.000 · 11.8분
+2026-12-06 17:46:27 [7/10] p6_exp05_crossrand_l01_i6m6o0 (대기) 시작
+2026-12-06 17:58:20 [7/10] p6_exp05_crossrand_l01_i6m6o0 끝: early_stop · steps 30400 · T_grok 10400 · eval_acc 1.000 · 11.9분
+2026-12-06 17:58:20 [8/10] p6_exp05_crossrand_l01_i7m7o0 (대기) 시작
+2026-12-06 18:10:01 [8/10] p6_exp05_crossrand_l01_i7m7o0 끝: early_stop · steps 29900 · T_grok 9900 · eval_acc 1.000 · 11.7분
+2026-12-06 18:10:01 [9/10] p6_exp05_crossrand_l01_i8m8o0 (대기) 시작
+2026-12-06 18:21:30 [9/10] p6_exp05_crossrand_l01_i8m8o0 끝: early_stop · steps 29400 · T_grok 9400 · eval_acc 1.000 · 11.5분
+2026-12-06 18:21:30 [10/10] p6_exp05_crossrand_l01_i9m9o0 (대기) 시작
+2026-12-06 18:32:42 [10/10] p6_exp05_crossrand_l01_i9m9o0 끝: early_stop · steps 28700 · T_grok 8700 · eval_acc 0.996 · 11.2분
+2026-12-06 18:32:42 대기열 끝: 실패 0개
+2026-12-06 18:32:50 산출물 모으기: run 465개, 빠진 것 있는 run 455개

@@ -1,0 +1,33 @@
+2026-12-02 16:02:53 대기열 p3b.yaml: 15개 중 남은 것 15개
+2026-12-02 16:02:53 [1/15] p3_exp04_cross_k1_i0m0o0 (대기) 시작
+2026-12-02 16:46:11 [1/15] p3_exp04_cross_k1_i0m0o0 끝: s_max · steps 116300 · T_grok 96300 · eval_acc 0.986 · 43.3분
+2026-12-02 16:46:11 [2/15] p3_exp04_cross_k2_i0m0o0 (대기) 시작
+2026-12-02 17:23:23 [2/15] p3_exp04_cross_k2_i0m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.295 · 37.2분
+2026-12-02 17:23:23 [3/15] p3_exp04_cross_k8_i0m0o0 (대기) 시작
+2026-12-02 17:39:19 [3/15] p3_exp04_cross_k8_i0m0o0 끝: early_stop · steps 42700 · T_grok 22700 · eval_acc 0.993 · 15.9분
+2026-12-02 17:39:19 [4/15] p3_exp04_cross_k1_i1m0o0 (대기) 시작
+2026-12-02 17:47:19 [4/15] p3_exp04_cross_k1_i1m0o0 끝: early_stop · steps 21400 · T_grok 1400 · eval_acc 0.993 · 8.0분
+2026-12-02 17:47:19 [5/15] p3_exp04_cross_k2_i1m0o0 (대기) 시작
+2026-12-02 18:24:32 [5/15] p3_exp04_cross_k2_i1m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.659 · 37.2분
+2026-12-02 18:24:32 [6/15] p3_exp04_cross_k8_i1m0o0 (대기) 시작
+2026-12-02 18:49:23 [6/15] p3_exp04_cross_k8_i1m0o0 끝: early_stop · steps 66600 · T_grok 46600 · eval_acc 0.980 · 24.8분
+2026-12-02 18:49:23 [7/15] p3_exp04_cross_k1_i2m0o0 (대기) 시작
+2026-12-02 19:20:22 [7/15] p3_exp04_cross_k1_i2m0o0 끝: early_stop · steps 83300 · T_grok 63300 · eval_acc 0.982 · 31.0분
+2026-12-02 19:20:22 [8/15] p3_exp04_cross_k2_i2m0o0 (대기) 시작
+2026-12-02 19:34:05 [8/15] p3_exp04_cross_k2_i2m0o0 끝: early_stop · steps 36800 · T_grok 16800 · eval_acc 0.993 · 13.7분
+2026-12-02 19:34:05 [9/15] p3_exp04_cross_k8_i2m0o0 (대기) 시작
+2026-12-02 19:51:19 [9/15] p3_exp04_cross_k8_i2m0o0 끝: early_stop · steps 46300 · T_grok 26300 · eval_acc 0.957 · 17.2분
+2026-12-02 19:51:19 [10/15] p3_exp04_cross_k1_i3m0o0 (대기) 시작
+2026-12-02 20:16:21 [10/15] p3_exp04_cross_k1_i3m0o0 끝: early_stop · steps 67300 · T_grok 47300 · eval_acc 0.959 · 25.0분
+2026-12-02 20:16:21 [11/15] p3_exp04_cross_k2_i3m0o0 (대기) 시작
+2026-12-02 20:36:08 [11/15] p3_exp04_cross_k2_i3m0o0 끝: early_stop · steps 53200 · T_grok 33200 · eval_acc 0.996 · 19.8분
+2026-12-02 20:36:08 [12/15] p3_exp04_cross_k8_i3m0o0 (대기) 시작
+2026-12-02 21:07:07 [12/15] p3_exp04_cross_k8_i3m0o0 끝: early_stop · steps 83200 · T_grok 63200 · eval_acc 0.980 · 31.0분
+2026-12-02 21:07:07 [13/15] p3_exp04_cross_k1_i4m0o0 (대기) 시작
+2026-12-02 21:44:21 [13/15] p3_exp04_cross_k1_i4m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.275 · 37.2분
+2026-12-02 21:44:21 [14/15] p3_exp04_cross_k2_i4m0o0 (대기) 시작
+2026-12-02 22:11:51 [14/15] p3_exp04_cross_k2_i4m0o0 끝: early_stop · steps 73600 · T_grok 53600 · eval_acc 0.982 · 27.5분
+2026-12-02 22:11:51 [15/15] p3_exp04_cross_k8_i4m0o0 (대기) 시작
+2026-12-02 22:52:48 [15/15] p3_exp04_cross_k8_i4m0o0 끝: s_max · steps 109400 · T_grok None · eval_acc 0.881 · 41.0분
+2026-12-02 22:52:48 대기열 끝: 실패 0개
+2026-12-02 22:53:11 산출물 모으기: run 395개, 빠진 것 있는 run 0개
