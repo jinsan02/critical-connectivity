@@ -9,6 +9,7 @@
 | 원장 열 | [`LEDGER_SCHEMA.md`](LEDGER_SCHEMA.md) |
 | 무엇이 왜 고장 났고 어떻게 고쳤나 | [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) (T-NNN) |
 | 사람 + AI 에이전트 협업 삽질 (velog 재료) | [`COLLAB-LOG.md`](COLLAB-LOG.md) (C-NNN) |
+| Hugging Face 데이터셋 · 모델 카드 | [`hf/dataset_card.md`](hf/dataset_card.md) · [`hf/model_card.md`](hf/model_card.md) |
 | 처리량 측정 (예비 · Gate 1 공식) | [`throughput-20261126.md`](throughput-20261126.md) · [`throughput-20261202.md`](throughput-20261202.md) |
 | 파일럿 P1 설계 · 결과 · Gate 2.5 결정 | [`p1-pilot.md`](p1-pilot.md) |
 | P2 1차 밀도 탐색 설계 | [`p2-design.md`](p2-design.md) |

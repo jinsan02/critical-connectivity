@@ -1,0 +1,168 @@
+{
+ "chosen": [
+  [
+   4,
+   10
+  ],
+  [
+   4,
+   11
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   5,
+   6
+  ]
+ ],
+ "rule": {
+  "hf_root": "C:\\exp11\\hf",
+  "manifest": "C:\\cc-dev2\\env\\exp11\\manifest-20261130.json",
+  "out": "C:\\exp11\\out\\ablate",
+  "heads": "results\\exp11\\pythia160m-deduped\\heads.csv",
+  "inputs": "results\\exp11\\pythia160m-deduped\\inputs.json",
+  "steps": [
+   512,
+   1000,
+   2000,
+   4000,
+   16000
+  ],
+  "sel_from": 512,
+  "sel_to": 1000,
+  "k": 4,
+  "draws": 200,
+  "seed": 0,
+  "batch": 100,
+  "device": "cuda"
+ },
+ "steps": {
+  "512": {
+   "commit": "eaa6383edf563bf355d8b125777f352c2a773bfa",
+   "baseline": {
+    "logit_diff_mean": -10.044627752304077,
+    "acc": 0.0,
+    "loss": 12.738402750248811
+   },
+   "chosen_mean": {
+    "logit_diff_mean": -10.053482788085937,
+    "acc": 0.0,
+    "loss": 12.730126675819864
+   },
+   "chosen_zero": {
+    "logit_diff_mean": -10.143293192863464,
+    "acc": 0.0,
+    "loss": 12.773517520203882
+   },
+   "effect_chosen": 0.008855035781859755,
+   "effect_zero": 0.09866544055938675,
+   "random_p95": 0.026320918083191813,
+   "layer_matched_p95": 0.025315604209900755,
+   "percentile_random": 64.5,
+   "percentile_layer_matched": 48.0,
+   "seconds": 654.5
+  },
+  "1000": {
+   "commit": "b32e943103191a9795fe2ddf426f4a2cb39801b7",
+   "baseline": {
+    "logit_diff_mean": -0.5366247295548674,
+    "acc": 0.49542857142857144,
+    "loss": 3.8824139615989726
+   },
+   "chosen_mean": {
+    "logit_diff_mean": -10.718676257133485,
+    "acc": 2.0408163265306123e-05,
+    "loss": 12.965575834887368
+   },
+   "chosen_zero": {
+    "logit_diff_mean": -10.870706290245057,
+    "acc": 4.0816326530612245e-05,
+    "loss": 13.087309214694159
+   },
+   "effect_chosen": 10.182051527578617,
+   "effect_zero": 10.334081560690189,
+   "random_p95": 0.6060393366862553,
+   "layer_matched_p95": 0.08959907459848904,
+   "percentile_random": 100.0,
+   "percentile_layer_matched": 100.0,
+   "seconds": 654.2
+  },
+  "2000": {
+   "commit": "9103d13938c66913324c8105d74e43bf68f7a3b0",
+   "baseline": {
+    "logit_diff_mean": 0.7461149038144794,
+    "acc": 0.6878571428571428,
+    "loss": 2.624890985301192
+   },
+   "chosen_mean": {
+    "logit_diff_mean": -8.649437607765197,
+    "acc": 0.0006938775510204082,
+    "loss": 11.489570095952676
+   },
+   "chosen_zero": {
+    "logit_diff_mean": -9.09771790599823,
+    "acc": 0.0002653061224489796,
+    "loss": 11.814102658444522
+   },
+   "effect_chosen": 9.395552511579677,
+   "effect_zero": 9.84383280981271,
+   "random_p95": 0.930735082909774,
+   "layer_matched_p95": 0.3149832127028785,
+   "percentile_random": 100.0,
+   "percentile_layer_matched": 100.0,
+   "seconds": 655.2
+  },
+  "4000": {
+   "commit": "538587e9f6f62e53cce85c2b813cc57fa24948a7",
+   "baseline": {
+    "logit_diff_mean": 1.2749307420349214,
+    "acc": 0.7708571428571429,
+    "loss": 2.2918125293083174
+   },
+   "chosen_mean": {
+    "logit_diff_mean": -6.704781436800957,
+    "acc": 0.014346938775510205,
+    "loss": 9.800314134453632
+   },
+   "chosen_zero": {
+    "logit_diff_mean": -7.422305833339691,
+    "acc": 0.004387755102040816,
+    "loss": 10.367517825579766
+   },
+   "effect_chosen": 7.979712178835879,
+   "effect_zero": 8.697236575374612,
+   "random_p95": 0.9059155669458996,
+   "layer_matched_p95": 0.4437601192674192,
+   "percentile_random": 100.0,
+   "percentile_layer_matched": 100.0,
+   "seconds": 654.4
+  },
+  "16000": {
+   "commit": "6ae446c968b0a667180a53a2b8a0c973e916ba2e",
+   "baseline": {
+    "logit_diff_mean": 3.276349947810173,
+    "acc": 0.9333265306122449,
+    "loss": 0.8352875806451048
+   },
+   "chosen_mean": {
+    "logit_diff_mean": -2.03661830842495,
+    "acc": 0.24920408163265306,
+    "loss": 5.82856462371699
+   },
+   "chosen_zero": {
+    "logit_diff_mean": -3.838876634836197,
+    "acc": 0.06606122448979591,
+    "loss": 7.673674517575272
+   },
+   "effect_chosen": 5.3129682562351235,
+   "effect_zero": 7.11522658264637,
+   "random_p95": 1.0252595604155688,
+   "layer_matched_p95": 0.35510967057943343,
+   "percentile_random": 96.5,
+   "percentile_layer_matched": 100.0,
+   "seconds": 655.1
+  }
+ }
+}

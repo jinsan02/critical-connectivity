@@ -2,7 +2,7 @@
 
 작은 모델 8개를 잇는 연결 밀도 ρ 가 일반화 창발(Grokking) 시점을 설명하는지, 구조와 상관없는 임계 밀도가 있는지 검정했습니다. 사전등록한 확증 가설 8개를 run 525회로 판정했고, 지지된 가설은 없었습니다.
 
-[최종 종합](reports/final/README.md) · [위키 · 설계와 검증](https://github.com/jinsan02/critical-connectivity/wiki/Portfolio-Guide) · [현재 상태](STATE.md)
+[최종 종합](reports/final/README.md) · [위키 · 설계와 검증](https://github.com/jinsan02/critical-connectivity/wiki/Portfolio-Guide) · [현재 상태](STATE.md) · Hugging Face [데이터셋](https://huggingface.co/datasets/haribomalibu/critical-connectivity-runs) · [체크포인트](https://huggingface.co/haribomalibu/critical-connectivity-checkpoints)
 
 ## 1. 팀 소개
 
