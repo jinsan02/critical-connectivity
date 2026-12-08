@@ -32,7 +32,7 @@
 3. ~~처리량 벤치마크 · Cross-Model 속도 · 공식 측정~~ → `docs/throughput-20261202.md` (12-02): 예비 측정과 1% 안에서 같음, 동시 실행 이득 없음 (0.92×). 종료 목록 앱은 끄지 못하고 잼 (T-017)
 3b. ~~학습 루프 + 작업 대기열 + 조기 종료~~ → `feat/train-loop` (Seed 묶음 학습은 아직 — R1 · Dense-8M 용, 필요하면 추가)
 4. ~~원장 열 · run_id 규칙 확정~~ → `feat/ledger-record` (LEDGER_SCHEMA v1, 학습 스크립트가 원장 행을 씀). ~~Gate 2 — R1 10 Seeds (P0) · R2 음성 대조~~ → `exp/p0-gate2` 통과 (R1 10/10, T-011 git_dirty 수정)
-5. (보조) EXP-11 학습 나이테 MVP — 측정 완료 (12-02, `results/exp11/pythia160m-deduped/`): 반복 패턴 head 가 step 512 ~ 1000 사이에 나타남 (최고 점수 0.04 → 0.97, 반복 정확도 0 → 0.50). 남은 것: head mean ablation · 그림 R1 · R2 (GPU 빌 때)
+5. (보조) EXP-11 학습 나이테 MVP — 측정 완료 (12-02, `results/exp11/pythia160m-deduped/`): 반복 패턴 head 가 step 512 ~ 1000 사이에 나타남 (최고 점수 0.04 → 0.97, 반복 정확도 0 → 0.50). ~~head mean ablation · 그림 R1 · R2~~ (12-08): A 에서 고른 4 head (4층 h10 · h11 · h6, 5층 h6) 를 끄면 step 1000 ~ 4000 반복 정확도가 0 근처로, 효과는 무작위 · 층 맞춤 200회 모두보다 큼. step 16000 은 96.5 백분위 (3층 h0 이 든 무작위 7회가 더 큼, 역할은 추정)
 6. 파일럿 P1 — 설계 `docs/p1-pilot.md` (7종 × 12회 = 84). ~~84회 완료~~ (2026-11-28). 선택 확정 (`docs/p1-pilot.md` 9절): B-1 h11 · B-2 h12 · B-3 h11 · B-4 h04 · B-5 h11 · B-6 h12 · Cross-Model h05, 모두 wd 1.0. ~~지속 창 수정~~ (`early_stop.py` `max_window` · `confirm_extension`)
 7. ~~P2 1차 밀도 탐색~~ (2026-11-29 11:18 완료, 60회 실패 0) — 결과 `reports/p2/README.md`. Cross-Model 은 ρ 6% 이하 9/18 (C-015 정정) · 10% 이상 12/12 Grokking, B-5 29/30. P2 만의 H3 중간 값 ΔAIC −0.30 (판정은 P2 ∪ P4)
 8. ~~Gate 2.5 사전등록~~ — `docs/preregistration.md` 확정, 태그 `prereg-v1` (2026-11-28). 이후 동결 파일 변경은 `Deviation:` + `docs/deviation_log.md`
@@ -43,8 +43,9 @@
 13. ~~P4 뒤 확증 분석 · 탐색 지표(12) · P4 보고서~~ → `reports/p4/README.md` (12-02). H3 지지 안 됨 (ΔAIC −3.50, p 0.881), H2 지지 안 됨 (Δ C-index −0.022, CI −0.060 ~ +0.038), H1 판정 불가 (정의되지 않은 반복 33.4%). 보조: ρ 의 시점 효과 x −0.586 (CI −1.526 ~ −0.040). 남은 것: 라이브 트리를 main 으로 (PR 머지 뒤)
 14. ~~P3 열린 질문: ρ 0 에서 Router 가 무엇을 바꾸나~~ → `reports/p3/routing.md` (탐색). ρ 0 은 Router 0 이 고른 체인 하나만 지나는 하드 분할이라, Router 가 입력을 몇 개 체인에 나누는지(유효 체인 수 $n_{eff}$)가 체인당 데이터 양을 정한다. 해시는 늘 8등분이라 가장 늦다. 모든 ρ 에서 처음 1,000 스텝의 $n_{eff}$ 가 ρ · Router 를 통제한 뒤에도 $T_{grok}$ 을 설명 (2배당 ×2.4, ΔAIC −13). 후속: P4 탐색 지표에 $n_{eff}$ 를 함께 적고, prereg-v2 에서 공변량 · Router 0 분배 고정 대조 실험을 검토
 16. ~~prereg-v2 결정~~ → 12-02 사람 결정 (권장안 7개), `docs/preregistration-v2.md` · 태그 `prereg-v2`. ~~P3b (15회) · P5 (60회)~~ 완료 (12-04, `reports/v2/`, 실패 0). 남은 것: ~~P6 설계 · 코드 · 테스트~~ → 태그 `prereg-v2.1` (12-04, `docs/preregistration-v2.1.md`) → ~~P6 45회~~ 완료 (12-07 06:26, 실패 0, `reports/p6/`): **H5 지지 안 됨** → ~~`prereg-v2.2`~~ (12-06, `docs/preregistration-v2.2.md`, D-005) → ~~P7 25회~~ 완료 (12-07 14:13, 실패 0, `C:\cc-dev2` `record/p7`, 태그 `lockbox-opened` push) → ~~P7 record · `scripts/analyze_p7.py`~~ (`reports/p7/`): **H7 지지 안 됨 (정밀하지 않음)** → ~~P1 ~ P7 최종 종합~~ (`reports/final/`, 12-07)
-15. P1 · P2 · P3 통합 분석 (`reports/p123/README.md`, 탐색): $C_{eff}$ 는 ρ 를 보정하면 시점 설명력이 사라짐 (H2 에 대한 신호), Router 학습이 저밀도 불안정과 함께 감. B-5 비결정성 T-015 — P4 뒤 200 스텝 2회 실행으로 확인
-17. 실험 이후 남은 것 (모두 선택, 사람이 정할 때): 라이브 트리 `C:\critical-connectivity` 를 main 으로 (13) · 체크포인트 보관 범위 · B-5 비결정성 원인 (T-015) · EXP-11 남은 것 (5) · `experiments/logs/` 커밋 여부 (11-27 결정은 커밋, 실제로는 본체에만 있음)
+15. P1 · P2 · P3 통합 분석 (`reports/p123/README.md`, 탐색): $C_{eff}$ 는 ρ 를 보정하면 시점 설명력이 사라짐 (H2 에 대한 신호), Router 학습이 저밀도 불안정과 함께 감. B-5 비결정성 T-015 — P4 뒤 200 스텝 2회 실행으로 확인, 12-08 원인 연산 확인 (`_mix` 의 `index_add`, 코드는 그대로)
+17. 실험 이후 남은 것 (모두 선택, 사람이 정할 때): 라이브 트리 `C:\critical-connectivity` 를 main 으로 (13) · 체크포인트 보관 범위 · ~~B-5 비결정성 원인 (T-015)~~ (12-08) · ~~EXP-11 남은 것 (5)~~ (12-08) · `experiments/logs/` 커밋 여부 (11-27 결정은 커밋, 실제로는 본체에만 있음)
+    - 12-08 조사 (읽기만): 라이브 트리 (ae7cb43, main 보다 38 뒤) 에는 main 에 없는 정보가 없다. 원장 · `ARTIFACTS.tsv` 는 main 이 위에 P6 · P7 을 더 가진 상위 집합이고, run 폴더 차이 380개는 모두 `artifacts.json` 의 `bytes` · `mtime_ns` · `sha256` 이다 (`config.json` · `summary.json` 을 CRLF 로 잰 크기와 LF 로 잰 크기 차이, 지표 Parquet sha256 은 같음). 추적 안 된 P3b · P5 run 폴더 75개는 main 에 이미 있다. 체크포인트: 라이브 트리 455 run 526.0 GB · `C:\cc-dev` (P6) 45 run 17.1 GB · `C:\cc-dev2` (P7) 25 run 9.0 GB, 디스크 여유 약 917 GB. `experiments/logs/` 는 세 트리 합쳐 22개 약 0.1 MB
 
 ## 사람에게 요청한 것
 
@@ -132,6 +133,8 @@
 - 개인 기억(자동 메모리)은 공유되지 않는다. 다음 세션이 알아야 할 것은 이 파일과 `docs/` 에 쓴다.
 
 ## 최근 변경
+
+- 2026-12-08 · Claude Code · **남은 연구 정리** (`analysis/t015-t014`): T-015 원인 연산 확인 (`index_add`, `scripts/diag_determinism.py`), T-014 기울기 진단 (`scripts/diag_grad_groups.py`, 갇힘 7회 중 6회), EXP-11 head mean ablation (`src/analysis/ablation.py` · `scripts/exp11_ablate.py`, 테스트 5개) · 그림 R1 ~ R3 (`scripts/exp11_figures.py`), Hugging Face 공개 (`scripts/hf_export.py` · `docs/hf/`): 모델 [haribomalibu/critical-connectivity-checkpoints](https://huggingface.co/haribomalibu/critical-connectivity-checkpoints) 16 run 8.7 GB (MIT), 데이터셋 [haribomalibu/critical-connectivity-runs](https://huggingface.co/datasets/haribomalibu/critical-connectivity-runs) (CC BY 4.0) — 사람 승인 (공개 · 라이선스). C-021 · C-022
 
 - 2026-12-07 · Claude Code · **README 시각화** (`docs/readme-visuals`): `reports/figures/` 에 결과 차트 6장 (`plots.py`, 원장에서) · Excalidraw 구조도 3장, README 를 그림 중심으로 다시 씀 (strata-local-llm 형식), 위키 Portfolio-Guide 갱신
 - 2026-12-07 · Claude Code · **문서 최신화** (`docs/refresh-final`): README 개요 · 결과 · 회고를 최종 결과로, AGENTS 지금 단계 · 사전등록 기준, STRUCTURE 트리, `docs/README` 에 사전등록 4판 · 처리량 · 보고서, `reports/README` 단계별 색인, configs · scripts · tests · experiments · src README 를 실제 파일에 맞춤, Gate 5 완료 · Gate 6~7 하지 않음. `experiments/logs/` 가 커밋되지 않은 것을 다음 할 일 17 에 올림

@@ -17,6 +17,11 @@
 | `launch_detached.ps1` | 본체에서 대기열을 SSH 와 분리해 띄운다 (WMI, 로그 `experiments/logs/launch-*.log`, T-013) |
 | `measure_ceff.py` | 끝난 run 의 $t_0$ 체크포인트 · Calibration 분할로 유효 연결량(u · b · q, $C_{eff}$, 경로 수)을 재 `experiments/runs/<run_id>/ceff.json` 에 (사전등록 4절) |
 | `exp11_measure.py` | EXP-11 MVP: Pythia 공개 체크포인트의 학습 나이테 (층 × 모듈 × head 이동량 · 반복 패턴 탐지 점수 · 로짓 차이) → `--out` 에 CSV · JSON (기획서 §28.6, `env/exp11/README.md`) |
+| `exp11_ablate.py` | EXP-11 head mean ablation: A 에서 고른 head 대 무작위 · 층 맞춤 200회 (기획서 §28.5) → `ablation.csv` · `ablation_summary.json` |
+| `exp11_figures.py` | EXP-11 그림 R1 · R2 · R3 (측정 CSV 만 읽음) |
+| `diag_determinism.py` | 같은 설정 2회 실행의 가중치 비교 · 결정론 모드 · B-5 `_mix` 연산 바꿔 보기 (T-015, 진단 전용) |
+| `diag_grad_groups.py` | 초반 스텝 영역별 기울기 · 가중치 노름 (T-014, 진단 전용, 원장 안 씀) |
+| `hf_export.py` | Hugging Face 공개용 데이터셋 · 모델 폴더 만들기 (카드는 `docs/hf/`, 업로드는 `hf upload`) |
 | `analyze_density.py` | 밀도 실험 분석 보고서 (사전등록 5절: 조건별 · H3 변화점 · H1 동등성 · AFT) → `reports/p2/` · `reports/p4/` |
 | `analyze_v2.py` | prereg-v2 확증 분석 보고서: H8 (P3b) · H9 · H1b · H2b (P5) → `reports/v2/` |
 | `make_masks.py` | P6 1단계 뒤: 기반 run (L01) 의 간선 중요도로 마스크를 만들고 2단계 대기열 (`p6b.yaml`) 을 쓴다 |

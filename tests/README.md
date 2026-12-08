@@ -22,5 +22,6 @@ pytest. GPU·네트워크 없이 도는 것만 CI 에서 돈다.
 | `test_p6.py` | prereg-v2.1 H5 분석 — 합성 자료 |
 | `test_p7.py` | prereg-v2.2 H7 분석 — 합성 자료로 TOST 방향 · 판정 |
 | `test_rings.py` | EXP-11 학습 나이테 지표 — 합성 텐서, CPU |
+| `test_ablation.py` | EXP-11 head 선택 · 평균 대체 훅 · 무작위 대조 — 작은 모듈, CPU |
 
 통과 보고에는 skip 수를 같이 적는다 (COLLAB-LOG C-007). 빈 입력으로 조용히 넘어가는 테스트는 실패하게 만든다.
