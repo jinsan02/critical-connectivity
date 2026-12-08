@@ -1,0 +1,123 @@
+2026-12-02 22:54:09 대기열 p5.yaml: 60개 중 남은 것 60개
+2026-12-02 22:54:09 [1/60] p5_exp03_cross_rk16_i0m0o0 (대기) 시작
+2026-12-02 23:34:23 [1/60] p5_exp03_cross_rk16_i0m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.940 · 40.2분
+2026-12-02 23:34:23 [2/60] p5_exp03_cross_rk32_i0m0o0 (대기) 시작
+2026-12-03 00:01:58 [2/60] p5_exp03_cross_rk32_i0m0o0 끝: early_stop · steps 67300 · T_grok 47300 · eval_acc 1.000 · 27.6분
+2026-12-03 00:01:58 [3/60] p5_exp03_cross_rk64_i0m0o0 (대기) 시작
+2026-12-03 00:47:30 [3/60] p5_exp03_cross_rk64_i0m0o0 끝: s_max · steps 105300 · T_grok None · eval_acc 0.859 · 45.5분
+2026-12-03 00:47:30 [4/60] p5_exp03_cross_rk128_i0m0o0 (대기) 시작
+2026-12-03 01:36:57 [4/60] p5_exp03_cross_rk128_i0m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.234 · 49.4분
+2026-12-03 01:36:57 [5/60] p5_exp03_cross_rk256_i0m0o0 (대기) 시작
+2026-12-03 01:59:54 [5/60] p5_exp03_cross_rk256_i0m0o0 끝: early_stop · steps 37400 · T_grok 17400 · eval_acc 0.999 · 23.0분
+2026-12-03 01:59:54 [6/60] p5_exp03_cross_rk288_i0m0o0 (대기) 시작
+2026-12-03 03:04:21 [6/60] p5_exp03_cross_rk288_i0m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.145 · 64.5분
+2026-12-03 03:04:21 [7/60] p5_exp03_pmix_rk16_i0m0o0 (대기) 시작
+2026-12-03 03:12:50 [7/60] p5_exp03_pmix_rk16_i0m0o0 끝: early_stop · steps 23000 · T_grok 3000 · eval_acc 1.000 · 8.5분
+2026-12-03 03:12:50 [8/60] p5_exp03_pmix_rk32_i0m0o0 (대기) 시작
+2026-12-03 03:26:30 [8/60] p5_exp03_pmix_rk32_i0m0o0 끝: early_stop · steps 37000 · T_grok 17000 · eval_acc 0.999 · 13.7분
+2026-12-03 03:26:30 [9/60] p5_exp03_pmix_rk64_i0m0o0 (대기) 시작
+2026-12-03 03:35:08 [9/60] p5_exp03_pmix_rk64_i0m0o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 1.000 · 8.6분
+2026-12-03 03:35:08 [10/60] p5_exp03_pmix_rk128_i0m0o0 (대기) 시작
+2026-12-03 03:47:19 [10/60] p5_exp03_pmix_rk128_i0m0o0 끝: early_stop · steps 32600 · T_grok 12600 · eval_acc 1.000 · 12.2분
+2026-12-03 03:47:19 [11/60] p5_exp03_pmix_rk256_i0m0o0 (대기) 시작
+2026-12-03 03:58:34 [11/60] p5_exp03_pmix_rk256_i0m0o0 끝: early_stop · steps 29600 · T_grok 9600 · eval_acc 1.000 · 11.2분
+2026-12-03 03:58:34 [12/60] p5_exp03_pmix_rk288_i0m0o0 (대기) 시작
+2026-12-03 04:42:11 [12/60] p5_exp03_pmix_rk288_i0m0o0 끝: s_max · steps 114600 · T_grok 94600 · eval_acc 0.997 · 43.6분
+2026-12-03 04:42:11 [13/60] p5_exp03_cross_rk16_i1m1o0 (대기) 시작
+2026-12-03 05:01:43 [13/60] p5_exp03_cross_rk16_i1m1o0 끝: early_stop · steps 48600 · T_grok 28600 · eval_acc 0.997 · 19.5분
+2026-12-03 05:01:43 [14/60] p5_exp03_cross_rk32_i1m1o0 (대기) 시작
+2026-12-03 05:44:08 [14/60] p5_exp03_cross_rk32_i1m1o0 끝: s_max · steps 103100 · T_grok None · eval_acc 0.553 · 42.4분
+2026-12-03 05:44:08 [15/60] p5_exp03_cross_rk64_i1m1o0 (대기) 시작
+2026-12-03 06:31:50 [15/60] p5_exp03_cross_rk64_i1m1o0 끝: s_max · steps 110200 · T_grok None · eval_acc 0.863 · 47.7분
+2026-12-03 06:31:50 [16/60] p5_exp03_cross_rk128_i1m1o0 (대기) 시작
+2026-12-03 07:21:35 [16/60] p5_exp03_cross_rk128_i1m1o0 끝: s_max · steps 100500 · T_grok None · eval_acc 0.899 · 49.7분
+2026-12-03 07:21:35 [17/60] p5_exp03_cross_rk256_i1m1o0 (대기) 시작
+2026-12-03 08:22:41 [17/60] p5_exp03_cross_rk256_i1m1o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.176 · 61.1분
+2026-12-03 08:22:41 [18/60] p5_exp03_cross_rk288_i1m1o0 (대기) 시작
+2026-12-03 08:39:12 [18/60] p5_exp03_cross_rk288_i1m1o0 끝: early_stop · steps 25600 · T_grok 5600 · eval_acc 0.971 · 16.5분
+2026-12-03 08:39:12 [19/60] p5_exp03_pmix_rk16_i1m1o0 (대기) 시작
+2026-12-03 08:53:00 [19/60] p5_exp03_pmix_rk16_i1m1o0 끝: early_stop · steps 37400 · T_grok 17400 · eval_acc 1.000 · 13.8분
+2026-12-03 08:53:00 [20/60] p5_exp03_pmix_rk32_i1m1o0 (대기) 시작
+2026-12-03 09:01:26 [20/60] p5_exp03_pmix_rk32_i1m1o0 끝: early_stop · steps 22800 · T_grok 2800 · eval_acc 1.000 · 8.4분
+2026-12-03 09:01:26 [21/60] p5_exp03_pmix_rk64_i1m1o0 (대기) 시작
+2026-12-03 09:11:48 [21/60] p5_exp03_pmix_rk64_i1m1o0 끝: early_stop · steps 28000 · T_grok 8000 · eval_acc 1.000 · 10.4분
+2026-12-03 09:11:48 [22/60] p5_exp03_pmix_rk128_i1m1o0 (대기) 시작
+2026-12-03 09:21:21 [22/60] p5_exp03_pmix_rk128_i1m1o0 끝: early_stop · steps 25500 · T_grok 5500 · eval_acc 0.999 · 9.5분
+2026-12-03 09:21:21 [23/60] p5_exp03_pmix_rk256_i1m1o0 (대기) 시작
+2026-12-03 09:31:21 [23/60] p5_exp03_pmix_rk256_i1m1o0 끝: early_stop · steps 26300 · T_grok 6300 · eval_acc 1.000 · 10.0분
+2026-12-03 09:31:21 [24/60] p5_exp03_pmix_rk288_i1m1o0 (대기) 시작
+2026-12-03 09:41:11 [24/60] p5_exp03_pmix_rk288_i1m1o0 끝: early_stop · steps 25700 · T_grok 5700 · eval_acc 1.000 · 9.8분
+2026-12-03 09:41:11 [25/60] p5_exp03_cross_rk16_i2m2o0 (대기) 시작
+2026-12-03 10:21:31 [25/60] p5_exp03_cross_rk16_i2m2o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.796 · 40.3분
+2026-12-03 10:21:31 [26/60] p5_exp03_cross_rk32_i2m2o0 (대기) 시작
+2026-12-03 10:57:59 [26/60] p5_exp03_cross_rk32_i2m2o0 끝: early_stop · steps 88900 · T_grok 68900 · eval_acc 0.997 · 36.5분
+2026-12-03 10:57:59 [27/60] p5_exp03_cross_rk64_i2m2o0 (대기) 시작
+2026-12-03 11:43:22 [27/60] p5_exp03_cross_rk64_i2m2o0 끝: s_max · steps 104900 · T_grok None · eval_acc 0.785 · 45.4분
+2026-12-03 11:43:22 [28/60] p5_exp03_cross_rk128_i2m2o0 (대기) 시작
+2026-12-03 12:24:31 [28/60] p5_exp03_cross_rk128_i2m2o0 끝: early_stop · steps 83500 · T_grok 63500 · eval_acc 0.997 · 41.1분
+2026-12-03 12:24:31 [29/60] p5_exp03_cross_rk256_i2m2o0 (대기) 시작
+2026-12-03 13:25:39 [29/60] p5_exp03_cross_rk256_i2m2o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.408 · 61.1분
+2026-12-03 13:25:39 [30/60] p5_exp03_cross_rk288_i2m2o0 (대기) 시작
+2026-12-03 14:36:06 [30/60] p5_exp03_cross_rk288_i2m2o0 끝: s_max · steps 109400 · T_grok None · eval_acc 0.869 · 70.4분
+2026-12-03 14:36:06 [31/60] p5_exp03_pmix_rk16_i2m2o0 (대기) 시작
+2026-12-03 15:17:56 [31/60] p5_exp03_pmix_rk16_i2m2o0 끝: s_max · steps 113500 · T_grok None · eval_acc 0.835 · 41.8분
+2026-12-03 15:17:56 [32/60] p5_exp03_pmix_rk32_i2m2o0 (대기) 시작
+2026-12-03 15:28:28 [32/60] p5_exp03_pmix_rk32_i2m2o0 끝: early_stop · steps 28600 · T_grok 8600 · eval_acc 1.000 · 10.6분
+2026-12-03 15:28:28 [33/60] p5_exp03_pmix_rk64_i2m2o0 (대기) 시작
+2026-12-03 15:38:09 [33/60] p5_exp03_pmix_rk64_i2m2o0 끝: early_stop · steps 26100 · T_grok 6100 · eval_acc 0.994 · 9.7분
+2026-12-03 15:38:09 [34/60] p5_exp03_pmix_rk128_i2m2o0 (대기) 시작
+2026-12-03 15:47:57 [34/60] p5_exp03_pmix_rk128_i2m2o0 끝: early_stop · steps 26200 · T_grok 6200 · eval_acc 0.998 · 9.8분
+2026-12-03 15:47:57 [35/60] p5_exp03_pmix_rk256_i2m2o0 (대기) 시작
+2026-12-03 15:56:27 [35/60] p5_exp03_pmix_rk256_i2m2o0 끝: early_stop · steps 22300 · T_grok 2300 · eval_acc 1.000 · 8.5분
+2026-12-03 15:56:27 [36/60] p5_exp03_pmix_rk288_i2m2o0 (대기) 시작
+2026-12-03 16:12:15 [36/60] p5_exp03_pmix_rk288_i2m2o0 끝: early_stop · steps 41400 · T_grok 21400 · eval_acc 1.000 · 15.8분
+2026-12-03 16:12:15 [37/60] p5_exp03_cross_rk16_i3m3o0 (대기) 시작
+2026-12-03 16:52:26 [37/60] p5_exp03_cross_rk16_i3m3o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.249 · 40.2분
+2026-12-03 16:52:26 [38/60] p5_exp03_cross_rk32_i3m3o0 (대기) 시작
+2026-12-03 17:33:28 [38/60] p5_exp03_cross_rk32_i3m3o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.863 · 41.0분
+2026-12-03 17:33:28 [39/60] p5_exp03_cross_rk64_i3m3o0 (대기) 시작
+2026-12-03 18:06:26 [39/60] p5_exp03_cross_rk64_i3m3o0 끝: early_stop · steps 76300 · T_grok 56300 · eval_acc 0.999 · 33.0분
+2026-12-03 18:06:26 [40/60] p5_exp03_cross_rk128_i3m3o0 (대기) 시작
+2026-12-03 18:55:39 [40/60] p5_exp03_cross_rk128_i3m3o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.291 · 49.2분
+2026-12-03 18:55:39 [41/60] p5_exp03_cross_rk256_i3m3o0 (대기) 시작
+2026-12-03 19:43:54 [41/60] p5_exp03_cross_rk256_i3m3o0 끝: early_stop · steps 78900 · T_grok 58900 · eval_acc 0.948 · 48.3분
+2026-12-03 19:43:54 [42/60] p5_exp03_cross_rk288_i3m3o0 (대기) 시작
+2026-12-03 20:30:53 [42/60] p5_exp03_cross_rk288_i3m3o0 끝: early_stop · steps 73100 · T_grok 53100 · eval_acc 0.993 · 47.0분
+2026-12-03 20:30:53 [43/60] p5_exp03_pmix_rk16_i3m3o0 (대기) 시작
+2026-12-03 20:44:05 [43/60] p5_exp03_pmix_rk16_i3m3o0 끝: early_stop · steps 35800 · T_grok 15800 · eval_acc 1.000 · 13.2분
+2026-12-03 20:44:05 [44/60] p5_exp03_pmix_rk32_i3m3o0 (대기) 시작
+2026-12-03 20:54:59 [44/60] p5_exp03_pmix_rk32_i3m3o0 끝: early_stop · steps 29500 · T_grok 9500 · eval_acc 1.000 · 10.9분
+2026-12-03 20:54:59 [45/60] p5_exp03_pmix_rk64_i3m3o0 (대기) 시작
+2026-12-03 21:03:37 [45/60] p5_exp03_pmix_rk64_i3m3o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 1.000 · 8.6분
+2026-12-03 21:03:37 [46/60] p5_exp03_pmix_rk128_i3m3o0 (대기) 시작
+2026-12-03 21:13:59 [46/60] p5_exp03_pmix_rk128_i3m3o0 끝: early_stop · steps 27800 · T_grok 7800 · eval_acc 1.000 · 10.4분
+2026-12-03 21:13:59 [47/60] p5_exp03_pmix_rk256_i3m3o0 (대기) 시작
+2026-12-03 21:22:50 [47/60] p5_exp03_pmix_rk256_i3m3o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 1.000 · 8.9분
+2026-12-03 21:22:50 [48/60] p5_exp03_pmix_rk288_i3m3o0 (대기) 시작
+2026-12-03 21:31:43 [48/60] p5_exp03_pmix_rk288_i3m3o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 1.000 · 8.9분
+2026-12-03 21:31:43 [49/60] p5_exp03_cross_rk16_i4m4o0 (대기) 시작
+2026-12-03 22:16:38 [49/60] p5_exp03_cross_rk16_i4m4o0 끝: s_max · steps 111800 · T_grok None · eval_acc 0.862 · 44.9분
+2026-12-03 22:16:38 [50/60] p5_exp03_cross_rk32_i4m4o0 (대기) 시작
+2026-12-03 22:59:20 [50/60] p5_exp03_cross_rk32_i4m4o0 끝: s_max · steps 104200 · T_grok None · eval_acc 0.588 · 42.7분
+2026-12-03 22:59:20 [51/60] p5_exp03_cross_rk64_i4m4o0 (대기) 시작
+2026-12-03 23:28:05 [51/60] p5_exp03_cross_rk64_i4m4o0 끝: early_stop · steps 66500 · T_grok 46500 · eval_acc 0.978 · 28.7분
+2026-12-03 23:28:05 [52/60] p5_exp03_cross_rk128_i4m4o0 (대기) 시작
+2026-12-04 00:17:23 [52/60] p5_exp03_cross_rk128_i4m4o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.665 · 49.3분
+2026-12-04 00:17:23 [53/60] p5_exp03_cross_rk256_i4m4o0 (대기) 시작
+2026-12-04 00:48:33 [53/60] p5_exp03_cross_rk256_i4m4o0 끝: early_stop · steps 51000 · T_grok 31000 · eval_acc 0.993 · 31.2분
+2026-12-04 00:48:33 [54/60] p5_exp03_cross_rk288_i4m4o0 (대기) 시작
+2026-12-04 01:57:00 [54/60] p5_exp03_cross_rk288_i4m4o0 끝: s_max · steps 106500 · T_grok None · eval_acc 0.891 · 68.5분
+2026-12-04 01:57:00 [55/60] p5_exp03_pmix_rk16_i4m4o0 (대기) 시작
+2026-12-04 02:07:43 [55/60] p5_exp03_pmix_rk16_i4m4o0 끝: early_stop · steps 29100 · T_grok 9100 · eval_acc 1.000 · 10.7분
+2026-12-04 02:07:43 [56/60] p5_exp03_pmix_rk32_i4m4o0 (대기) 시작
+2026-12-04 02:19:43 [56/60] p5_exp03_pmix_rk32_i4m4o0 끝: early_stop · steps 32600 · T_grok 12600 · eval_acc 1.000 · 12.0분
+2026-12-04 02:19:43 [57/60] p5_exp03_pmix_rk64_i4m4o0 (대기) 시작
+2026-12-04 02:29:14 [57/60] p5_exp03_pmix_rk64_i4m4o0 끝: early_stop · steps 25700 · T_grok 5700 · eval_acc 1.000 · 9.5분
+2026-12-04 02:29:14 [58/60] p5_exp03_pmix_rk128_i4m4o0 (대기) 시작
+2026-12-04 02:37:31 [58/60] p5_exp03_pmix_rk128_i4m4o0 끝: early_stop · steps 22200 · T_grok 2200 · eval_acc 1.000 · 8.3분
+2026-12-04 02:37:31 [59/60] p5_exp03_pmix_rk256_i4m4o0 (대기) 시작
+2026-12-04 02:47:30 [59/60] p5_exp03_pmix_rk256_i4m4o0 끝: early_stop · steps 26300 · T_grok 6300 · eval_acc 1.000 · 10.0분
+2026-12-04 02:47:30 [60/60] p5_exp03_pmix_rk288_i4m4o0 (대기) 시작
+2026-12-04 02:58:04 [60/60] p5_exp03_pmix_rk288_i4m4o0 끝: early_stop · steps 27700 · T_grok 7700 · eval_acc 1.000 · 10.6분
+2026-12-04 02:58:04 대기열 끝: 실패 0개
+2026-12-04 02:59:21 산출물 모으기: run 455개, 빠진 것 있는 run 0개

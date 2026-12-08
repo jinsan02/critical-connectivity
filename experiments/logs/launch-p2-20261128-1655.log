@@ -1,0 +1,123 @@
+대기열 p2.yaml: 60개 중 남은 것 60개
+[1/60] p2_exp02_cross_r0_i0m0o0 (대기) 시작
+[1/60] p2_exp02_cross_r0_i0m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.154 · 38.1분
+[2/60] p2_exp02_cross_r0.01_i0m0o0 (대기) 시작
+[2/60] p2_exp02_cross_r0.01_i0m0o0 끝: early_stop · steps 21600 · T_grok 1600 · eval_acc 0.938 · 8.6분
+[3/60] p2_exp02_cross_r0.02_i0m0o0 (대기) 시작
+[3/60] p2_exp02_cross_r0.02_i0m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.154 · 40.4분
+[4/60] p2_exp02_cross_r0.03_i0m0o0 (대기) 시작
+[4/60] p2_exp02_cross_r0.03_i0m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.276 · 39.7분
+[5/60] p2_exp02_cross_r0.04_i0m0o0 (대기) 시작
+[5/60] p2_exp02_cross_r0.04_i0m0o0 끝: s_max · steps 101100 · T_grok None · eval_acc 0.853 · 40.9분
+[6/60] p2_exp02_cross_r0.06_i0m0o0 (대기) 시작
+[6/60] p2_exp02_cross_r0.06_i0m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.940 · 40.3분
+[7/60] p2_exp02_cross_r0.1_i0m0o0 (대기) 시작
+[7/60] p2_exp02_cross_r0.1_i0m0o0 끝: early_stop · steps 44000 · T_grok 24000 · eval_acc 0.999 · 17.6분
+[8/60] p2_exp02_cross_r0.25_i0m0o0 (대기) 시작
+[8/60] p2_exp02_cross_r0.25_i0m0o0 끝: early_stop · steps 41100 · T_grok 21100 · eval_acc 0.968 · 16.3분
+[9/60] p2_exp02_cross_r0.5_i0m0o0 (대기) 시작
+[9/60] p2_exp02_cross_r0.5_i0m0o0 끝: early_stop · steps 36600 · T_grok 16600 · eval_acc 1.000 · 14.6분
+[10/60] p2_exp02_cross_r1_i0m0o0 (대기) 시작
+[10/60] p2_exp02_cross_r1_i0m0o0 끝: early_stop · steps 25200 · T_grok 5200 · eval_acc 1.000 · 10.1분
+[11/60] p2_exp02_pmix_r0_i0m0o0 (대기) 시작
+[11/60] p2_exp02_pmix_r0_i0m0o0 끝: early_stop · steps 29900 · T_grok 9900 · eval_acc 0.925 · 10.7분
+[12/60] p2_exp02_pmix_r0.01_i0m0o0 (대기) 시작
+[12/60] p2_exp02_pmix_r0.01_i0m0o0 끝: early_stop · steps 23500 · T_grok 3500 · eval_acc 1.000 · 8.5분
+[13/60] p2_exp02_pmix_r0.02_i0m0o0 (대기) 시작
+[13/60] p2_exp02_pmix_r0.02_i0m0o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 1.000 · 8.5분
+[14/60] p2_exp02_pmix_r0.03_i0m0o0 (대기) 시작
+[14/60] p2_exp02_pmix_r0.03_i0m0o0 끝: early_stop · steps 24200 · T_grok 4200 · eval_acc 0.999 · 8.9분
+[15/60] p2_exp02_pmix_r0.04_i0m0o0 (대기) 시작
+[15/60] p2_exp02_pmix_r0.04_i0m0o0 끝: early_stop · steps 28700 · T_grok 8700 · eval_acc 1.000 · 10.5분
+[16/60] p2_exp02_pmix_r0.06_i0m0o0 (대기) 시작
+[16/60] p2_exp02_pmix_r0.06_i0m0o0 끝: early_stop · steps 34800 · T_grok 14800 · eval_acc 1.000 · 12.8분
+[17/60] p2_exp02_pmix_r0.1_i0m0o0 (대기) 시작
+[17/60] p2_exp02_pmix_r0.1_i0m0o0 끝: early_stop · steps 27300 · T_grok 7300 · eval_acc 1.000 · 10.1분
+[18/60] p2_exp02_pmix_r0.25_i0m0o0 (대기) 시작
+[18/60] p2_exp02_pmix_r0.25_i0m0o0 끝: early_stop · steps 29600 · T_grok 9600 · eval_acc 1.000 · 11.4분
+[19/60] p2_exp02_pmix_r0.5_i0m0o0 (대기) 시작
+[19/60] p2_exp02_pmix_r0.5_i0m0o0 끝: early_stop · steps 28700 · T_grok 8700 · eval_acc 1.000 · 11.8분
+[20/60] p2_exp02_pmix_r1_i0m0o0 (대기) 시작
+[20/60] p2_exp02_pmix_r1_i0m0o0 끝: early_stop · steps 26200 · T_grok 6200 · eval_acc 0.998 · 12.5분
+[21/60] p2_exp02_cross_r0_i1m1o0 (대기) 시작
+[21/60] p2_exp02_cross_r0_i1m1o0 끝: early_stop · steps 48400 · T_grok 28400 · eval_acc 0.993 · 18.1분
+[22/60] p2_exp02_cross_r0.01_i1m1o0 (대기) 시작
+[22/60] p2_exp02_cross_r0.01_i1m1o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.499 · 39.1분
+[23/60] p2_exp02_cross_r0.02_i1m1o0 (대기) 시작
+[23/60] p2_exp02_cross_r0.02_i1m1o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.253 · 39.0분
+[24/60] p2_exp02_cross_r0.03_i1m1o0 (대기) 시작
+[24/60] p2_exp02_cross_r0.03_i1m1o0 끝: early_stop · steps 75300 · T_grok 55300 · eval_acc 0.991 · 29.7분
+[25/60] p2_exp02_cross_r0.04_i1m1o0 (대기) 시작
+[25/60] p2_exp02_cross_r0.04_i1m1o0 끝: early_stop · steps 92100 · T_grok 72100 · eval_acc 1.000 · 36.6분
+[26/60] p2_exp02_cross_r0.06_i1m1o0 (대기) 시작
+[26/60] p2_exp02_cross_r0.06_i1m1o0 끝: early_stop · steps 48600 · T_grok 28600 · eval_acc 0.997 · 19.6분
+[27/60] p2_exp02_cross_r0.1_i1m1o0 (대기) 시작
+[27/60] p2_exp02_cross_r0.1_i1m1o0 끝: early_stop · steps 42200 · T_grok 22200 · eval_acc 0.999 · 16.9분
+[28/60] p2_exp02_cross_r0.25_i1m1o0 (대기) 시작
+[28/60] p2_exp02_cross_r0.25_i1m1o0 끝: early_stop · steps 33200 · T_grok 13200 · eval_acc 0.927 · 13.2분
+[29/60] p2_exp02_cross_r0.5_i1m1o0 (대기) 시작
+[29/60] p2_exp02_cross_r0.5_i1m1o0 끝: early_stop · steps 24200 · T_grok 4200 · eval_acc 1.000 · 9.6분
+[30/60] p2_exp02_cross_r1_i1m1o0 (대기) 시작
+[30/60] p2_exp02_cross_r1_i1m1o0 끝: early_stop · steps 26600 · T_grok 6600 · eval_acc 1.000 · 10.6분
+[31/60] p2_exp02_pmix_r0_i1m1o0 (대기) 시작
+[31/60] p2_exp02_pmix_r0_i1m1o0 끝: early_stop · steps 29900 · T_grok 9900 · eval_acc 1.000 · 10.6분
+[32/60] p2_exp02_pmix_r0.01_i1m1o0 (대기) 시작
+[32/60] p2_exp02_pmix_r0.01_i1m1o0 끝: early_stop · steps 22800 · T_grok 2800 · eval_acc 1.000 · 8.3분
+[33/60] p2_exp02_pmix_r0.02_i1m1o0 (대기) 시작
+[33/60] p2_exp02_pmix_r0.02_i1m1o0 끝: early_stop · steps 27300 · T_grok 7300 · eval_acc 1.000 · 9.9분
+[34/60] p2_exp02_pmix_r0.03_i1m1o0 (대기) 시작
+[34/60] p2_exp02_pmix_r0.03_i1m1o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 1.000 · 8.5분
+[35/60] p2_exp02_pmix_r0.04_i1m1o0 (대기) 시작
+[35/60] p2_exp02_pmix_r0.04_i1m1o0 끝: early_stop · steps 23700 · T_grok 3700 · eval_acc 1.000 · 8.7분
+[36/60] p2_exp02_pmix_r0.06_i1m1o0 (대기) 시작
+[36/60] p2_exp02_pmix_r0.06_i1m1o0 끝: early_stop · steps 37400 · T_grok 17400 · eval_acc 1.000 · 13.8분
+[37/60] p2_exp02_pmix_r0.1_i1m1o0 (대기) 시작
+[37/60] p2_exp02_pmix_r0.1_i1m1o0 끝: early_stop · steps 30000 · T_grok 10000 · eval_acc 0.999 · 11.1분
+[38/60] p2_exp02_pmix_r0.25_i1m1o0 (대기) 시작
+[38/60] p2_exp02_pmix_r0.25_i1m1o0 끝: early_stop · steps 31100 · T_grok 11100 · eval_acc 1.000 · 11.9분
+[39/60] p2_exp02_pmix_r0.5_i1m1o0 (대기) 시작
+[39/60] p2_exp02_pmix_r0.5_i1m1o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 0.996 · 9.5분
+[40/60] p2_exp02_pmix_r1_i1m1o0 (대기) 시작
+[40/60] p2_exp02_pmix_r1_i1m1o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 1.000 · 11.1분
+[41/60] p2_exp02_cross_r0_i2m2o0 (대기) 시작
+[41/60] p2_exp02_cross_r0_i2m2o0 끝: early_stop · steps 62100 · T_grok 42100 · eval_acc 0.986 · 23.3분
+[42/60] p2_exp02_cross_r0.01_i2m2o0 (대기) 시작
+[42/60] p2_exp02_cross_r0.01_i2m2o0 끝: early_stop · steps 63500 · T_grok 43500 · eval_acc 0.998 · 24.9분
+[43/60] p2_exp02_cross_r0.02_i2m2o0 (대기) 시작
+[43/60] p2_exp02_cross_r0.02_i2m2o0 끝: s_max · steps 116100 · T_grok 96100 · eval_acc 0.997 · 46.4분
+[44/60] p2_exp02_cross_r0.03_i2m2o0 (대기) 시작
+[44/60] p2_exp02_cross_r0.03_i2m2o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.826 · 39.9분
+[45/60] p2_exp02_cross_r0.04_i2m2o0 (대기) 시작
+[45/60] p2_exp02_cross_r0.04_i2m2o0 끝: early_stop · steps 44700 · T_grok 24700 · eval_acc 1.000 · 18.0분
+[46/60] p2_exp02_cross_r0.06_i2m2o0 (대기) 시작
+[46/60] p2_exp02_cross_r0.06_i2m2o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.796 · 40.3분
+[47/60] p2_exp02_cross_r0.1_i2m2o0 (대기) 시작
+[47/60] p2_exp02_cross_r0.1_i2m2o0 끝: early_stop · steps 53700 · T_grok 33700 · eval_acc 0.999 · 21.5분
+[48/60] p2_exp02_cross_r0.25_i2m2o0 (대기) 시작
+[48/60] p2_exp02_cross_r0.25_i2m2o0 끝: early_stop · steps 27900 · T_grok 7900 · eval_acc 1.000 · 11.1분
+[49/60] p2_exp02_cross_r0.5_i2m2o0 (대기) 시작
+[49/60] p2_exp02_cross_r0.5_i2m2o0 끝: early_stop · steps 24500 · T_grok 4500 · eval_acc 1.000 · 9.7분
+[50/60] p2_exp02_cross_r1_i2m2o0 (대기) 시작
+[50/60] p2_exp02_cross_r1_i2m2o0 끝: early_stop · steps 25000 · T_grok 5000 · eval_acc 1.000 · 9.9분
+[51/60] p2_exp02_pmix_r0_i2m2o0 (대기) 시작
+[51/60] p2_exp02_pmix_r0_i2m2o0 끝: early_stop · steps 28200 · T_grok 8200 · eval_acc 1.000 · 10.0분
+[52/60] p2_exp02_pmix_r0.01_i2m2o0 (대기) 시작
+[52/60] p2_exp02_pmix_r0.01_i2m2o0 끝: early_stop · steps 31800 · T_grok 11800 · eval_acc 1.000 · 11.5분
+[53/60] p2_exp02_pmix_r0.02_i2m2o0 (대기) 시작
+[53/60] p2_exp02_pmix_r0.02_i2m2o0 끝: early_stop · steps 26200 · T_grok 6200 · eval_acc 1.000 · 9.6분
+[54/60] p2_exp02_pmix_r0.03_i2m2o0 (대기) 시작
+[54/60] p2_exp02_pmix_r0.03_i2m2o0 끝: early_stop · steps 26800 · T_grok 6800 · eval_acc 0.997 · 9.8분
+[55/60] p2_exp02_pmix_r0.04_i2m2o0 (대기) 시작
+[55/60] p2_exp02_pmix_r0.04_i2m2o0 끝: early_stop · steps 26600 · T_grok 6600 · eval_acc 1.000 · 9.8분
+[56/60] p2_exp02_pmix_r0.06_i2m2o0 (대기) 시작
+[56/60] p2_exp02_pmix_r0.06_i2m2o0 끝: s_max · steps 113500 · T_grok None · eval_acc 0.835 · 42.1분
+[57/60] p2_exp02_pmix_r0.1_i2m2o0 (대기) 시작
+[57/60] p2_exp02_pmix_r0.1_i2m2o0 끝: early_stop · steps 31200 · T_grok 11200 · eval_acc 1.000 · 11.7분
+[58/60] p2_exp02_pmix_r0.25_i2m2o0 (대기) 시작
+[58/60] p2_exp02_pmix_r0.25_i2m2o0 끝: early_stop · steps 23400 · T_grok 3400 · eval_acc 1.000 · 9.0분
+[59/60] p2_exp02_pmix_r0.5_i2m2o0 (대기) 시작
+[59/60] p2_exp02_pmix_r0.5_i2m2o0 끝: early_stop · steps 51800 · T_grok 31800 · eval_acc 1.000 · 21.1분
+[60/60] p2_exp02_pmix_r1_i2m2o0 (대기) 시작
+[60/60] p2_exp02_pmix_r1_i2m2o0 끝: early_stop · steps 30600 · T_grok 10600 · eval_acc 1.000 · 14.6분
+대기열 끝: 실패 0개
+산출물 모으기: run 160개, 빠진 것 있는 run 0개

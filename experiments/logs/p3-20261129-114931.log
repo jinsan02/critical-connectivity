@@ -1,0 +1,123 @@
+2026-11-29 11:49:31 대기열 p3.yaml: 60개 중 남은 것 60개
+2026-11-29 11:49:31 [1/60] p3_exp04_crosshash_r0_i0m0o0 (대기) 시작
+2026-11-29 12:20:46 [1/60] p3_exp04_crosshash_r0_i0m0o0 끝: early_stop · steps 84900 · T_grok 64900 · eval_acc 0.963 · 31.2분
+2026-11-29 12:20:46 [2/60] p3_exp04_crosshash_r0.01_i0m0o0 (대기) 시작
+2026-11-29 12:44:09 [2/60] p3_exp04_crosshash_r0.01_i0m0o0 끝: early_stop · steps 61000 · T_grok 41000 · eval_acc 0.981 · 23.4분
+2026-11-29 12:44:09 [3/60] p3_exp04_crosshash_r0.02_i0m0o0 (대기) 시작
+2026-11-29 13:07:35 [3/60] p3_exp04_crosshash_r0.02_i0m0o0 끝: early_stop · steps 60800 · T_grok 40800 · eval_acc 0.970 · 23.4분
+2026-11-29 13:07:35 [4/60] p3_exp04_crosshash_r0.03_i0m0o0 (대기) 시작
+2026-11-29 13:45:03 [4/60] p3_exp04_crosshash_r0.03_i0m0o0 끝: early_stop · steps 97500 · T_grok 77500 · eval_acc 0.973 · 37.5분
+2026-11-29 13:45:03 [5/60] p3_exp04_crosshash_r0.04_i0m0o0 (대기) 시작
+2026-11-29 14:03:58 [5/60] p3_exp04_crosshash_r0.04_i0m0o0 끝: early_stop · steps 48600 · T_grok 28600 · eval_acc 0.990 · 18.9분
+2026-11-29 14:03:58 [6/60] p3_exp04_crosshash_r0.06_i0m0o0 (대기) 시작
+2026-11-29 14:22:49 [6/60] p3_exp04_crosshash_r0.06_i0m0o0 끝: early_stop · steps 48000 · T_grok 28000 · eval_acc 0.997 · 18.8분
+2026-11-29 14:22:49 [7/60] p3_exp04_crosshash_r0.1_i0m0o0 (대기) 시작
+2026-11-29 15:07:37 [7/60] p3_exp04_crosshash_r0.1_i0m0o0 끝: s_max · steps 114200 · T_grok 94200 · eval_acc 0.996 · 44.8분
+2026-11-29 15:07:37 [8/60] p3_exp04_crosshash_r0.25_i0m0o0 (대기) 시작
+2026-11-29 15:19:41 [8/60] p3_exp04_crosshash_r0.25_i0m0o0 끝: early_stop · steps 31100 · T_grok 11100 · eval_acc 0.963 · 12.1분
+2026-11-29 15:19:41 [9/60] p3_exp04_crosshash_r0.5_i0m0o0 (대기) 시작
+2026-11-29 15:28:10 [9/60] p3_exp04_crosshash_r0.5_i0m0o0 끝: early_stop · steps 22000 · T_grok 2000 · eval_acc 0.979 · 8.5분
+2026-11-29 15:28:10 [10/60] p3_exp04_crosshash_r1_i0m0o0 (대기) 시작
+2026-11-29 15:55:49 [10/60] p3_exp04_crosshash_r1_i0m0o0 끝: early_stop · steps 69100 · T_grok 49100 · eval_acc 0.978 · 27.6분
+2026-11-29 15:55:49 [11/60] p3_exp04_crossrand_r0_i0m0o0 (대기) 시작
+2026-11-29 16:05:10 [11/60] p3_exp04_crossrand_r0_i0m0o0 끝: early_stop · steps 24500 · T_grok 4500 · eval_acc 0.997 · 9.4분
+2026-11-29 16:05:10 [12/60] p3_exp04_crossrand_r0.01_i0m0o0 (대기) 시작
+2026-11-29 16:23:27 [12/60] p3_exp04_crossrand_r0.01_i0m0o0 끝: early_stop · steps 47000 · T_grok 27000 · eval_acc 0.990 · 18.3분
+2026-11-29 16:23:27 [13/60] p3_exp04_crossrand_r0.02_i0m0o0 (대기) 시작
+2026-11-29 16:32:12 [13/60] p3_exp04_crossrand_r0.02_i0m0o0 끝: early_stop · steps 22100 · T_grok 2100 · eval_acc 1.000 · 8.7분
+2026-11-29 16:32:12 [14/60] p3_exp04_crossrand_r0.03_i0m0o0 (대기) 시작
+2026-11-29 16:41:25 [14/60] p3_exp04_crossrand_r0.03_i0m0o0 끝: early_stop · steps 23400 · T_grok 3400 · eval_acc 0.995 · 9.2분
+2026-11-29 16:41:25 [15/60] p3_exp04_crossrand_r0.04_i0m0o0 (대기) 시작
+2026-11-29 16:49:55 [15/60] p3_exp04_crossrand_r0.04_i0m0o0 끝: early_stop · steps 21300 · T_grok 1300 · eval_acc 0.599 · 8.5분
+2026-11-29 16:49:55 [16/60] p3_exp04_crossrand_r0.06_i0m0o0 (대기) 시작
+2026-11-29 17:08:26 [16/60] p3_exp04_crossrand_r0.06_i0m0o0 끝: early_stop · steps 46300 · T_grok 26300 · eval_acc 0.993 · 18.5분
+2026-11-29 17:08:26 [17/60] p3_exp04_crossrand_r0.1_i0m0o0 (대기) 시작
+2026-11-29 17:23:45 [17/60] p3_exp04_crossrand_r0.1_i0m0o0 끝: early_stop · steps 38600 · T_grok 18600 · eval_acc 0.988 · 15.3분
+2026-11-29 17:23:45 [18/60] p3_exp04_crossrand_r0.25_i0m0o0 (대기) 시작
+2026-11-29 17:32:31 [18/60] p3_exp04_crossrand_r0.25_i0m0o0 끝: early_stop · steps 22200 · T_grok 2200 · eval_acc 0.983 · 8.8분
+2026-11-29 17:32:31 [19/60] p3_exp04_crossrand_r0.5_i0m0o0 (대기) 시작
+2026-11-29 17:41:21 [19/60] p3_exp04_crossrand_r0.5_i0m0o0 끝: early_stop · steps 22500 · T_grok 2500 · eval_acc 0.999 · 8.8분
+2026-11-29 17:41:21 [20/60] p3_exp04_crossrand_r1_i0m0o0 (대기) 시작
+2026-11-29 17:52:10 [20/60] p3_exp04_crossrand_r1_i0m0o0 끝: early_stop · steps 27500 · T_grok 7500 · eval_acc 1.000 · 10.8분
+2026-11-29 17:52:10 [21/60] p3_exp04_crosshash_r0_i1m1o0 (대기) 시작
+2026-11-29 18:17:15 [21/60] p3_exp04_crosshash_r0_i1m1o0 끝: early_stop · steps 69100 · T_grok 49100 · eval_acc 0.969 · 25.1분
+2026-11-29 18:17:15 [22/60] p3_exp04_crosshash_r0.01_i1m1o0 (대기) 시작
+2026-11-29 18:36:15 [22/60] p3_exp04_crosshash_r0.01_i1m1o0 끝: early_stop · steps 49800 · T_grok 29800 · eval_acc 0.977 · 19.0분
+2026-11-29 18:36:15 [23/60] p3_exp04_crosshash_r0.02_i1m1o0 (대기) 시작
+2026-11-29 18:55:58 [23/60] p3_exp04_crosshash_r0.02_i1m1o0 끝: early_stop · steps 51500 · T_grok 31500 · eval_acc 0.967 · 19.7분
+2026-11-29 18:55:58 [24/60] p3_exp04_crosshash_r0.03_i1m1o0 (대기) 시작
+2026-11-29 19:11:20 [24/60] p3_exp04_crosshash_r0.03_i1m1o0 끝: early_stop · steps 40000 · T_grok 20000 · eval_acc 0.993 · 15.4분
+2026-11-29 19:11:20 [25/60] p3_exp04_crosshash_r0.04_i1m1o0 (대기) 시작
+2026-11-29 19:28:18 [25/60] p3_exp04_crosshash_r0.04_i1m1o0 끝: early_stop · steps 43400 · T_grok 23400 · eval_acc 0.976 · 17.0분
+2026-11-29 19:28:18 [26/60] p3_exp04_crosshash_r0.06_i1m1o0 (대기) 시작
+2026-11-29 19:44:47 [26/60] p3_exp04_crosshash_r0.06_i1m1o0 끝: early_stop · steps 41000 · T_grok 21000 · eval_acc 0.986 · 16.5분
+2026-11-29 19:44:47 [27/60] p3_exp04_crosshash_r0.1_i1m1o0 (대기) 시작
+2026-11-29 19:56:59 [27/60] p3_exp04_crosshash_r0.1_i1m1o0 끝: early_stop · steps 31200 · T_grok 11200 · eval_acc 0.985 · 12.2분
+2026-11-29 19:56:59 [28/60] p3_exp04_crosshash_r0.25_i1m1o0 (대기) 시작
+2026-11-29 20:11:12 [28/60] p3_exp04_crosshash_r0.25_i1m1o0 끝: early_stop · steps 36700 · T_grok 16700 · eval_acc 0.965 · 14.2분
+2026-11-29 20:11:12 [29/60] p3_exp04_crosshash_r0.5_i1m1o0 (대기) 시작
+2026-11-29 20:50:07 [29/60] p3_exp04_crosshash_r0.5_i1m1o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.933 · 38.9분
+2026-11-29 20:50:07 [30/60] p3_exp04_crosshash_r1_i1m1o0 (대기) 시작
+2026-11-29 21:14:16 [30/60] p3_exp04_crosshash_r1_i1m1o0 끝: early_stop · steps 60800 · T_grok 40800 · eval_acc 0.983 · 24.2분
+2026-11-29 21:14:16 [31/60] p3_exp04_crossrand_r0_i1m1o0 (대기) 시작
+2026-11-29 21:29:51 [31/60] p3_exp04_crossrand_r0_i1m1o0 끝: early_stop · steps 42000 · T_grok 22000 · eval_acc 0.995 · 15.6분
+2026-11-29 21:29:51 [32/60] p3_exp04_crossrand_r0.01_i1m1o0 (대기) 시작
+2026-11-29 21:45:15 [32/60] p3_exp04_crossrand_r0.01_i1m1o0 끝: early_stop · steps 39600 · T_grok 19600 · eval_acc 0.994 · 15.4분
+2026-11-29 21:45:15 [33/60] p3_exp04_crossrand_r0.02_i1m1o0 (대기) 시작
+2026-11-29 22:00:59 [33/60] p3_exp04_crossrand_r0.02_i1m1o0 끝: early_stop · steps 40600 · T_grok 20600 · eval_acc 0.999 · 15.7분
+2026-11-29 22:00:59 [34/60] p3_exp04_crossrand_r0.03_i1m1o0 (대기) 시작
+2026-11-29 22:17:45 [34/60] p3_exp04_crossrand_r0.03_i1m1o0 끝: early_stop · steps 42700 · T_grok 22700 · eval_acc 0.993 · 16.8분
+2026-11-29 22:17:45 [35/60] p3_exp04_crossrand_r0.04_i1m1o0 (대기) 시작
+2026-11-29 22:26:44 [35/60] p3_exp04_crossrand_r0.04_i1m1o0 끝: early_stop · steps 22500 · T_grok 2500 · eval_acc 1.000 · 9.0분
+2026-11-29 22:26:44 [36/60] p3_exp04_crossrand_r0.06_i1m1o0 (대기) 시작
+2026-11-29 22:43:20 [36/60] p3_exp04_crossrand_r0.06_i1m1o0 끝: early_stop · steps 41400 · T_grok 21400 · eval_acc 0.988 · 16.6분
+2026-11-29 22:43:20 [37/60] p3_exp04_crossrand_r0.1_i1m1o0 (대기) 시작
+2026-11-29 22:57:02 [37/60] p3_exp04_crossrand_r0.1_i1m1o0 끝: early_stop · steps 34400 · T_grok 14400 · eval_acc 0.990 · 13.7분
+2026-11-29 22:57:02 [38/60] p3_exp04_crossrand_r0.25_i1m1o0 (대기) 시작
+2026-11-29 23:05:38 [38/60] p3_exp04_crossrand_r0.25_i1m1o0 끝: early_stop · steps 21800 · T_grok 1800 · eval_acc 0.993 · 8.6분
+2026-11-29 23:05:38 [39/60] p3_exp04_crossrand_r0.5_i1m1o0 (대기) 시작
+2026-11-29 23:14:22 [39/60] p3_exp04_crossrand_r0.5_i1m1o0 끝: early_stop · steps 22200 · T_grok 2200 · eval_acc 0.995 · 8.7분
+2026-11-29 23:14:22 [40/60] p3_exp04_crossrand_r1_i1m1o0 (대기) 시작
+2026-11-29 23:25:20 [40/60] p3_exp04_crossrand_r1_i1m1o0 끝: early_stop · steps 28000 · T_grok 8000 · eval_acc 0.999 · 11.0분
+2026-11-29 23:25:20 [41/60] p3_exp04_crosshash_r0_i2m2o0 (대기) 시작
+2026-11-30 00:02:12 [41/60] p3_exp04_crosshash_r0_i2m2o0 끝: s_max · steps 101700 · T_grok 81700 · eval_acc 0.960 · 36.9분
+2026-11-30 00:02:12 [42/60] p3_exp04_crosshash_r0.01_i2m2o0 (대기) 시작
+2026-11-30 00:21:19 [42/60] p3_exp04_crosshash_r0.01_i2m2o0 끝: early_stop · steps 50300 · T_grok 30300 · eval_acc 0.968 · 19.1분
+2026-11-30 00:21:19 [43/60] p3_exp04_crosshash_r0.02_i2m2o0 (대기) 시작
+2026-11-30 00:48:16 [43/60] p3_exp04_crosshash_r0.02_i2m2o0 끝: early_stop · steps 68800 · T_grok 48800 · eval_acc 0.990 · 27.0분
+2026-11-30 00:48:16 [44/60] p3_exp04_crosshash_r0.03_i2m2o0 (대기) 시작
+2026-11-30 01:13:54 [44/60] p3_exp04_crosshash_r0.03_i2m2o0 끝: early_stop · steps 66100 · T_grok 46100 · eval_acc 0.956 · 25.6분
+2026-11-30 01:13:54 [45/60] p3_exp04_crosshash_r0.04_i2m2o0 (대기) 시작
+2026-11-30 01:32:32 [45/60] p3_exp04_crosshash_r0.04_i2m2o0 끝: early_stop · steps 47100 · T_grok 27100 · eval_acc 0.956 · 18.6분
+2026-11-30 01:32:32 [46/60] p3_exp04_crosshash_r0.06_i2m2o0 (대기) 시작
+2026-11-30 01:47:34 [46/60] p3_exp04_crosshash_r0.06_i2m2o0 끝: early_stop · steps 38200 · T_grok 18200 · eval_acc 0.996 · 15.0분
+2026-11-30 01:47:34 [47/60] p3_exp04_crosshash_r0.1_i2m2o0 (대기) 시작
+2026-11-30 02:02:12 [47/60] p3_exp04_crosshash_r0.1_i2m2o0 끝: early_stop · steps 37300 · T_grok 17300 · eval_acc 0.995 · 14.6분
+2026-11-30 02:02:12 [48/60] p3_exp04_crosshash_r0.25_i2m2o0 (대기) 시작
+2026-11-30 02:30:11 [48/60] p3_exp04_crosshash_r0.25_i2m2o0 끝: early_stop · steps 72000 · T_grok 52000 · eval_acc 0.951 · 28.0분
+2026-11-30 02:30:11 [49/60] p3_exp04_crosshash_r0.5_i2m2o0 (대기) 시작
+2026-11-30 02:45:32 [49/60] p3_exp04_crosshash_r0.5_i2m2o0 끝: early_stop · steps 39900 · T_grok 19900 · eval_acc 0.950 · 15.4분
+2026-11-30 02:45:32 [50/60] p3_exp04_crosshash_r1_i2m2o0 (대기) 시작
+2026-11-30 03:10:09 [50/60] p3_exp04_crosshash_r1_i2m2o0 끝: early_stop · steps 62000 · T_grok 42000 · eval_acc 0.987 · 24.6분
+2026-11-30 03:10:09 [51/60] p3_exp04_crossrand_r0_i2m2o0 (대기) 시작
+2026-11-30 03:36:07 [51/60] p3_exp04_crossrand_r0_i2m2o0 끝: early_stop · steps 69500 · T_grok 49500 · eval_acc 0.991 · 26.0분
+2026-11-30 03:36:07 [52/60] p3_exp04_crossrand_r0.01_i2m2o0 (대기) 시작
+2026-11-30 03:52:57 [52/60] p3_exp04_crossrand_r0.01_i2m2o0 끝: early_stop · steps 42800 · T_grok 22800 · eval_acc 1.000 · 16.8분
+2026-11-30 03:52:57 [53/60] p3_exp04_crossrand_r0.02_i2m2o0 (대기) 시작
+2026-11-30 04:10:44 [53/60] p3_exp04_crossrand_r0.02_i2m2o0 끝: early_stop · steps 44800 · T_grok 24800 · eval_acc 0.981 · 17.8분
+2026-11-30 04:10:44 [54/60] p3_exp04_crossrand_r0.03_i2m2o0 (대기) 시작
+2026-11-30 04:35:32 [54/60] p3_exp04_crossrand_r0.03_i2m2o0 끝: early_stop · steps 62300 · T_grok 42300 · eval_acc 0.967 · 24.8분
+2026-11-30 04:35:32 [55/60] p3_exp04_crossrand_r0.04_i2m2o0 (대기) 시작
+2026-11-30 04:56:07 [55/60] p3_exp04_crossrand_r0.04_i2m2o0 끝: early_stop · steps 51000 · T_grok 31000 · eval_acc 0.977 · 20.6분
+2026-11-30 04:56:07 [56/60] p3_exp04_crossrand_r0.06_i2m2o0 (대기) 시작
+2026-11-30 05:17:27 [56/60] p3_exp04_crossrand_r0.06_i2m2o0 끝: early_stop · steps 53400 · T_grok 33400 · eval_acc 0.984 · 21.3분
+2026-11-30 05:17:27 [57/60] p3_exp04_crossrand_r0.1_i2m2o0 (대기) 시작
+2026-11-30 05:31:36 [57/60] p3_exp04_crossrand_r0.1_i2m2o0 끝: early_stop · steps 35500 · T_grok 15500 · eval_acc 0.993 · 14.1분
+2026-11-30 05:31:36 [58/60] p3_exp04_crossrand_r0.25_i2m2o0 (대기) 시작
+2026-11-30 05:44:11 [58/60] p3_exp04_crossrand_r0.25_i2m2o0 끝: early_stop · steps 31900 · T_grok 11900 · eval_acc 0.995 · 12.6분
+2026-11-30 05:44:11 [59/60] p3_exp04_crossrand_r0.5_i2m2o0 (대기) 시작
+2026-11-30 05:53:18 [59/60] p3_exp04_crossrand_r0.5_i2m2o0 끝: early_stop · steps 22900 · T_grok 2900 · eval_acc 0.987 · 9.1분
+2026-11-30 05:53:18 [60/60] p3_exp04_crossrand_r1_i2m2o0 (대기) 시작
+2026-11-30 06:02:46 [60/60] p3_exp04_crossrand_r1_i2m2o0 끝: early_stop · steps 24100 · T_grok 4100 · eval_acc 1.000 · 9.5분
+2026-11-30 06:02:46 대기열 끝: 실패 0개
+2026-11-30 06:03:42 산출물 모으기: run 220개, 빠진 것 있는 run 0개

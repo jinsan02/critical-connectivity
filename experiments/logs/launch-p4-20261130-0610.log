@@ -1,0 +1,323 @@
+대기열 p4.yaml: 160개 중 남은 것 160개
+[1/160] p4_exp02_cross_r0.0612245_i0m0o0 (대기) 시작
+[1/160] p4_exp02_cross_r0.0612245_i0m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.940 · 40.2분
+[2/160] p4_exp02_cross_r0.0714286_i0m0o0 (대기) 시작
+[2/160] p4_exp02_cross_r0.0714286_i0m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.223 · 40.1분
+[3/160] p4_exp02_cross_r0.0841837_i0m0o0 (대기) 시작
+[3/160] p4_exp02_cross_r0.0841837_i0m0o0 끝: early_stop · steps 81500 · T_grok 61500 · eval_acc 0.999 · 32.7분
+[4/160] p4_exp02_cross_r0.0994898_i0m0o0 (대기) 시작
+[4/160] p4_exp02_cross_r0.0994898_i0m0o0 끝: early_stop · steps 44000 · T_grok 24000 · eval_acc 0.999 · 17.6분
+[5/160] p4_exp02_pmix_r0.0612245_i0m0o0 (대기) 시작
+[5/160] p4_exp02_pmix_r0.0612245_i0m0o0 끝: early_stop · steps 27600 · T_grok 7600 · eval_acc 1.000 · 10.2분
+[6/160] p4_exp02_pmix_r0.0714286_i0m0o0 (대기) 시작
+[6/160] p4_exp02_pmix_r0.0714286_i0m0o0 끝: early_stop · steps 40500 · T_grok 20500 · eval_acc 1.000 · 15.0분
+[7/160] p4_exp02_pmix_r0.0841837_i0m0o0 (대기) 시작
+[7/160] p4_exp02_pmix_r0.0841837_i0m0o0 끝: early_stop · steps 64800 · T_grok 44800 · eval_acc 1.000 · 24.4분
+[8/160] p4_exp02_pmix_r0.0994898_i0m0o0 (대기) 시작
+[8/160] p4_exp02_pmix_r0.0994898_i0m0o0 끝: early_stop · steps 44600 · T_grok 24600 · eval_acc 1.000 · 17.4분
+[9/160] p4_exp02_cross_r0.0612245_i1m0o0 (대기) 시작
+[9/160] p4_exp02_cross_r0.0612245_i1m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.815 · 40.7분
+[10/160] p4_exp02_cross_r0.0714286_i1m0o0 (대기) 시작
+[10/160] p4_exp02_cross_r0.0714286_i1m0o0 끝: s_max · steps 103100 · T_grok None · eval_acc 0.846 · 42.1분
+[11/160] p4_exp02_cross_r0.0841837_i1m0o0 (대기) 시작
+[11/160] p4_exp02_cross_r0.0841837_i1m0o0 끝: early_stop · steps 34300 · T_grok 14300 · eval_acc 0.588 · 13.7분
+[12/160] p4_exp02_cross_r0.0994898_i1m0o0 (대기) 시작
+[12/160] p4_exp02_cross_r0.0994898_i1m0o0 끝: s_max · steps 115100 · T_grok 95100 · eval_acc 0.998 · 46.1분
+[13/160] p4_exp02_pmix_r0.0612245_i1m0o0 (대기) 시작
+[13/160] p4_exp02_pmix_r0.0612245_i1m0o0 끝: early_stop · steps 22800 · T_grok 2800 · eval_acc 1.000 · 8.5분
+[14/160] p4_exp02_pmix_r0.0714286_i1m0o0 (대기) 시작
+[14/160] p4_exp02_pmix_r0.0714286_i1m0o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 1.000 · 8.6분
+[15/160] p4_exp02_pmix_r0.0841837_i1m0o0 (대기) 시작
+[15/160] p4_exp02_pmix_r0.0841837_i1m0o0 끝: early_stop · steps 32800 · T_grok 12800 · eval_acc 1.000 · 12.1분
+[16/160] p4_exp02_pmix_r0.0994898_i1m0o0 (대기) 시작
+[16/160] p4_exp02_pmix_r0.0994898_i1m0o0 끝: early_stop · steps 26800 · T_grok 6800 · eval_acc 1.000 · 9.9분
+[17/160] p4_exp02_cross_r0.0612245_i2m0o0 (대기) 시작
+[17/160] p4_exp02_cross_r0.0612245_i2m0o0 끝: early_stop · steps 92700 · T_grok 72700 · eval_acc 1.000 · 37.5분
+[18/160] p4_exp02_cross_r0.0714286_i2m0o0 (대기) 시작
+[18/160] p4_exp02_cross_r0.0714286_i2m0o0 끝: s_max · steps 108800 · T_grok 88800 · eval_acc 0.995 · 43.8분
+[19/160] p4_exp02_cross_r0.0841837_i2m0o0 (대기) 시작
+[19/160] p4_exp02_cross_r0.0841837_i2m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.214 · 40.4분
+[20/160] p4_exp02_cross_r0.0994898_i2m0o0 (대기) 시작
+[20/160] p4_exp02_cross_r0.0994898_i2m0o0 끝: early_stop · steps 96900 · T_grok 76900 · eval_acc 0.971 · 39.0분
+[21/160] p4_exp02_pmix_r0.0612245_i2m0o0 (대기) 시작
+[21/160] p4_exp02_pmix_r0.0612245_i2m0o0 끝: early_stop · steps 48700 · T_grok 28700 · eval_acc 1.000 · 18.0분
+[22/160] p4_exp02_pmix_r0.0714286_i2m0o0 (대기) 시작
+[22/160] p4_exp02_pmix_r0.0714286_i2m0o0 끝: early_stop · steps 23500 · T_grok 3500 · eval_acc 1.000 · 8.7분
+[23/160] p4_exp02_pmix_r0.0841837_i2m0o0 (대기) 시작
+[23/160] p4_exp02_pmix_r0.0841837_i2m0o0 끝: early_stop · steps 27200 · T_grok 7200 · eval_acc 0.999 · 10.1분
+[24/160] p4_exp02_pmix_r0.0994898_i2m0o0 (대기) 시작
+[24/160] p4_exp02_pmix_r0.0994898_i2m0o0 끝: early_stop · steps 27700 · T_grok 7700 · eval_acc 1.000 · 10.3분
+[25/160] p4_exp02_cross_r0.0612245_i3m0o0 (대기) 시작
+[25/160] p4_exp02_cross_r0.0612245_i3m0o0 끝: early_stop · steps 57000 · T_grok 37000 · eval_acc 1.000 · 22.9분
+[26/160] p4_exp02_cross_r0.0714286_i3m0o0 (대기) 시작
+[26/160] p4_exp02_cross_r0.0714286_i3m0o0 끝: early_stop · steps 23800 · T_grok 3800 · eval_acc 0.989 · 9.6분
+[27/160] p4_exp02_cross_r0.0841837_i3m0o0 (대기) 시작
+[27/160] p4_exp02_cross_r0.0841837_i3m0o0 끝: early_stop · steps 29200 · T_grok 9200 · eval_acc 0.994 · 11.7분
+[28/160] p4_exp02_cross_r0.0994898_i3m0o0 (대기) 시작
+[28/160] p4_exp02_cross_r0.0994898_i3m0o0 끝: early_stop · steps 30900 · T_grok 10900 · eval_acc 1.000 · 12.4분
+[29/160] p4_exp02_pmix_r0.0612245_i3m0o0 (대기) 시작
+[29/160] p4_exp02_pmix_r0.0612245_i3m0o0 끝: early_stop · steps 27200 · T_grok 7200 · eval_acc 1.000 · 10.0분
+[30/160] p4_exp02_pmix_r0.0714286_i3m0o0 (대기) 시작
+[30/160] p4_exp02_pmix_r0.0714286_i3m0o0 끝: early_stop · steps 27100 · T_grok 7100 · eval_acc 1.000 · 10.0분
+[31/160] p4_exp02_pmix_r0.0841837_i3m0o0 (대기) 시작
+[31/160] p4_exp02_pmix_r0.0841837_i3m0o0 끝: early_stop · steps 26700 · T_grok 6700 · eval_acc 1.000 · 9.9분
+[32/160] p4_exp02_pmix_r0.0994898_i3m0o0 (대기) 시작
+[32/160] p4_exp02_pmix_r0.0994898_i3m0o0 끝: early_stop · steps 29700 · T_grok 9700 · eval_acc 1.000 · 11.1분
+[33/160] p4_exp02_cross_r0.0612245_i4m0o0 (대기) 시작
+[33/160] p4_exp02_cross_r0.0612245_i4m0o0 끝: early_stop · steps 90100 · T_grok 70100 · eval_acc 0.989 · 36.2분
+[34/160] p4_exp02_cross_r0.0714286_i4m0o0 (대기) 시작
+[34/160] p4_exp02_cross_r0.0714286_i4m0o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.536 · 40.3분
+[35/160] p4_exp02_cross_r0.0841837_i4m0o0 (대기) 시작
+[35/160] p4_exp02_cross_r0.0841837_i4m0o0 끝: early_stop · steps 40100 · T_grok 20100 · eval_acc 0.932 · 16.1분
+[36/160] p4_exp02_cross_r0.0994898_i4m0o0 (대기) 시작
+[36/160] p4_exp02_cross_r0.0994898_i4m0o0 끝: early_stop · steps 62700 · T_grok 42700 · eval_acc 0.993 · 25.4분
+[37/160] p4_exp02_pmix_r0.0612245_i4m0o0 (대기) 시작
+[37/160] p4_exp02_pmix_r0.0612245_i4m0o0 끝: early_stop · steps 22800 · T_grok 2800 · eval_acc 1.000 · 8.5분
+[38/160] p4_exp02_pmix_r0.0714286_i4m0o0 (대기) 시작
+[38/160] p4_exp02_pmix_r0.0714286_i4m0o0 끝: early_stop · steps 22500 · T_grok 2500 · eval_acc 1.000 · 8.3분
+[39/160] p4_exp02_pmix_r0.0841837_i4m0o0 (대기) 시작
+[39/160] p4_exp02_pmix_r0.0841837_i4m0o0 끝: early_stop · steps 26300 · T_grok 6300 · eval_acc 0.999 · 9.9분
+[40/160] p4_exp02_pmix_r0.0994898_i4m0o0 (대기) 시작
+[40/160] p4_exp02_pmix_r0.0994898_i4m0o0 끝: early_stop · steps 27500 · T_grok 7500 · eval_acc 1.000 · 10.2분
+[41/160] p4_exp02_cross_r0.0612245_i0m1o0 (대기) 시작
+[41/160] p4_exp02_cross_r0.0612245_i0m1o0 끝: early_stop · steps 45800 · T_grok 25800 · eval_acc 0.995 · 18.5분
+[42/160] p4_exp02_cross_r0.0714286_i0m1o0 (대기) 시작
+[42/160] p4_exp02_cross_r0.0714286_i0m1o0 끝: early_stop · steps 89500 · T_grok 69500 · eval_acc 0.991 · 35.8분
+[43/160] p4_exp02_cross_r0.0841837_i0m1o0 (대기) 시작
+[43/160] p4_exp02_cross_r0.0841837_i0m1o0 끝: early_stop · steps 54500 · T_grok 34500 · eval_acc 0.997 · 21.8분
+[44/160] p4_exp02_cross_r0.0994898_i0m1o0 (대기) 시작
+[44/160] p4_exp02_cross_r0.0994898_i0m1o0 끝: early_stop · steps 68800 · T_grok 48800 · eval_acc 1.000 · 27.5분
+[45/160] p4_exp02_pmix_r0.0612245_i0m1o0 (대기) 시작
+[45/160] p4_exp02_pmix_r0.0612245_i0m1o0 끝: early_stop · steps 29000 · T_grok 9000 · eval_acc 1.000 · 10.7분
+[46/160] p4_exp02_pmix_r0.0714286_i0m1o0 (대기) 시작
+[46/160] p4_exp02_pmix_r0.0714286_i0m1o0 끝: early_stop · steps 22600 · T_grok 2600 · eval_acc 1.000 · 8.4분
+[47/160] p4_exp02_pmix_r0.0841837_i0m1o0 (대기) 시작
+[47/160] p4_exp02_pmix_r0.0841837_i0m1o0 끝: early_stop · steps 24200 · T_grok 4200 · eval_acc 1.000 · 9.0분
+[48/160] p4_exp02_pmix_r0.0994898_i0m1o0 (대기) 시작
+[48/160] p4_exp02_pmix_r0.0994898_i0m1o0 끝: early_stop · steps 23300 · T_grok 3300 · eval_acc 1.000 · 8.7분
+[49/160] p4_exp02_cross_r0.0612245_i1m1o0 (대기) 시작
+[49/160] p4_exp02_cross_r0.0612245_i1m1o0 끝: early_stop · steps 48600 · T_grok 28600 · eval_acc 0.997 · 19.5분
+[50/160] p4_exp02_cross_r0.0714286_i1m1o0 (대기) 시작
+[50/160] p4_exp02_cross_r0.0714286_i1m1o0 끝: early_stop · steps 47100 · T_grok 27100 · eval_acc 0.987 · 19.0분
+[51/160] p4_exp02_cross_r0.0841837_i1m1o0 (대기) 시작
+[51/160] p4_exp02_cross_r0.0841837_i1m1o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.745 · 40.0분
+[52/160] p4_exp02_cross_r0.0994898_i1m1o0 (대기) 시작
+[52/160] p4_exp02_cross_r0.0994898_i1m1o0 끝: early_stop · steps 42200 · T_grok 22200 · eval_acc 0.999 · 17.0분
+[53/160] p4_exp02_pmix_r0.0612245_i1m1o0 (대기) 시작
+[53/160] p4_exp02_pmix_r0.0612245_i1m1o0 끝: early_stop · steps 37400 · T_grok 17400 · eval_acc 1.000 · 13.8분
+[54/160] p4_exp02_pmix_r0.0714286_i1m1o0 (대기) 시작
+[54/160] p4_exp02_pmix_r0.0714286_i1m1o0 끝: early_stop · steps 23600 · T_grok 3600 · eval_acc 1.000 · 8.7분
+[55/160] p4_exp02_pmix_r0.0841837_i1m1o0 (대기) 시작
+[55/160] p4_exp02_pmix_r0.0841837_i1m1o0 끝: early_stop · steps 33000 · T_grok 13000 · eval_acc 1.000 · 12.2분
+[56/160] p4_exp02_pmix_r0.0994898_i1m1o0 (대기) 시작
+[56/160] p4_exp02_pmix_r0.0994898_i1m1o0 끝: early_stop · steps 30000 · T_grok 10000 · eval_acc 0.999 · 11.1분
+[57/160] p4_exp02_cross_r0.0612245_i2m1o0 (대기) 시작
+[57/160] p4_exp02_cross_r0.0612245_i2m1o0 끝: early_stop · steps 47500 · T_grok 27500 · eval_acc 0.976 · 19.1분
+[58/160] p4_exp02_cross_r0.0714286_i2m1o0 (대기) 시작
+[58/160] p4_exp02_cross_r0.0714286_i2m1o0 끝: early_stop · steps 98100 · T_grok 78100 · eval_acc 1.000 · 39.3분
+[59/160] p4_exp02_cross_r0.0841837_i2m1o0 (대기) 시작
+[59/160] p4_exp02_cross_r0.0841837_i2m1o0 끝: early_stop · steps 24100 · T_grok 4100 · eval_acc 0.990 · 9.7분
+[60/160] p4_exp02_cross_r0.0994898_i2m1o0 (대기) 시작
+[60/160] p4_exp02_cross_r0.0994898_i2m1o0 끝: early_stop · steps 60800 · T_grok 40800 · eval_acc 1.000 · 24.4분
+[61/160] p4_exp02_pmix_r0.0612245_i2m1o0 (대기) 시작
+[61/160] p4_exp02_pmix_r0.0612245_i2m1o0 끝: early_stop · steps 31600 · T_grok 11600 · eval_acc 1.000 · 11.7분
+[62/160] p4_exp02_pmix_r0.0714286_i2m1o0 (대기) 시작
+[62/160] p4_exp02_pmix_r0.0714286_i2m1o0 끝: early_stop · steps 30100 · T_grok 10100 · eval_acc 1.000 · 11.1분
+[63/160] p4_exp02_pmix_r0.0841837_i2m1o0 (대기) 시작
+[63/160] p4_exp02_pmix_r0.0841837_i2m1o0 끝: early_stop · steps 26200 · T_grok 6200 · eval_acc 1.000 · 9.7분
+[64/160] p4_exp02_pmix_r0.0994898_i2m1o0 (대기) 시작
+[64/160] p4_exp02_pmix_r0.0994898_i2m1o0 끝: early_stop · steps 25700 · T_grok 5700 · eval_acc 1.000 · 9.6분
+[65/160] p4_exp02_cross_r0.0612245_i3m1o0 (대기) 시작
+[65/160] p4_exp02_cross_r0.0612245_i3m1o0 끝: early_stop · steps 81200 · T_grok 61200 · eval_acc 1.000 · 32.7분
+[66/160] p4_exp02_cross_r0.0714286_i3m1o0 (대기) 시작
+[66/160] p4_exp02_cross_r0.0714286_i3m1o0 끝: early_stop · steps 64900 · T_grok 44900 · eval_acc 0.995 · 26.1분
+[67/160] p4_exp02_cross_r0.0841837_i3m1o0 (대기) 시작
+[67/160] p4_exp02_cross_r0.0841837_i3m1o0 끝: s_max · steps 100100 · T_grok None · eval_acc 0.865 · 40.2분
+[68/160] p4_exp02_cross_r0.0994898_i3m1o0 (대기) 시작
+[68/160] p4_exp02_cross_r0.0994898_i3m1o0 끝: early_stop · steps 50300 · T_grok 30300 · eval_acc 0.997 · 20.2분
+[69/160] p4_exp02_pmix_r0.0612245_i3m1o0 (대기) 시작
+[69/160] p4_exp02_pmix_r0.0612245_i3m1o0 끝: early_stop · steps 28900 · T_grok 8900 · eval_acc 0.991 · 10.7분
+[70/160] p4_exp02_pmix_r0.0714286_i3m1o0 (대기) 시작
+[70/160] p4_exp02_pmix_r0.0714286_i3m1o0 끝: early_stop · steps 27000 · T_grok 7000 · eval_acc 1.000 · 10.0분
+[71/160] p4_exp02_pmix_r0.0841837_i3m1o0 (대기) 시작
+[71/160] p4_exp02_pmix_r0.0841837_i3m1o0 끝: early_stop · steps 23100 · T_grok 3100 · eval_acc 1.000 · 8.6분
+[72/160] p4_exp02_pmix_r0.0994898_i3m1o0 (대기) 시작
+[72/160] p4_exp02_pmix_r0.0994898_i3m1o0 끝: early_stop · steps 26600 · T_grok 6600 · eval_acc 1.000 · 9.9분
+[73/160] p4_exp02_cross_r0.0612245_i4m1o0 (대기) 시작
+[73/160] p4_exp02_cross_r0.0612245_i4m1o0 끝: early_stop · steps 41600 · T_grok 21600 · eval_acc 0.973 · 16.7분
+[74/160] p4_exp02_cross_r0.0714286_i4m1o0 (대기) 시작
+[74/160] p4_exp02_cross_r0.0714286_i4m1o0 끝: early_stop · steps 31100 · T_grok 11100 · eval_acc 0.988 · 12.5분
+[75/160] p4_exp02_cross_r0.0841837_i4m1o0 (대기) 시작
+[75/160] p4_exp02_cross_r0.0841837_i4m1o0 끝: early_stop · steps 49200 · T_grok 29200 · eval_acc 1.000 · 19.7분
+[76/160] p4_exp02_cross_r0.0994898_i4m1o0 (대기) 시작
+[76/160] p4_exp02_cross_r0.0994898_i4m1o0 끝: early_stop · steps 89200 · T_grok 69200 · eval_acc 0.999 · 35.7분
+[77/160] p4_exp02_pmix_r0.0612245_i4m1o0 (대기) 시작
+[77/160] p4_exp02_pmix_r0.0612245_i4m1o0 끝: early_stop · steps 26500 · T_grok 6500 · eval_acc 1.000 · 9.8분
+[78/160] p4_exp02_pmix_r0.0714286_i4m1o0 (대기) 시작
+[78/160] p4_exp02_pmix_r0.0714286_i4m1o0 끝: early_stop · steps 26300 · T_grok 6300 · eval_acc 1.000 · 9.7분
+[79/160] p4_exp02_pmix_r0.0841837_i4m1o0 (대기) 시작
+[79/160] p4_exp02_pmix_r0.0841837_i4m1o0 끝: early_stop · steps 32700 · T_grok 12700 · eval_acc 1.000 · 12.1분
+[80/160] p4_exp02_pmix_r0.0994898_i4m1o0 (대기) 시작
+[80/160] p4_exp02_pmix_r0.0994898_i4m1o0 끝: early_stop · steps 22700 · T_grok 2700 · eval_acc 1.000 · 8.4분
+[81/160] p4_exp02_cross_r0.0612245_i0m2o0 (대기) 시작
+[81/160] p4_exp02_cross_r0.0612245_i0m2o0 끝: early_stop · steps 78300 · T_grok 58300 · eval_acc 0.999 · 31.5분
+[82/160] p4_exp02_cross_r0.0714286_i0m2o0 (대기) 시작
+[82/160] p4_exp02_cross_r0.0714286_i0m2o0 끝: early_stop · steps 42000 · T_grok 22000 · eval_acc 0.283 · 17.0분
+[83/160] p4_exp02_cross_r0.0841837_i0m2o0 (대기) 시작
+[83/160] p4_exp02_cross_r0.0841837_i0m2o0 끝: early_stop · steps 23900 · T_grok 3900 · eval_acc 0.981 · 9.6분
+[84/160] p4_exp02_cross_r0.0994898_i0m2o0 (대기) 시작
+[84/160] p4_exp02_cross_r0.0994898_i0m2o0 끝: early_stop · steps 39900 · T_grok 19900 · eval_acc 0.991 · 15.9분
+[85/160] p4_exp02_pmix_r0.0612245_i0m2o0 (대기) 시작
+[85/160] p4_exp02_pmix_r0.0612245_i0m2o0 끝: early_stop · steps 23400 · T_grok 3400 · eval_acc 0.990 · 8.6분
+[86/160] p4_exp02_pmix_r0.0714286_i0m2o0 (대기) 시작
+[86/160] p4_exp02_pmix_r0.0714286_i0m2o0 끝: early_stop · steps 23800 · T_grok 3800 · eval_acc 0.990 · 8.8분
+[87/160] p4_exp02_pmix_r0.0841837_i0m2o0 (대기) 시작
+[87/160] p4_exp02_pmix_r0.0841837_i0m2o0 끝: early_stop · steps 26200 · T_grok 6200 · eval_acc 1.000 · 9.7분
+[88/160] p4_exp02_pmix_r0.0994898_i0m2o0 (대기) 시작
+[88/160] p4_exp02_pmix_r0.0994898_i0m2o0 끝: early_stop · steps 23200 · T_grok 3200 · eval_acc 1.000 · 8.6분
+[89/160] p4_exp02_cross_r0.0612245_i1m2o0 (대기) 시작
+[89/160] p4_exp02_cross_r0.0612245_i1m2o0 끝: early_stop · steps 71300 · T_grok 51300 · eval_acc 0.987 · 28.7분
+[90/160] p4_exp02_cross_r0.0714286_i1m2o0 (대기) 시작
+[90/160] p4_exp02_cross_r0.0714286_i1m2o0 끝: early_stop · steps 51700 · T_grok 31700 · eval_acc 0.637 · 20.9분
+[91/160] p4_exp02_cross_r0.0841837_i1m2o0 (대기) 시작
+[91/160] p4_exp02_cross_r0.0841837_i1m2o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.429 · 40.1분
+[92/160] p4_exp02_cross_r0.0994898_i1m2o0 (대기) 시작
+[92/160] p4_exp02_cross_r0.0994898_i1m2o0 끝: early_stop · steps 50900 · T_grok 30900 · eval_acc 0.999 · 20.3분
+[93/160] p4_exp02_pmix_r0.0612245_i1m2o0 (대기) 시작
+[93/160] p4_exp02_pmix_r0.0612245_i1m2o0 끝: early_stop · steps 26000 · T_grok 6000 · eval_acc 1.000 · 9.6분
+[94/160] p4_exp02_pmix_r0.0714286_i1m2o0 (대기) 시작
+[94/160] p4_exp02_pmix_r0.0714286_i1m2o0 끝: early_stop · steps 29300 · T_grok 9300 · eval_acc 1.000 · 10.8분
+[95/160] p4_exp02_pmix_r0.0841837_i1m2o0 (대기) 시작
+[95/160] p4_exp02_pmix_r0.0841837_i1m2o0 끝: early_stop · steps 26800 · T_grok 6800 · eval_acc 1.000 · 9.9분
+[96/160] p4_exp02_pmix_r0.0994898_i1m2o0 (대기) 시작
+[96/160] p4_exp02_pmix_r0.0994898_i1m2o0 끝: early_stop · steps 29500 · T_grok 9500 · eval_acc 1.000 · 11.0분
+[97/160] p4_exp02_cross_r0.0612245_i2m2o0 (대기) 시작
+[97/160] p4_exp02_cross_r0.0612245_i2m2o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.796 · 40.3분
+[98/160] p4_exp02_cross_r0.0714286_i2m2o0 (대기) 시작
+[98/160] p4_exp02_cross_r0.0714286_i2m2o0 끝: early_stop · steps 44700 · T_grok 24700 · eval_acc 1.000 · 17.9분
+[99/160] p4_exp02_cross_r0.0841837_i2m2o0 (대기) 시작
+[99/160] p4_exp02_cross_r0.0841837_i2m2o0 끝: s_max · steps 113800 · T_grok 93800 · eval_acc 1.000 · 45.6분
+[100/160] p4_exp02_cross_r0.0994898_i2m2o0 (대기) 시작
+[100/160] p4_exp02_cross_r0.0994898_i2m2o0 끝: early_stop · steps 53700 · T_grok 33700 · eval_acc 0.999 · 21.4분
+[101/160] p4_exp02_pmix_r0.0612245_i2m2o0 (대기) 시작
+[101/160] p4_exp02_pmix_r0.0612245_i2m2o0 끝: s_max · steps 113500 · T_grok None · eval_acc 0.835 · 41.8분
+[102/160] p4_exp02_pmix_r0.0714286_i2m2o0 (대기) 시작
+[102/160] p4_exp02_pmix_r0.0714286_i2m2o0 끝: early_stop · steps 30000 · T_grok 10000 · eval_acc 1.000 · 11.0분
+[103/160] p4_exp02_pmix_r0.0841837_i2m2o0 (대기) 시작
+[103/160] p4_exp02_pmix_r0.0841837_i2m2o0 끝: early_stop · steps 33600 · T_grok 13600 · eval_acc 1.000 · 12.4분
+[104/160] p4_exp02_pmix_r0.0994898_i2m2o0 (대기) 시작
+[104/160] p4_exp02_pmix_r0.0994898_i2m2o0 끝: early_stop · steps 23800 · T_grok 3800 · eval_acc 1.000 · 8.8분
+[105/160] p4_exp02_cross_r0.0612245_i3m2o0 (대기) 시작
+[105/160] p4_exp02_cross_r0.0612245_i3m2o0 끝: early_stop · steps 61900 · T_grok 41900 · eval_acc 0.965 · 24.8분
+[106/160] p4_exp02_cross_r0.0714286_i3m2o0 (대기) 시작
+[106/160] p4_exp02_cross_r0.0714286_i3m2o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.741 · 40.1분
+[107/160] p4_exp02_cross_r0.0841837_i3m2o0 (대기) 시작
+[107/160] p4_exp02_cross_r0.0841837_i3m2o0 끝: early_stop · steps 25100 · T_grok 5100 · eval_acc 0.963 · 10.1분
+[108/160] p4_exp02_cross_r0.0994898_i3m2o0 (대기) 시작
+[108/160] p4_exp02_cross_r0.0994898_i3m2o0 끝: s_max · steps 100600 · T_grok None · eval_acc 0.469 · 40.2분
+[109/160] p4_exp02_pmix_r0.0612245_i3m2o0 (대기) 시작
+[109/160] p4_exp02_pmix_r0.0612245_i3m2o0 끝: early_stop · steps 43400 · T_grok 23400 · eval_acc 1.000 · 16.0분
+[110/160] p4_exp02_pmix_r0.0714286_i3m2o0 (대기) 시작
+[110/160] p4_exp02_pmix_r0.0714286_i3m2o0 끝: early_stop · steps 23200 · T_grok 3200 · eval_acc 1.000 · 8.6분
+[111/160] p4_exp02_pmix_r0.0841837_i3m2o0 (대기) 시작
+[111/160] p4_exp02_pmix_r0.0841837_i3m2o0 끝: early_stop · steps 27000 · T_grok 7000 · eval_acc 1.000 · 10.0분
+[112/160] p4_exp02_pmix_r0.0994898_i3m2o0 (대기) 시작
+[112/160] p4_exp02_pmix_r0.0994898_i3m2o0 끝: early_stop · steps 32000 · T_grok 12000 · eval_acc 1.000 · 11.9분
+[113/160] p4_exp02_cross_r0.0612245_i4m2o0 (대기) 시작
+[113/160] p4_exp02_cross_r0.0612245_i4m2o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.775 · 40.2분
+[114/160] p4_exp02_cross_r0.0714286_i4m2o0 (대기) 시작
+[114/160] p4_exp02_cross_r0.0714286_i4m2o0 끝: s_max · steps 100100 · T_grok None · eval_acc 0.825 · 40.3분
+[115/160] p4_exp02_cross_r0.0841837_i4m2o0 (대기) 시작
+[115/160] p4_exp02_cross_r0.0841837_i4m2o0 끝: s_max · steps 112800 · T_grok 92800 · eval_acc 0.999 · 45.1분
+[116/160] p4_exp02_cross_r0.0994898_i4m2o0 (대기) 시작
+[116/160] p4_exp02_cross_r0.0994898_i4m2o0 끝: s_max · steps 110100 · T_grok None · eval_acc 0.605 · 44.0분
+[117/160] p4_exp02_pmix_r0.0612245_i4m2o0 (대기) 시작
+[117/160] p4_exp02_pmix_r0.0612245_i4m2o0 끝: early_stop · steps 29100 · T_grok 9100 · eval_acc 1.000 · 10.7분
+[118/160] p4_exp02_pmix_r0.0714286_i4m2o0 (대기) 시작
+[118/160] p4_exp02_pmix_r0.0714286_i4m2o0 끝: early_stop · steps 26600 · T_grok 6600 · eval_acc 1.000 · 9.8분
+[119/160] p4_exp02_pmix_r0.0841837_i4m2o0 (대기) 시작
+[119/160] p4_exp02_pmix_r0.0841837_i4m2o0 끝: early_stop · steps 21800 · T_grok 1800 · eval_acc 1.000 · 8.1분
+[120/160] p4_exp02_pmix_r0.0994898_i4m2o0 (대기) 시작
+[120/160] p4_exp02_pmix_r0.0994898_i4m2o0 끝: early_stop · steps 35300 · T_grok 15300 · eval_acc 1.000 · 13.1분
+[121/160] p4_exp02_cross_r0.0612245_i0m3o0 (대기) 시작
+[121/160] p4_exp02_cross_r0.0612245_i0m3o0 끝: early_stop · steps 86000 · T_grok 66000 · eval_acc 0.999 · 34.5분
+[122/160] p4_exp02_cross_r0.0714286_i0m3o0 (대기) 시작
+[122/160] p4_exp02_cross_r0.0714286_i0m3o0 끝: early_stop · steps 41100 · T_grok 21100 · eval_acc 0.999 · 16.5분
+[123/160] p4_exp02_cross_r0.0841837_i0m3o0 (대기) 시작
+[123/160] p4_exp02_cross_r0.0841837_i0m3o0 끝: early_stop · steps 40600 · T_grok 20600 · eval_acc 0.982 · 16.3분
+[124/160] p4_exp02_cross_r0.0994898_i0m3o0 (대기) 시작
+[124/160] p4_exp02_cross_r0.0994898_i0m3o0 끝: early_stop · steps 42000 · T_grok 22000 · eval_acc 0.991 · 16.8분
+[125/160] p4_exp02_pmix_r0.0612245_i0m3o0 (대기) 시작
+[125/160] p4_exp02_pmix_r0.0612245_i0m3o0 끝: early_stop · steps 28000 · T_grok 8000 · eval_acc 0.998 · 10.3분
+[126/160] p4_exp02_pmix_r0.0714286_i0m3o0 (대기) 시작
+[126/160] p4_exp02_pmix_r0.0714286_i0m3o0 끝: early_stop · steps 29700 · T_grok 9700 · eval_acc 1.000 · 10.9분
+[127/160] p4_exp02_pmix_r0.0841837_i0m3o0 (대기) 시작
+[127/160] p4_exp02_pmix_r0.0841837_i0m3o0 끝: early_stop · steps 23100 · T_grok 3100 · eval_acc 1.000 · 8.5분
+[128/160] p4_exp02_pmix_r0.0994898_i0m3o0 (대기) 시작
+[128/160] p4_exp02_pmix_r0.0994898_i0m3o0 끝: early_stop · steps 46700 · T_grok 26700 · eval_acc 1.000 · 17.3분
+[129/160] p4_exp02_cross_r0.0612245_i1m3o0 (대기) 시작
+[129/160] p4_exp02_cross_r0.0612245_i1m3o0 끝: early_stop · steps 88500 · T_grok 68500 · eval_acc 0.997 · 35.6분
+[130/160] p4_exp02_cross_r0.0714286_i1m3o0 (대기) 시작
+[130/160] p4_exp02_cross_r0.0714286_i1m3o0 끝: s_max · steps 109300 · T_grok None · eval_acc 0.670 · 43.8분
+[131/160] p4_exp02_cross_r0.0841837_i1m3o0 (대기) 시작
+[131/160] p4_exp02_cross_r0.0841837_i1m3o0 끝: early_stop · steps 57500 · T_grok 37500 · eval_acc 1.000 · 23.0분
+[132/160] p4_exp02_cross_r0.0994898_i1m3o0 (대기) 시작
+[132/160] p4_exp02_cross_r0.0994898_i1m3o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.544 · 40.0분
+[133/160] p4_exp02_pmix_r0.0612245_i1m3o0 (대기) 시작
+[133/160] p4_exp02_pmix_r0.0612245_i1m3o0 끝: early_stop · steps 28600 · T_grok 8600 · eval_acc 1.000 · 10.5분
+[134/160] p4_exp02_pmix_r0.0714286_i1m3o0 (대기) 시작
+[134/160] p4_exp02_pmix_r0.0714286_i1m3o0 끝: early_stop · steps 23500 · T_grok 3500 · eval_acc 1.000 · 8.6분
+[135/160] p4_exp02_pmix_r0.0841837_i1m3o0 (대기) 시작
+[135/160] p4_exp02_pmix_r0.0841837_i1m3o0 끝: early_stop · steps 26800 · T_grok 6800 · eval_acc 1.000 · 9.9분
+[136/160] p4_exp02_pmix_r0.0994898_i1m3o0 (대기) 시작
+[136/160] p4_exp02_pmix_r0.0994898_i1m3o0 끝: early_stop · steps 26800 · T_grok 6800 · eval_acc 1.000 · 9.9분
+[137/160] p4_exp02_cross_r0.0612245_i2m3o0 (대기) 시작
+[137/160] p4_exp02_cross_r0.0612245_i2m3o0 끝: early_stop · steps 85700 · T_grok 65700 · eval_acc 0.997 · 34.3분
+[138/160] p4_exp02_cross_r0.0714286_i2m3o0 (대기) 시작
+[138/160] p4_exp02_cross_r0.0714286_i2m3o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.923 · 40.1분
+[139/160] p4_exp02_cross_r0.0841837_i2m3o0 (대기) 시작
+[139/160] p4_exp02_cross_r0.0841837_i2m3o0 끝: early_stop · steps 77300 · T_grok 57300 · eval_acc 1.000 · 31.0분
+[140/160] p4_exp02_cross_r0.0994898_i2m3o0 (대기) 시작
+[140/160] p4_exp02_cross_r0.0994898_i2m3o0 끝: early_stop · steps 41500 · T_grok 21500 · eval_acc 0.997 · 16.6분
+[141/160] p4_exp02_pmix_r0.0612245_i2m3o0 (대기) 시작
+[141/160] p4_exp02_pmix_r0.0612245_i2m3o0 끝: early_stop · steps 23400 · T_grok 3400 · eval_acc 1.000 · 8.6분
+[142/160] p4_exp02_pmix_r0.0714286_i2m3o0 (대기) 시작
+[142/160] p4_exp02_pmix_r0.0714286_i2m3o0 끝: early_stop · steps 26700 · T_grok 6700 · eval_acc 1.000 · 9.8분
+[143/160] p4_exp02_pmix_r0.0841837_i2m3o0 (대기) 시작
+[143/160] p4_exp02_pmix_r0.0841837_i2m3o0 끝: early_stop · steps 25700 · T_grok 5700 · eval_acc 1.000 · 9.5분
+[144/160] p4_exp02_pmix_r0.0994898_i2m3o0 (대기) 시작
+[144/160] p4_exp02_pmix_r0.0994898_i2m3o0 끝: early_stop · steps 28000 · T_grok 8000 · eval_acc 0.999 · 10.4분
+[145/160] p4_exp02_cross_r0.0612245_i3m3o0 (대기) 시작
+[145/160] p4_exp02_cross_r0.0612245_i3m3o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.249 · 40.1분
+[146/160] p4_exp02_cross_r0.0714286_i3m3o0 (대기) 시작
+[146/160] p4_exp02_cross_r0.0714286_i3m3o0 끝: early_stop · steps 23700 · T_grok 3700 · eval_acc 0.995 · 9.5분
+[147/160] p4_exp02_cross_r0.0841837_i3m3o0 (대기) 시작
+[147/160] p4_exp02_cross_r0.0841837_i3m3o0 끝: early_stop · steps 53700 · T_grok 33700 · eval_acc 0.996 · 21.5분
+[148/160] p4_exp02_cross_r0.0994898_i3m3o0 (대기) 시작
+[148/160] p4_exp02_cross_r0.0994898_i3m3o0 끝: early_stop · steps 37200 · T_grok 17200 · eval_acc 0.999 · 14.9분
+[149/160] p4_exp02_pmix_r0.0612245_i3m3o0 (대기) 시작
+[149/160] p4_exp02_pmix_r0.0612245_i3m3o0 끝: early_stop · steps 28700 · T_grok 8700 · eval_acc 1.000 · 10.6분
+[150/160] p4_exp02_pmix_r0.0714286_i3m3o0 (대기) 시작
+[150/160] p4_exp02_pmix_r0.0714286_i3m3o0 끝: early_stop · steps 23700 · T_grok 3700 · eval_acc 1.000 · 8.7분
+[151/160] p4_exp02_pmix_r0.0841837_i3m3o0 (대기) 시작
+[151/160] p4_exp02_pmix_r0.0841837_i3m3o0 끝: early_stop · steps 36300 · T_grok 16300 · eval_acc 1.000 · 13.4분
+[152/160] p4_exp02_pmix_r0.0994898_i3m3o0 (대기) 시작
+[152/160] p4_exp02_pmix_r0.0994898_i3m3o0 끝: early_stop · steps 34300 · T_grok 14300 · eval_acc 1.000 · 12.7분
+[153/160] p4_exp02_cross_r0.0612245_i4m3o0 (대기) 시작
+[153/160] p4_exp02_cross_r0.0612245_i4m3o0 끝: s_max · steps 102200 · T_grok 82200 · eval_acc 0.974 · 41.0분
+[154/160] p4_exp02_cross_r0.0714286_i4m3o0 (대기) 시작
+[154/160] p4_exp02_cross_r0.0714286_i4m3o0 끝: early_stop · steps 55900 · T_grok 35900 · eval_acc 1.000 · 22.4분
+[155/160] p4_exp02_cross_r0.0841837_i4m3o0 (대기) 시작
+[155/160] p4_exp02_cross_r0.0841837_i4m3o0 끝: s_max · steps 100000 · T_grok None · eval_acc 0.656 · 40.0분
+[156/160] p4_exp02_cross_r0.0994898_i4m3o0 (대기) 시작
+[156/160] p4_exp02_cross_r0.0994898_i4m3o0 끝: early_stop · steps 70300 · T_grok 50300 · eval_acc 0.996 · 28.0분
+[157/160] p4_exp02_pmix_r0.0612245_i4m3o0 (대기) 시작
+[157/160] p4_exp02_pmix_r0.0612245_i4m3o0 끝: early_stop · steps 23200 · T_grok 3200 · eval_acc 1.000 · 8.5분
+[158/160] p4_exp02_pmix_r0.0714286_i4m3o0 (대기) 시작
+[158/160] p4_exp02_pmix_r0.0714286_i4m3o0 끝: early_stop · steps 26700 · T_grok 6700 · eval_acc 1.000 · 9.8분
+[159/160] p4_exp02_pmix_r0.0841837_i4m3o0 (대기) 시작
+[159/160] p4_exp02_pmix_r0.0841837_i4m3o0 끝: early_stop · steps 31100 · T_grok 11100 · eval_acc 1.000 · 11.5분
+[160/160] p4_exp02_pmix_r0.0994898_i4m3o0 (대기) 시작
+[160/160] p4_exp02_pmix_r0.0994898_i4m3o0 끝: early_stop · steps 22700 · T_grok 2700 · eval_acc 1.000 · 8.4분
+대기열 끝: 실패 0개
+산출물 모으기: run 380개, 빠진 것 있는 run 0개
