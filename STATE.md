@@ -46,6 +46,7 @@
 15. P1 · P2 · P3 통합 분석 (`reports/p123/README.md`, 탐색): $C_{eff}$ 는 ρ 를 보정하면 시점 설명력이 사라짐 (H2 에 대한 신호), Router 학습이 저밀도 불안정과 함께 감. B-5 비결정성 T-015 — P4 뒤 200 스텝 2회 실행으로 확인, 12-08 원인 연산 확인 (`_mix` 의 `index_add`, 코드는 그대로)
 17. 실험 이후 남은 것 (모두 선택, 사람이 정할 때): ~~라이브 트리 `C:\critical-connectivity` 를 main 으로 (13)~~ (12-08, 사람 결정) · ~~체크포인트 보관 범위~~ (12-10, 사람 결정) · ~~B-5 비결정성 원인 (T-015)~~ (12-08) · ~~EXP-11 남은 것 (5)~~ (12-08) · ~~`experiments/logs/` 커밋 여부~~ (12-08 커밋, 사람 결정: 세 트리의 22개, 내용은 그대로)
     - 12-10 체크포인트 정리 (사람 결정): Hugging Face 에 더 올리지 않는다 (무료 계정 공개 저장은 best-effort, 계정 합계 37 GB). 라이브 트리에서 `snap_*.pt` 2,688개 (389 GB, 커밋된 분석 코드가 읽지 않음) 와 Hugging Face 와 sha256 이 같은 원본 60개 (8.1 GB) 를 지웠다. 남은 것: 라이브 트리 `t0.pt` · `final.pt` · `grok.pt` (155.7 GB, `measure_ceff.py` · `make_masks.py` 가 읽음) · `snapshots.json`, `C:\cc-dev\checkpoints` (P6 45 run 17.1 GB). `C:\cc-dev2\checkpoints` (P7 25 run 9.0 GB) 는 잘못 지웠다 (C-023): 가중치는 Hugging Face 의 2 run 만 남음. 디스크 여유 약 1,353 GB
+    - 12-10 추가 정리 (사람 결정: 분석이 끝나 새로 나올 결과가 없음): 라이브 트리 `grok.pt` 370개 (45.7 GB, 커밋된 분석 코드가 읽지 않음) 와 `C:\cc-dev\checkpoints` (P6 45 run 17.1 GB, run 기록 45개는 저장소에 있음) 를 지웠다. 남은 것: 라이브 트리 `t0.pt` · `final.pt` (110.0 GB, 검증용 보험) · `snapshots.json`. 디스크 여유 약 1,420 GB
     - 12-08 라이브 트리를 main (2c69b5e) 으로 fast-forward 했다. 바꾸기 전 변경 · 추적 안 된 파일 817개를 `C:\live_backup_20261208` 에 복사하고, 되돌린 뒤 대조했다: run 폴더 파일 800개 중 380개는 `artifacts.json` 크기 · 시각 기록만 다르고 420개는 main 과 같다 (main 에 없는 파일 0). `checkpoints/` (455 run) · `experiments/logs/` 는 그대로다
     - 12-08 조사 (읽기만): 라이브 트리 (ae7cb43, main 보다 38 뒤) 에는 main 에 없는 정보가 없다. 원장 · `ARTIFACTS.tsv` 는 main 이 위에 P6 · P7 을 더 가진 상위 집합이고, run 폴더 차이 380개는 모두 `artifacts.json` 의 `bytes` · `mtime_ns` · `sha256` 이다 (`config.json` · `summary.json` 을 CRLF 로 잰 크기와 LF 로 잰 크기 차이, 지표 Parquet sha256 은 같음). 추적 안 된 P3b · P5 run 폴더 75개는 main 에 이미 있다. 체크포인트: 라이브 트리 455 run 526.0 GB · `C:\cc-dev` (P6) 45 run 17.1 GB · `C:\cc-dev2` (P7) 25 run 9.0 GB, 디스크 여유 약 917 GB. `experiments/logs/` 는 세 트리 합쳐 22개 약 0.1 MB
 
@@ -136,6 +137,7 @@
 
 ## 최근 변경
 
+- 2026-12-10 · Claude Code · **체크포인트 추가 정리** (`chore/checkpoint-retention-2`): `grok.pt` 45.7 GB · P6 체크포인트 17.1 GB 삭제 (사람 결정), 남은 것은 `t0.pt` · `final.pt` 110 GB
 - 2026-12-10 · Claude Code · **체크포인트 정리** (`chore/checkpoint-retention`): `snap_*.pt` 389 GB · Hugging Face 와 같은 원본 8.1 GB 삭제 (사람 결정), GitHub 홈페이지 · 토픽 · 위키에 Hugging Face 링크, P7 체크포인트 9.0 GB 를 잘못 지움 (C-023)
 - 2026-12-08 · Claude Code · **실험 로그 커밋** (`chore/experiment-logs`): `experiments/logs/` P2 ~ P7 22개 (라이브 · cc-dev · cc-dev2 에서 모음, 비밀값 · 개인 경로 없음 확인, 텍스트 18개는 줄바꿈만 LF, UTF-16 4개는 바이너리 그대로), 11-27 결정대로
 
