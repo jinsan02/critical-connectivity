@@ -28,7 +28,7 @@ critical-connectivity/
 ├─ configs/                    data · model · train 설정 YAML, queue/ 단계별 대기열 (p0 ~ p7)
 ├─ src/                        datasets · models · connectivity · training · analysis (판정 · 통계 · C_eff · 그림)
 ├─ scripts/                    실행 진입점 (데이터 생성 · 학습 · 대기열 · 산출물 모으기 · 단계별 분석)
-├─ experiments/                LEDGER.tsv · ARTIFACTS.tsv · runs/<run_id>/ (logs/ 는 본체에만)
+├─ experiments/                LEDGER.tsv · ARTIFACTS.tsv · runs/<run_id>/ · logs/
 ├─ reports/                    단계별 보고서 · final/ 최종 종합
 ├─ results/                    figures/ 학습 곡선 그림 · exp11/ 보조 실험 결과
 ├─ tools/ · tests/             훅 본체 · 검사기 · 테스트

@@ -73,7 +73,7 @@ Holm 가족: {H2, H3} 는 둘 다 유의하지 않다. {H8, H5} 는 단측 p 0.6
 - 조건당 반복은 P2 · P3 3회, P4 20회, P5 · P7 5회, P6 5 ~ 10회다. P2 의 '계단' 인상은 P4 에서 사라졌다. 작은 표본의 패턴은 후보로만 읽는다.
 - B-5 의 비결정성은 원인(`index_add` atomic 덧셈)만 찾고 고치지 않았다 (12-08, T-015). B-5 를 결정적으로 만들면 시점 분포가 바뀔 수 있다.
 - 기획서의 H4 (잠재공간 대 텍스트 통신) 와 확장 가설 X1 ~ X5 는 하지 않았다.
-- 체크포인트 (약 551 GB) 는 본체에만 있고 저장소에 없다. 목록은 `experiments/ARTIFACTS.tsv` 다.
+- 체크포인트는 저장소에 없다. 16개 run (궤적 4 · 최종 12) 은 Hugging Face [haribomalibu/critical-connectivity-checkpoints](https://huggingface.co/haribomalibu/critical-connectivity-checkpoints) 에 공개했고, 본체에는 run 마다 `t0.pt` · `final.pt` (약 110 GB) 만 남겼다 (12-10 정리, P6 · P7 가중치는 지움). 목록은 `experiments/ARTIFACTS.tsv` 다.
 
 ## 7. 이어서 할 수 있는 것 (계획 아님)
 
